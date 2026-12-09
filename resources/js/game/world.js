@@ -61,8 +61,11 @@ export class World {
         this.obstacles = [];
         this.pemain = null;
         this.petiObj = null;
+        this.petiBonus = [];
         this.dekatPeti = false;
+        this.sasaranDekat = null;
         this.onDekatPeti = () => {};
+        this.onBonus = () => {};
         this.onInteraksi = () => {};
         this.onTiadaInteraksi = () => {};
         this.onLompat = () => {};
@@ -107,13 +110,24 @@ export class World {
         });
     }
 
+    // Semua peti yang belum dibuka: peti misi + peti bonus
+    _petiTerbuka() {
+        const s = [];
+        if (this.petiObj && !this.petiObj.terbuka) s.push({ jenis: 'utama', pos: this.petiObj.group.position });
+        this.petiBonus.forEach((b, k) => !b.terbuka && s.push({ jenis: 'bonus', k, pos: b.peti.group.position }));
+        return s;
+    }
+
     _cubaInteraksi() {
         if (!this.petiObj || !this.pemain || this.mode !== 'explore') return;
-        if (this.petiObj.terbuka) return this.onTiadaInteraksi({ terbuka: true });
-        if (this.dekatPeti) return this.onInteraksi();
+        const t = this.sasaranDekat;
+        if (t?.jenis === 'utama') return this.onInteraksi();
+        if (t?.jenis === 'bonus') return this.onBonus(t.k);
         const a = this.pemain.obj.position;
-        const b = this.petiObj.group.position;
-        this.onTiadaInteraksi({ jarak: Math.round(Math.hypot(a.x - b.x, a.z - b.z)) });
+        const sisa = this._petiTerbuka();
+        if (!sisa.length) return this.onTiadaInteraksi({ terbuka: true });
+        const jarak = Math.min(...sisa.map((p) => Math.hypot(a.x - p.pos.x, a.z - p.pos.z)));
+        this.onTiadaInteraksi({ jarak: Math.round(jarak) });
     }
 
     interaksi() {
@@ -130,7 +144,9 @@ export class World {
         this.animasi = [];
         this.pemain = null;
         this.petiObj = null;
+        this.petiBonus = [];
         this.dekatPeti = false;
+        this.sasaranDekat = null;
         this.air = null;
         this.panji = null;
         this.perahu = null;
@@ -306,7 +322,76 @@ export class World {
         this.scene.add(tanda);
         this.tandaPeti = tanda;
         this.indeksMisi = i;
+        this._letakPetiBonus(r);
         return r;
+    }
+
+    // Dua peti bonus syiling: cari tempat lapang jauh dari titik mula dan peti misi
+    _letakPetiBonus(r) {
+        const calon = [];
+        for (const jejari of [15, 12, 18, 9]) for (let k = 0; k < 16; k++) {
+            const a = (k / 16) * Math.PI * 2 + jejari + (this.indeksMisi ?? 0) * 1.7; // berbeza ikut misi
+            calon.push([Math.cos(a) * jejari, Math.sin(a) * jejari]);
+        }
+        const lapang = ([x, z], dipilih) =>
+            this.obstacles.every((o) => Math.hypot(x - o.x, z - o.z) > o.r + 1.8) &&
+            Math.hypot(x - r.spawn[0], z - r.spawn[1]) > 7 &&
+            Math.hypot(x - r.peti[0], z - r.peti[1]) > 7 &&
+            dipilih.every(([px, pz]) => Math.hypot(x - px, z - pz) > 16);
+        const dipilih = [];
+        for (const c of calon) {
+            if (dipilih.length === 2) break;
+            if (lapang(c, dipilih)) dipilih.push(c);
+        }
+        this.petiBonus = dipilih.map(([x, z]) => {
+            const peti = B.peti(0x2f7fd0, 0.85); // peti biru: bonus
+            peti.group.rotation.y = Math.atan2(r.spawn[0] - x, r.spawn[1] - z);
+            peti.cahaya.intensity = 3;
+            peti.cahaya.color.set(0x7fd8ff);
+            this.tambah(peti.group, x, z, 1);
+            const tanda = new THREE.Mesh(new THREE.OctahedronGeometry(0.22), new THREE.MeshBasicMaterial({ color: 0x7fe8ff }));
+            tanda.position.set(x, 2.1, z);
+            this.scene.add(tanda);
+            return { peti, tanda, terbuka: false };
+        });
+    }
+
+    // Tandakan peti bonus yang sudah dibuka (dari simpanan)
+    bonusSudahDibuka(k) {
+        const b = this.petiBonus[k];
+        if (!b) return;
+        b.terbuka = true;
+        b.peti.lid.rotation.x = -1.9;
+        b.peti.cahaya.intensity = 0;
+        b.tanda.visible = false;
+    }
+
+    // Animasi buka peti bonus: syiling emas naik
+    bukaBonus(k) {
+        const b = this.petiBonus[k];
+        if (!b || b.terbuka) return;
+        b.terbuka = true;
+        b.tanda.visible = false;
+        this.sasaranDekat = null;
+        this.dekatPeti = false;
+        this.onDekatPeti(false);
+        const syiling = cyl(0.4, 0.4, 0.08, 0xffc531, 20, { metalness: 0.6, roughness: 0.25, emissive: 0x7a5a00, emissiveIntensity: 0.4 });
+        syiling.rotation.x = Math.PI / 2;
+        const pos = b.peti.group.position;
+        syiling.position.set(pos.x, 1, pos.z);
+        this.scene.add(syiling);
+        this.animasi.push({
+            t: 0,
+            kemas: (a, dt) => {
+                a.t += dt;
+                b.peti.lid.rotation.x = -Math.min(1.9, a.t * 3);
+                b.peti.cahaya.intensity = Math.max(0, 3 - a.t * 2);
+                syiling.position.y = 1 + Math.min(2, a.t * 2);
+                syiling.rotation.z += dt * 8;
+                if (a.t > 1.2) syiling.scale.multiplyScalar(0.88);
+                if (a.t > 1.8) { this.scene.remove(syiling); return true; }
+            },
+        });
     }
 
     lokasi = {
@@ -570,12 +655,17 @@ export class World {
 
         // dekat peti?
         if (this.petiObj) {
-            const pp = this.petiObj.group.position;
-            const dekat = Math.hypot(o.position.x - pp.x, o.position.z - pp.z) < 3.2 && !this.petiObj.terbuka;
-            if (dekat !== this.dekatPeti) {
-                this.dekatPeti = dekat;
-                this.onDekatPeti(dekat);
+            // peti terdekat (misi atau bonus) dalam jarak 3.2
+            let terdekat = null;
+            for (const p of this._petiTerbuka()) {
+                const j = Math.hypot(o.position.x - p.pos.x, o.position.z - p.pos.z);
+                if (j < 3.2 && (!terdekat || j < terdekat.j)) terdekat = { ...p, j };
             }
+            const kunci = terdekat ? `${terdekat.jenis}${terdekat.k ?? ''}` : null;
+            const kunciLama = this.sasaranDekat ? `${this.sasaranDekat.jenis}${this.sasaranDekat.k ?? ''}` : null;
+            this.sasaranDekat = terdekat;
+            this.dekatPeti = !!terdekat;
+            if (kunci !== kunciLama) this.onDekatPeti(!!terdekat, terdekat?.jenis);
         }
     }
 
@@ -671,6 +761,10 @@ export class World {
             this.tandaPeti.rotation.y = t * 2;
             this.tandaPeti.position.y = 2.4 + Math.sin(t * 3) * 0.2;
         }
+        this.petiBonus.forEach((b, k) => {
+            b.tanda.rotation.y = t * 2.5;
+            b.tanda.position.y = 2.1 + Math.sin(t * 3 + k) * 0.18;
+        });
         if (this.penjagaObj) this.penjagaObj.rotation.y = Math.sin(t * 0.8) * 0.15;
         if (this.pratontonObj) this.pratontonObj.rotation.y = 0.35 + Math.sin(t * 0.9) * 0.25;
         if (this.air) {

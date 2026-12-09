@@ -74,6 +74,8 @@ return [
     ],
 
     'syiling_per_misi' => 100,
+    // dua peti bonus di setiap lokasi, sekali sahaja setiap peti
+    'syiling_bonus' => 20,
 
     // Singkatan / ejaan tidak baku yang biasa digunakan murid
     'ejaan_salah' => [

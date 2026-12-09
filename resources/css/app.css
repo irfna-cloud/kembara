@@ -493,3 +493,4 @@ body[data-latar='peta'] #latar { background-image: url('/images/peta-misi.jpg');
     .pentas-watak { display: none; }
     .potret-dialog { height: 46vh; left: 50%; transform: translateX(-50%); bottom: 11rem; animation: none; }
 }
+.sepanduk .info-bonus { display: block; font-style: normal; font-size: 0.78rem; color: #1f6fb8; font-weight: 600; margin-top: 0.15rem; }

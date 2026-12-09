@@ -28,6 +28,7 @@ class GameController extends Controller
             'rubrik' => config('kembara.rubrik'),
             'ejaan_salah' => config('kembara.ejaan_salah'),
             'syiling_per_misi' => config('kembara.syiling_per_misi'),
+            'syiling_bonus' => config('kembara.syiling_bonus'),
         ]);
     }
 
@@ -70,9 +71,11 @@ class GameController extends Controller
     public function saveProgress(Request $request, string $token): JsonResponse
     {
         $player = Player::where('token', $token)->firstOrFail();
+        // maksimum: 7 misi x (syiling misi + 2 peti bonus)
+        $maks = 7 * (config('kembara.syiling_per_misi') + 2 * config('kembara.syiling_bonus'));
         $data = $request->validate([
             'kemajuan' => 'required|array',
-            'syiling' => 'required|integer|min:0|max:700',
+            'syiling' => 'required|integer|min:0|max:'.$maks,
         ]);
         $player->update($data);
 

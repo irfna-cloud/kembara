@@ -134,6 +134,7 @@ function modalCara() {
             <li>Bergerak dengan <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> atau joystick. <kbd>Shift</kbd> untuk lari, <kbd>Space</kbd> untuk lompat, <kbd>E</kbd> untuk interaksi. Seret skrin untuk pusing kamera.</li>
             <li>Hampiri peti bercahaya: cari kata kunci, susun frasa, kemudian bina ayat sendiri.</li>
             <li>Ayat yang betul membuka peti: anda dapat permata dan 100 syiling.</li>
+            <li>Setiap lokasi ada dua peti bonus biru: +20 syiling setiap satu (sekali sahaja).</li>
             <li>Lengkapkan K → E → M → B → A → R → A, kemudian buka Peti Agung untuk menyunting perenggan dan dapatkan sijil.</li>
         </ol>
         <div class="baris-butang"><button class="btn utama" data-tutup>Faham</button></div>`);
@@ -350,16 +351,37 @@ function masukLokasi(i) {
         world.petiObj.lid.rotation.x = -1.9;
         if (world.tandaPeti) world.tandaPeti.visible = false;
     }
+    // dua peti bonus syiling (simpanan lama tiada medan ini)
+    const bonus = (d.misi[i].bonus ??= [false, false]);
+    bonus.forEach((dibuka, k) => dibuka && world.bonusSudahDibuka(k));
+    const bilBonus = () => bonus.filter(Boolean).length;
     hud(true);
     kawalan(true);
     tunjuk(`
         <div class="sepanduk">
             <div class="sep-huruf" style="--w:${hex(WARNA_PERMATA[i])}">${m.huruf}</div>
-            <div><b>${esc(m.lokasi)}</b><span>${d.misi[i].selesai ? 'Khazanah sudah dikumpul. Kembali ke peta untuk misi seterusnya.' : `Misi: bina ayat <b>${esc(m.fungsi)}</b>. Cari peti yang bercahaya.`}</span></div>
+            <div><b>${esc(m.lokasi)}</b><span>${d.misi[i].selesai ? 'Khazanah sudah dikumpul. Kembali ke peta untuk misi seterusnya.' : `Misi: bina ayat <b>${esc(m.fungsi)}</b>. Cari peti yang bercahaya.`}
+                <em class="info-bonus" id="info-bonus">Peti bonus biru: ${bilBonus()}/2 dibuka</em></span></div>
         </div>
-        <div class="arahan" id="arahan" hidden>Tekan <kbd>E</kbd> atau butang <b>Interaksi</b> untuk membuka peti</div>`, 'eksplor');
-    world.onDekatPeti = (dekat) => ($('#arahan').hidden = !dekat);
+        <div class="arahan" id="arahan" hidden></div>`, 'eksplor');
+    world.onDekatPeti = (dekat, jenis) => {
+        const a = $('#arahan');
+        a.hidden = !dekat;
+        if (dekat) a.innerHTML = `Tekan <kbd>E</kbd> atau butang <b>Interaksi</b> untuk membuka ${jenis === 'bonus' ? 'peti bonus syiling' : 'peti khazanah'}`;
+    };
     world.onInteraksi = () => bukaCabaran(i);
+    world.onBonus = (k) => {
+        if (bonus[k]) return;
+        const nilai = cfg.syiling_bonus ?? 20;
+        bonus[k] = true;
+        d.syiling += nilai;
+        world.bukaBonus(k);
+        bunyi.syiling();
+        hud(true);
+        simpan();
+        $('#info-bonus').textContent = `Peti bonus biru: ${bilBonus()}/2 dibuka`;
+        toast(`+${nilai} syiling bonus!${bilBonus() === 2 ? ' Semua peti bonus di sini sudah dibuka.' : ''}`);
+    };
     world.onLompat = () => bunyi.lompat();
 }
 
@@ -385,7 +407,7 @@ function tutupCabaran() {
     tutupModal();
     world.mode = 'explore';
     kawalan(true);
-    world.dekatPeti = false; // paparkan semula arahan jika masih dekat
+    world.sasaranDekat = null; // paparkan semula arahan jika masih dekat
 }
 
 function kepalaCabaran(i, langkah) {
@@ -773,8 +795,8 @@ function sediaKawalanSentuh() {
         akhirMaklum = Date.now();
         bunyi.salah();
         toast(terbuka
-            ? 'Khazanah di sini sudah dikumpul. Tekan Peta untuk misi seterusnya.'
-            : `Tiada apa untuk diinteraksi. Peti kira-kira ${jarak} langkah lagi: ikut cahaya kuning.`);
+            ? 'Semua peti di sini sudah dibuka. Tekan Peta untuk misi seterusnya.'
+            : `Tiada apa untuk diinteraksi. Peti terdekat kira-kira ${jarak} langkah lagi: ikut cahaya kuning atau biru.`);
     };
 }
 
