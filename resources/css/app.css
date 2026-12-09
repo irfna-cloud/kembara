@@ -386,3 +386,21 @@ h1, h2 { font-weight: 700; }
     .nod .huruf { width: 44px; height: 44px; font-size: 1.1rem; }
     .nod .label { font-size: 0.68rem; }
 }
+
+/* ---------------- gambar latar 2D ---------------- */
+#latar { position: fixed; inset: 0; z-index: 0; background: center / cover no-repeat; opacity: 0; transition: opacity 0.5s, transform 8s ease-out; transform: scale(1.04); }
+#kanvas { z-index: 1; }
+body[data-latar='kampung'] #latar { background-image: url('/images/latar-kampung.jpg'); opacity: 1; transform: scale(1); }
+body[data-latar='air-terjun'] #latar { background-image: url('/images/latar-air-terjun.jpg'); opacity: 1; transform: scale(1); }
+body[data-latar='air-terjun'] #latar::after { content: ''; position: absolute; inset: 0; background: rgb(10 30 50 / 0.25); }
+
+/* peta di atas gambar air terjun: kanvas peta lutsinar supaya pemandangan kelihatan */
+.peta { background: rgb(255 255 255 / 0.92); backdrop-filter: blur(3px); }
+.peta-kanvas { background: url('/images/latar-air-terjun.jpg') center / cover no-repeat; }
+.peta-kanvas::before { content: ''; position: absolute; inset: 0; background: rgb(255 255 255 / 0.12); }
+.laluan polyline { stroke: #fff6c8; filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.5)); }
+.nod { z-index: 1; }
+
+/* teks menu jelas di atas gambar */
+.menu-kaki { background: rgb(255 255 255 / 0.85); color: #1d2a44; padding: 0.2rem 0.8rem; border-radius: 999px; text-shadow: none; }
+.menu-kaki:empty { display: none; }

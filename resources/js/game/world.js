@@ -6,7 +6,7 @@ const SEMPADAN = 24;
 
 export class World {
     constructor(canvas) {
-        this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+        this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
         this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         this.renderer.shadowMap.enabled = true;
         this.renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -96,12 +96,28 @@ export class World {
         this.pratontonObj = null;
     }
 
+    // Mod latar: kanvas lutsinar supaya gambar latar (CSS) kelihatan; hanya watak/penjaga dilukis
+    modLatar() {
+        this.kosongkan();
+        this.scene.background = null;
+        this.scene.fog = null;
+        this.scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7a5a, 1.8));
+        const sun = new THREE.DirectionalLight(0xfff0d0, 2.2);
+        sun.position.set(3, 6, 8);
+        this.scene.add(sun);
+        this.mode = 'latar';
+        this.lokasiSemasa = 'latar';
+        this.camera.position.set(0, 1.9, 6.5);
+        this._lihat = new THREE.Vector3(0, 1.4, 0);
+        this.camera.lookAt(this._lihat);
+    }
+
     // Pratonton watak di hadapan istana (skrin pilih watak)
     pratonton(jenis) {
         if (this.pratontonObj) this.scene.remove(this.pratontonObj);
         this.pratontonObj = B.watak(jenis);
-        this.pratontonObj.position.set(-1.6, 0, 8);
-        this.pratontonObj.rotation.y = 0.3;
+        this.pratontonObj.position.set(-1.5, 0, 0);
+        this.pratontonObj.rotation.y = 0.35;
         this.scene.add(this.pratontonObj);
     }
 
@@ -170,7 +186,7 @@ export class World {
 
     letakPenjaga() {
         this.penjagaObj = B.penjaga();
-        this.tambah(this.penjagaObj, 0, 2);
+        this.tambah(this.penjagaObj, 0, 0);
     }
 
     orbit() {
@@ -547,6 +563,7 @@ export class World {
             this.tandaPeti.position.y = 2.4 + Math.sin(t * 3) * 0.2;
         }
         if (this.penjagaObj) this.penjagaObj.rotation.y = Math.sin(t * 0.8) * 0.15;
+        if (this.pratontonObj) this.pratontonObj.rotation.y = 0.35 + Math.sin(t * 0.9) * 0.25;
         if (this.air) {
             const pos = this.air.geometry.attributes.position;
             for (let i = 0; i < pos.count; i++) pos.setZ(i, Math.sin(pos.getX(i) * 0.6 + t * 2) * 0.08 + Math.cos(pos.getY(i) * 1.2 + t) * 0.05);

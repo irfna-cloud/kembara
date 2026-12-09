@@ -75,6 +75,11 @@ function simpan() {
     api.simpan(D().token, D(), D().syiling);
 }
 
+// Gambar latar 2D di belakang kanvas (kanvas lutsinar dalam mod latar)
+function latar(nama) {
+    document.body.dataset.latar = nama || '';
+}
+
 function toast(teks) {
     const t = document.createElement('div');
     t.className = 'toast';
@@ -88,8 +93,8 @@ function skrinMenu() {
     tutupModal();
     hud(false);
     kawalan(false);
-    world.binaIstana();
-    world.orbit();
+    world.modLatar();
+    latar('kampung');
     tunjuk(`
         <div class="menu">
             <div class="logo">
@@ -108,8 +113,6 @@ function skrinMenu() {
     $('[data-m=mula]').onclick = async () => {
         bunyi.mula();
         kemaskiniAudio();
-        tunjuk('');
-        await world.kameraKe([0, 3.2, 14], [0, 2.4, 4], 1.8);
         skrinWatak();
     };
     $('[data-m=sambung]').onclick = () => { bunyi.mula(); kemaskiniAudio(); sambung(); };
@@ -245,8 +248,12 @@ function skrinTema() {
 // ------------------------------------------------------------------ penjaga istana
 async function skrinPenjaga() {
     tunjuk('');
+    world.modLatar();
+    latar('kampung');
     world.letakPenjaga();
-    await world.kameraKe([2.5, 3, 8], [0, 2.1, 2], 1.4);
+    // angkat penjaga sedikit supaya tidak dilindungi kotak dialog
+    world.camera.position.set(0, 1.6, 7);
+    world.camera.lookAt(0, 0.4, 0);
     const d = D();
     const halaman = [
         `Selamat datang ke istana, ${esc(d.nama)}. Beta ialah Penjaga Khazanah Kerajaan.`,
@@ -278,12 +285,9 @@ const KEDUDUKAN = [[12, 78], [28, 52], [44, 76], [56, 40], [70, 68], [82, 34], [
 function skrinPeta() {
     tutupModal();
     kawalan(false);
+    world.modLatar();
     world.mode = 'map';
-    if (world.lokasiSemasa !== 'peta') {
-        world.binaIstana();
-        world.lokasiSemasa = 'peta';
-    }
-    world.orbit();
+    latar('air-terjun');
     hud(true);
     const d = D();
     const semua = S.bilSelesai() === 7;
@@ -649,8 +653,9 @@ function butangAkhir() {
     $('[data-l=baharu]').onclick = () => {
         const { nama, watak } = D();
         S.reset({ nama, watak });
-        world.binaIstana();
-        world.kameraKe([0, 3.2, 14], [0, 2.4, 4], 1).then(skrinTema);
+        world.modLatar();
+        latar('kampung');
+        skrinTema();
         hud(false);
         tunjuk('');
     };
