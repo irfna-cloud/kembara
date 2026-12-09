@@ -5,18 +5,86 @@ const { at, box, cyl, cone, sphere, WARNA } = B;
 const SEMPADAN = 24;
 
 // Sprite watak (gambar depan/sisi/belakang dari helaian watak)
-const pemuatTeks = new THREE.TextureLoader();
+const pemuatImej = new THREE.ImageLoader();
+
+// Muat tekstur dengan cubaan semula: sambungan yang terputus (rangkaian lemah)
+// tidak lagi meninggalkan latar hitam atau watak yang hilang.
+function muatTekstur(url, cubaan = 4) {
+    const t = new THREE.Texture();
+    const cuba = (baki) => pemuatImej.load(
+        url,
+        (img) => { t.image = img; t.needsUpdate = true; },
+        undefined,
+        () => baki > 0 && setTimeout(() => cuba(baki - 1), 700 * (cubaan - baki + 1)),
+    );
+    cuba(cubaan);
+    return t;
+}
 const cacheSprite = {};
 function teksturWatak(id) {
     if (!cacheSprite[id]) {
-        cacheSprite[id] = Object.fromEntries(['depan', 'sisi', 'belakang'].map((v) => {
-            const t = pemuatTeks.load(`/images/watak/sprite/${id}-${v}.webp`, undefined, undefined, () => delete cacheSprite[id]);
+        const muat = (url) => {
+            const t = muatTekstur(url);
             t.colorSpace = THREE.SRGBColorSpace;
-            t.anisotropy = 4;
-            return [v, t];
-        }));
+            t.anisotropy = 8;
+            return t;
+        };
+        cacheSprite[id] = {
+            // pandangan statik beresolusi tinggi (berdiri)
+            ...Object.fromEntries(['depan', 'sisi', 'belakang'].map((v) => [v, muat(`/images/watak/sprite/${id}-${v}.webp`)])),
+            // pose animasi daripada lembaran watak (skala piksel yang sama antara pose)
+            ...Object.fromEntries(['idle', 'walk', 'run', 'jump'].map((v) => [v, muat(`/images/watak/pose/${id}-${v}.webp`)])),
+        };
     }
     return cacheSprite[id];
+}
+
+// Bayang lembut di kaki (gradien bulat)
+let teksBayang = null;
+function teksturBayang() {
+    if (!teksBayang) {
+        const c = document.createElement('canvas');
+        c.width = c.height = 128;
+        const x = c.getContext('2d');
+        const gr = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+        gr.addColorStop(0, 'rgba(0,0,0,0.75)');
+        gr.addColorStop(0.45, 'rgba(0,0,0,0.4)');
+        gr.addColorStop(1, 'rgba(0,0,0,0)');
+        x.fillStyle = gr;
+        x.fillRect(0, 0, 128, 128);
+        teksBayang = new THREE.CanvasTexture(c);
+    }
+    return teksBayang;
+}
+
+// Bahan sprite watak: ikut cahaya lokasi, kaki lebih gelap (oklusi), dan
+// langkah kaki/ayunan tangan untuk pandangan belakang (ubah koordinat tekstur)
+function bahanWatak(map) {
+    const m = new THREE.MeshBasicMaterial({ map, transparent: true, alphaTest: 0.12, side: THREE.DoubleSide });
+    m.userData.u = { uLangkah: { value: 0 }, uBelakang: { value: 0 } };
+    m.onBeforeCompile = (sh) => {
+        Object.assign(sh.uniforms, m.userData.u);
+        sh.fragmentShader = sh.fragmentShader
+            .replace('void main() {', 'uniform float uLangkah;\nuniform float uBelakang;\nvoid main() {')
+            .replace('#include <map_fragment>', `
+                vec2 uvW = vMapUv;
+                if (uBelakang > 0.5) {
+                    // kaki kiri/kanan naik bergilir (paras pinggul ~0.47)
+                    float kiri = step(uvW.x, 0.5);
+                    float angkatK = max(0.0, (kiri > 0.5 ? uLangkah : -uLangkah)) * 0.06;
+                    uvW.y -= angkatK * smoothstep(0.47, 0.30, vMapUv.y);
+                    // tangan (lajur tepi) berayun bertentangan dengan kaki
+                    float tepi = smoothstep(0.26, 0.36, abs(vMapUv.x - 0.5));
+                    float angkatT = max(0.0, (kiri > 0.5 ? -uLangkah : uLangkah)) * 0.035;
+                    uvW.y -= angkatT * tepi * smoothstep(0.72, 0.55, vMapUv.y) * step(0.42, vMapUv.y);
+                }
+                vec4 sampledDiffuseColor = texture2D(map, uvW);
+                diffuseColor *= sampledDiffuseColor;
+                // oklusi lembut di kaki supaya watak "berpijak" pada tanah
+                diffuseColor.rgb *= mix(0.72, 1.0, smoothstep(0.0, 0.2, vMapUv.y));
+            `);
+    };
+    return m;
 }
 
 // Latar dan lantai setiap lokasi (gambar dari pereka)
@@ -32,7 +100,7 @@ const LATAR_LOKASI = {
 const cacheTeks = {};
 function teksturImej(nama) {
     if (!cacheTeks[nama]) {
-        const t = pemuatTeks.load(`/images/lokasi/${nama}.jpg`, undefined, undefined, () => delete cacheTeks[nama]); // cuba lagi lain kali jika gagal
+        const t = muatTekstur(`/images/lokasi/${nama}.jpg`);
         t.colorSpace = THREE.SRGBColorSpace;
         t.anisotropy = 8;
         t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping;
@@ -184,6 +252,7 @@ export class World {
         this.scene.background = new THREE.Color(langit);
         this.scene.fog = new THREE.Fog(langit, kabus[0], kabus[1]);
         this.scene.add(new THREE.HemisphereLight(0xfff4dc, 0x3a5a2a, ambien));
+        this.cahaya = { ambien, matahari, langit };
         const sun = new THREE.DirectionalLight(0xfff0d0, matahari);
         sun.position.set(20, 30, 15);
         sun.castShadow = true;
@@ -205,7 +274,7 @@ export class World {
         const J = 55; // jejari silinder (di luar sempadan pemain dan pokok pinggir)
         const T = 40; // tinggi silinder
         const peta = teksturImej(slug).clone();
-        peta.needsUpdate = true;
+        if (peta.image) peta.needsUpdate = true; // belum dimuat: sumber dikongsi dikemas kini apabila imej tiba
         // bilangan salinan bercermin (genap, supaya tiada sambungan) ikut nisbah gambar
         const nisbah = slug === 'singgahsana' ? 4.06 : 2.55;
         const n = Math.max(2, Math.round((2 * Math.PI * J) / (nisbah * T) / 2) * 2);
@@ -220,7 +289,7 @@ export class World {
         // lantai bertekstur
         if (this.tanahObj) {
             const lantai = teksturImej(c.lantai).clone();
-            lantai.needsUpdate = true;
+            if (lantai.image) lantai.needsUpdate = true;
             lantai.repeat.set(36, 36);
             // bahan baharu (B.mat dikongsi ikut warna; jangan ubah yang dikongsi)
             this.tanahObj.material = new THREE.MeshStandardMaterial({ map: lantai, color: c.warnaLantai ?? 0xffffff, roughness: 0.95 });
@@ -548,19 +617,30 @@ export class World {
         const tekstur = teksturWatak(B.idWatak(jenis));
         const geo = new THREE.PlaneGeometry(1, 1);
         geo.translate(0, 0.5, 0);
-        const papan = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tekstur.belakang, alphaTest: 0.4, side: THREE.DoubleSide }));
+        const papan = new THREE.Mesh(geo, bahanWatak(tekstur.belakang));
         papan.visible = false;
+        // ikut terang lokasi: watak tidak lagi kelihatan "ditampal" (terlalu terang dalam gua, dll.)
+        const c = this.cahaya || { ambien: 0.9, matahari: 2.4, langit: 0x7ec8ff };
+        const terang = THREE.MathUtils.clamp(0.36 + c.ambien * 0.3 + c.matahari * 0.12, 0.55, 0.97);
+        papan.material.color.setRGB(terang, terang * 0.985, terang * 0.95).lerp(new THREE.Color(c.langit), 0.06);
         const hadap = new THREE.Group(); // berpusing menghadap kamera (paksi Y)
         hadap.add(papan);
         p.add(hadap);
+        // kad bayang: tidak kelihatan, tetapi membentuk bayang siluet watak daripada matahari
+        const bahanBayang = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tekstur.belakang, alphaTest: 0.5 });
+        const kadBayang = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }));
+        kadBayang.castShadow = true;
+        kadBayang.customDepthMaterial = bahanBayang;
+        p.add(kadBayang);
         const bayang = new THREE.Mesh(
-            new THREE.CircleGeometry(0.5, 24),
-            new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.28, depthWrite: false }),
+            new THREE.PlaneGeometry(1.3, 1.3),
+            new THREE.MeshBasicMaterial({ map: teksturBayang(), transparent: true, opacity: 0.55, depthWrite: false }),
         );
         bayang.rotation.x = -Math.PI / 2;
         bayang.position.y = 0.03;
+        bayang.renderOrder = -1;
         p.add(bayang);
-        p.userData.sprite = { papan, hadap, bayang, tekstur, pandang: null, tinggi: 2.5 };
+        p.userData.sprite = { papan, hadap, bayang, kadBayang, bahanBayang, tekstur, pandang: null, bingkai: null, tinggi: 2.5 };
         p.position.set(x, 0, z);
         p.rotation.y = Math.PI;
         this.scene.add(p);
@@ -627,25 +707,48 @@ export class World {
         rel = Math.atan2(Math.sin(rel), Math.cos(rel));
         const sudut = Math.abs(rel);
         const pandang = sudut < Math.PI * 0.3 ? 'depan' : sudut > Math.PI * 0.7 ? 'belakang' : 'sisi';
-        if (pandang !== sp.pandang) {
-            sp.pandang = pandang;
-            sp.papan.material.map = sp.tekstur[pandang];
+        const bergerak = gerak.lengthSq() > 0.001;
+        const T = sp.tekstur;
+        const sedia = (t) => t && t.image && t.image.width;
+        // pilih bingkai: pose berjalan/berlari/melompat (kaki dan tangan bergerak) atau pandangan berdiri
+        let bingkai = pandang;
+        let pose = false;
+        if (pandang !== 'belakang') {
+            const langkah = Math.floor(P.fasa / Math.PI) % 2; // tukar setiap separuh kitaran langkah
+            let calon = null;
+            if (!P.darat) calon = 'jump';
+            else if (bergerak) calon = lari ? (langkah ? 'run' : 'walk') : (langkah ? 'walk' : 'idle');
+            if (calon && sedia(T[calon]) && sedia(T.idle)) { bingkai = calon; pose = true; }
+        }
+        if (bingkai !== sp.bingkai) {
+            sp.bingkai = bingkai;
+            sp.papan.material.map = T[bingkai];
             sp.papan.material.needsUpdate = true;
+            sp.bahanBayang.map = T[bingkai];
+            sp.bahanBayang.needsUpdate = true;
         }
         const img = sp.papan.material.map.image;
         sp.papan.visible = !!(img && img.width);
         const nisbah = sp.papan.visible ? img.width / img.height : 0.3;
-        const cermin = pandang === 'sisi' && rel < 0 ? -1 : 1;
+        // pose: tinggi ikut skala piksel pose "idle" supaya saiz watak konsisten antara pose
+        const tinggi = pose ? sp.tinggi * (img.height / T.idle.image.height) : sp.tinggi;
+        const cermin = (pose || pandang === 'sisi') && rel < 0 ? -1 : 1;
         sp.hadap.rotation.y = keKam - o.rotation.y;
-        // animasi: lantun dan goyang semasa berjalan/berlari, regang semasa melompat
-        const bergerak = gerak.lengthSq() > 0.001;
-        const kuat = bergerak ? (lari ? 1.7 : 1) : 0;
-        const regang = P.darat ? 1 : 1.06;
-        sp.papan.scale.set(sp.tinggi * nisbah * cermin / regang, sp.tinggi * regang, 1);
-        sp.papan.position.y = Math.abs(Math.sin(P.fasa)) * 0.1 * kuat;
-        sp.papan.rotation.z = Math.sin(P.fasa) * 0.05 * kuat;
+        // langkah kaki/ayunan tangan bagi pandangan belakang (shader)
+        const u = sp.papan.material.userData.u;
+        u.uBelakang.value = pandang === 'belakang' && bergerak && P.darat ? 1 : 0;
+        u.uLangkah.value = Math.sin(P.fasa);
+        // lantunan kecil sahaja: pose sudah menunjukkan langkah
+        const kuat = bergerak && P.darat ? (lari ? 1.4 : 1) : 0;
+        sp.papan.scale.set(tinggi * nisbah * cermin, tinggi, 1);
+        sp.papan.position.y = Math.abs(Math.sin(P.fasa)) * 0.05 * kuat;
+        sp.papan.rotation.z = pose ? 0 : Math.sin(P.fasa) * 0.02 * kuat;
+        // kad bayang menghadap arah matahari supaya bayang siluet penuh
+        sp.kadBayang.scale.set(tinggi * nisbah, tinggi, 1);
+        sp.kadBayang.rotation.y = Math.atan2(20, 15) - o.rotation.y;
         sp.bayang.position.y = 0.03 - o.position.y;
-        sp.bayang.scale.setScalar(Math.max(0.5, 1 - o.position.y * 0.15));
+        sp.bayang.scale.set(Math.max(0.45, 1 - o.position.y * 0.15), Math.max(0.35, 0.75 - o.position.y * 0.1), 1);
+        sp.bayang.material.opacity = Math.max(0.2, 0.55 - o.position.y * 0.08);
 
         // kamera orang ketiga
         const sasaranKam = new THREE.Vector3(o.position.x + Math.sin(this.yaw) * 7.5, o.position.y + 3.1, o.position.z + Math.cos(this.yaw) * 7.5);
