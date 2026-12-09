@@ -700,6 +700,7 @@ export class World {
     binaPetiAgung() {
         this.kosongkan();
         this.lokasi.singgahsana.call(this);
+        this._latarLokasi('singgahsana');
         const p = B.peti(WARNA.emas, 2.2);
         this.tambah(p.group, 0, -6);
         this.petiObj = p;

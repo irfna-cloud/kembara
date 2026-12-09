@@ -77,6 +77,9 @@ return [
     // dua peti bonus di setiap lokasi, sekali sahaja setiap peti
     'syiling_bonus' => 20,
 
+    // PIN halaman guru (/guru). Kosong = halaman ditutup.
+    'guru_pin' => env('GURU_PIN'),
+
     // Singkatan / ejaan tidak baku yang biasa digunakan murid
     'ejaan_salah' => [
         'x', 'tak', 'nk', 'nak', 'utk', 'dgn', 'yg', 'sbb', 'sy', 'kpd', 'pd', 'dlm', 'tu', 'ni',

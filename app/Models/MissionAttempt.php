@@ -7,13 +7,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class MissionAttempt extends Model
 {
-    protected $fillable = ['player_id', 'urutan', 'ayat', 'markah', 'status', 'pecahan', 'perlu_semakan_guru'];
+    protected $fillable = ['player_id', 'urutan', 'ayat', 'markah', 'status', 'pecahan', 'perlu_semakan_guru', 'ulasan_guru', 'disemak_pada'];
 
     protected function casts(): array
     {
         return [
             'pecahan' => 'array',
             'perlu_semakan_guru' => 'boolean',
+            'disemak_pada' => 'datetime',
         ];
     }
 
