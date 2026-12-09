@@ -10,13 +10,35 @@ const cacheSprite = {};
 function teksturWatak(id) {
     if (!cacheSprite[id]) {
         cacheSprite[id] = Object.fromEntries(['depan', 'sisi', 'belakang'].map((v) => {
-            const t = pemuatTeks.load(`/images/watak/sprite/${id}-${v}.webp`);
+            const t = pemuatTeks.load(`/images/watak/sprite/${id}-${v}.webp`, undefined, undefined, () => delete cacheSprite[id]);
             t.colorSpace = THREE.SRGBColorSpace;
             t.anisotropy = 4;
             return [v, t];
         }));
     }
     return cacheSprite[id];
+}
+
+// Latar dan lantai setiap lokasi (gambar dari pereka)
+const LATAR_LOKASI = {
+    balai: { lantai: 'tanah' },
+    perpustakaan: { lantai: 'batu' },
+    taman: { lantai: 'tanah' },
+    gua: { lantai: 'batu', warnaLantai: 0x9a90b4 },
+    sungai: { lantai: 'tanah' },
+    menara: { lantai: 'tanah' },
+    singgahsana: { lantai: 'batu' },
+};
+const cacheTeks = {};
+function teksturImej(nama) {
+    if (!cacheTeks[nama]) {
+        const t = pemuatTeks.load(`/images/lokasi/${nama}.jpg`, undefined, undefined, () => delete cacheTeks[nama]); // cuba lagi lain kali jika gagal
+        t.colorSpace = THREE.SRGBColorSpace;
+        t.anisotropy = 8;
+        t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping;
+        cacheTeks[nama] = t;
+    }
+    return cacheTeks[nama];
 }
 
 export class World {
@@ -156,7 +178,37 @@ export class World {
         t.rotation.x = -Math.PI / 2;
         t.receiveShadow = true;
         this.scene.add(t);
+        this.tanahObj = t;
         return sun;
+    }
+
+    // Silinder latar mengelilingi lokasi + tekstur lantai
+    _latarLokasi(slug) {
+        const c = LATAR_LOKASI[slug];
+        if (!c) return;
+        const J = 55; // jejari silinder (di luar sempadan pemain dan pokok pinggir)
+        const T = 40; // tinggi silinder
+        const peta = teksturImej(slug).clone();
+        peta.needsUpdate = true;
+        // bilangan salinan bercermin (genap, supaya tiada sambungan) ikut nisbah gambar
+        const nisbah = slug === 'singgahsana' ? 4.06 : 2.55;
+        const n = Math.max(2, Math.round((2 * Math.PI * J) / (nisbah * T) / 2) * 2);
+        peta.repeat.set(n, 1);
+        peta.offset.x = (((0.5 - 0.5 * n) % 2) + 2) % 2; // salinan pertama tepat di hadapan kamera
+        const geo = new THREE.CylinderGeometry(J, J, T, 96, 1, true);
+        geo.scale(-1, 1, 1); // dilihat dari dalam: elak imej terbalik kiri-kanan
+        const latar = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: peta, side: THREE.DoubleSide, fog: false }));
+        latar.position.y = T / 2 - 8; // ufuk gambar kira-kira paras mata
+        this.scene.add(latar);
+        this.scene.fog = null;
+        // lantai bertekstur
+        if (this.tanahObj) {
+            const lantai = teksturImej(c.lantai).clone();
+            lantai.needsUpdate = true;
+            lantai.repeat.set(36, 36);
+            // bahan baharu (B.mat dikongsi ikut warna; jangan ubah yang dikongsi)
+            this.tanahObj.material = new THREE.MeshStandardMaterial({ map: lantai, color: c.warnaLantai ?? 0xffffff, roughness: 0.95 });
+        }
     }
 
     halang(x, z, r) {
@@ -240,6 +292,7 @@ export class World {
     binaLokasi(slug, i) {
         this.kosongkan();
         const r = this.lokasi[slug].call(this);
+        this._latarLokasi(slug);
         this.lokasiSemasa = slug;
         // peti misi
         const p = B.peti(r.warnaPeti ?? WARNA.kayu);
@@ -319,9 +372,9 @@ export class World {
             this._asas({ langit: 0x1a1430, kabus: [10, 40], tanah: 0x5a5068, ambien: 0.45, matahari: 0.35 });
             for (let i = 0; i < 40; i++) {
                 const a = (i / 40) * Math.PI * 2;
-                const r = 18 + Math.random() * 4;
+                const r = 34 + Math.random() * 4; // di luar jarak kamera; latar gambar menjadi dinding gua
                 const b = B.batu(2 + Math.random() * 2);
-                this.tambah(b, Math.cos(a) * r, Math.sin(a) * r, 2.5);
+                this.tambah(b, Math.cos(a) * r, Math.sin(a) * r);
             }
             for (let i = 0; i < 10; i++) {
                 const x = (Math.random() - 0.5) * 26;
@@ -389,7 +442,7 @@ export class World {
             return { spawn: [0, 14], peti: [7, -6] };
         },
         singgahsana() {
-            this._asas({ langit: 0x3a1a40, kabus: [25, 70], tanah: 0x8a2a5a, ambien: 0.8, matahari: 1.3 });
+            this._asas({ langit: 0x8fd4ff, kabus: [25, 70], tanah: 0x8a2a5a, ambien: 1, matahari: 2 });
             this.tambah(box(5, 0.05, 32, 0xb01e2e), 0, 0, 0, 0.03);
             for (let z = -14; z <= 10; z += 6) for (const x of [-6, 6]) this.tambah(B.tiang(7, 0x7a1a24), x, z, 0.6);
             const pentas = box(10, 1, 6, WARNA.emas, { metalness: 0.4 });
@@ -400,7 +453,6 @@ export class World {
             takhta.add(at(cone(0.8, 1.2, WARNA.emas, 6, { metalness: 0.6 }), 0, 3.8, -0.8));
             this.tambah(takhta, 0, -18, 0, 1);
             for (const x of [-12, -8, 8, 12]) this.tambah(B.tanglung(0xffd36b), x, -16);
-            for (let i = 0; i < 10; i++) this.tambah(box(0.3, 9, 30, 0x4a1016), i < 5 ? -16 : 16, -4, 0, 4.5);
             return { spawn: [0, 12], peti: [0, -12], warnaPeti: 0x5a1f18 };
         },
     };
@@ -511,9 +563,9 @@ export class World {
         sp.bayang.scale.setScalar(Math.max(0.5, 1 - o.position.y * 0.15));
 
         // kamera orang ketiga
-        const sasaranKam = new THREE.Vector3(o.position.x + Math.sin(this.yaw) * 7.5, o.position.y + 4.2, o.position.z + Math.cos(this.yaw) * 7.5);
+        const sasaranKam = new THREE.Vector3(o.position.x + Math.sin(this.yaw) * 7.5, o.position.y + 3.1, o.position.z + Math.cos(this.yaw) * 7.5);
         this.camera.position.lerp(sasaranKam, Math.min(1, dt * 6));
-        this._lihat = new THREE.Vector3(o.position.x, o.position.y + 1.6, o.position.z);
+        this._lihat = new THREE.Vector3(o.position.x, o.position.y + 2.1, o.position.z);
         this.camera.lookAt(this._lihat);
 
         // dekat peti?
