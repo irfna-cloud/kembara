@@ -4,6 +4,21 @@ import * as B from './builders.js';
 const { at, box, cyl, cone, sphere, WARNA } = B;
 const SEMPADAN = 24;
 
+// Sprite watak (gambar depan/sisi/belakang dari helaian watak)
+const pemuatTeks = new THREE.TextureLoader();
+const cacheSprite = {};
+function teksturWatak(id) {
+    if (!cacheSprite[id]) {
+        cacheSprite[id] = Object.fromEntries(['depan', 'sisi', 'belakang'].map((v) => {
+            const t = pemuatTeks.load(`/images/watak/sprite/${id}-${v}.webp`);
+            t.colorSpace = THREE.SRGBColorSpace;
+            t.anisotropy = 4;
+            return [v, t];
+        }));
+    }
+    return cacheSprite[id];
+}
+
 export class World {
     constructor(canvas) {
         this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -392,7 +407,23 @@ export class World {
 
     // ---------- pemain ----------
     letakPemain(jenis, [x, z]) {
-        const p = B.watak(jenis);
+        const p = new THREE.Group();
+        const tekstur = teksturWatak(B.idWatak(jenis));
+        const geo = new THREE.PlaneGeometry(1, 1);
+        geo.translate(0, 0.5, 0);
+        const papan = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tekstur.belakang, alphaTest: 0.4, side: THREE.DoubleSide }));
+        papan.visible = false;
+        const hadap = new THREE.Group(); // berpusing menghadap kamera (paksi Y)
+        hadap.add(papan);
+        p.add(hadap);
+        const bayang = new THREE.Mesh(
+            new THREE.CircleGeometry(0.5, 24),
+            new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.28, depthWrite: false }),
+        );
+        bayang.rotation.x = -Math.PI / 2;
+        bayang.position.y = 0.03;
+        p.add(bayang);
+        p.userData.sprite = { papan, hadap, bayang, tekstur, pandang: null, tinggi: 2.5 };
         p.position.set(x, 0, z);
         p.rotation.y = Math.PI;
         this.scene.add(p);
@@ -451,13 +482,33 @@ export class World {
         o.position.y += P.vy * dt;
         if (o.position.y <= 0) { o.position.y = 0; P.vy = 0; P.darat = true; }
 
-        // animasi berjalan
-        const b = o.userData.bahagian;
-        const ayun = Math.sin(P.fasa) * (gerak.lengthSq() > 0.001 ? (lari ? 0.9 : 0.6) : 0);
-        b.kakiKiri.rotation.x = ayun;
-        b.kakiKanan.rotation.x = -ayun;
-        b.tanganKiri.rotation.x = -ayun;
-        b.tanganKanan.rotation.x = ayun;
+        // sprite: pilih pandangan depan/sisi/belakang ikut arah watak berbanding kamera
+        const sp = o.userData.sprite;
+        const kam = this.camera.position;
+        const keKam = Math.atan2(kam.x - o.position.x, kam.z - o.position.z);
+        let rel = o.rotation.y - keKam;
+        rel = Math.atan2(Math.sin(rel), Math.cos(rel));
+        const sudut = Math.abs(rel);
+        const pandang = sudut < Math.PI * 0.3 ? 'depan' : sudut > Math.PI * 0.7 ? 'belakang' : 'sisi';
+        if (pandang !== sp.pandang) {
+            sp.pandang = pandang;
+            sp.papan.material.map = sp.tekstur[pandang];
+            sp.papan.material.needsUpdate = true;
+        }
+        const img = sp.papan.material.map.image;
+        sp.papan.visible = !!(img && img.width);
+        const nisbah = sp.papan.visible ? img.width / img.height : 0.3;
+        const cermin = pandang === 'sisi' && rel < 0 ? -1 : 1;
+        sp.hadap.rotation.y = keKam - o.rotation.y;
+        // animasi: lantun dan goyang semasa berjalan/berlari, regang semasa melompat
+        const bergerak = gerak.lengthSq() > 0.001;
+        const kuat = bergerak ? (lari ? 1.7 : 1) : 0;
+        const regang = P.darat ? 1 : 1.06;
+        sp.papan.scale.set(sp.tinggi * nisbah * cermin / regang, sp.tinggi * regang, 1);
+        sp.papan.position.y = Math.abs(Math.sin(P.fasa)) * 0.1 * kuat;
+        sp.papan.rotation.z = Math.sin(P.fasa) * 0.05 * kuat;
+        sp.bayang.position.y = 0.03 - o.position.y;
+        sp.bayang.scale.setScalar(Math.max(0.5, 1 - o.position.y * 0.15));
 
         // kamera orang ketiga
         const sasaranKam = new THREE.Vector3(o.position.x + Math.sin(this.yaw) * 7.5, o.position.y + 4.2, o.position.z + Math.cos(this.yaw) * 7.5);
