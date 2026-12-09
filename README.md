@@ -65,3 +65,17 @@ Jangan commit fail `.env`.
 
 Fungsi ayat bagi setiap huruf dalam `config/kembara.php` ialah **cadangan sementara**.
 Gantikan dengan akronim rasmi produk Mira.
+
+## Publish di Render
+
+Projek ini dideploy sebagai Docker (`Dockerfile`, `docker/`, `render.yaml`).
+
+1. Render Dashboard > **New > Blueprint** > pilih repo `kembara` (Render membaca `render.yaml`).
+2. Isi nilai rahsia apabila diminta:
+   - `APP_KEY`: jalankan `php artisan key:generate --show` dan salin hasilnya (bermula `base64:`)
+   - `DB_USERNAME`: `postgres.<project-ref>` (Supabase > Connect > Session pooler)
+   - `DB_PASSWORD`: kata laluan pangkalan data Supabase
+3. Setiap kali bekas bermula, `docker/start.sh` menjalankan `config:cache`, `route:cache`,
+   `view:cache` dan `migrate --force`. Seed bank soalan dijalankan sekali sahaja dari komputer:
+   `php artisan db:seed --force` (sudah dibuat).
+4. Pelan percuma tidur selepas 15 minit tanpa pelawat; lawatan pertama selepas itu mengambil masa ~1 minit.
