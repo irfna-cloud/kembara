@@ -289,14 +289,15 @@ async function skrinPenjaga() {
 }
 
 // ------------------------------------------------------------------ peta
-const KEDUDUKAN = [[12, 78], [28, 52], [44, 76], [56, 40], [70, 68], [82, 34], [90, 70]];
+// Kedudukan (%) ikut tempat dalam gambar peta: rumah kayu, rumah kecil, taman, gua, jambatan, air terjun, istana
+const KEDUDUKAN = [[27, 44], [46, 48], [52, 66], [62, 36], [68, 60], [86, 48], [88, 24]];
 
 function skrinPeta() {
     tutupModal();
     kawalan(false);
     world.modLatar();
     world.mode = 'map';
-    latar('air-terjun');
+    latar('peta');
     hud(true);
     const d = D();
     const semua = S.bilSelesai() === 7;
@@ -304,7 +305,7 @@ function skrinPeta() {
         <div class="peta">
             <h2>Peta Kerajaan</h2>
             <p class="peta-sub">${semua ? 'Semua khazanah telah dikumpul! Bukalah Peti Agung.' : 'Pilih lokasi yang terbuka. Lokasi seterusnya terbuka apabila misi sebelumnya selesai.'}</p>
-            <div class="peta-kanvas">
+            <div class="peta-gulung"><div class="peta-kanvas">
                 <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="laluan">
                     <polyline points="${KEDUDUKAN.map(([x, y]) => `${x},${y}`).join(' ')}" />
                 </svg>
@@ -315,13 +316,20 @@ function skrinPeta() {
                         <span class="label">${esc(m.lokasi)}<small>${st === 'kunci' ? 'Terkunci' : st === 'selesai' ? m.permata + ' ✓' : m.fungsi}</small></span>
                     </button>`;
                 }).join('')}
-            </div>
+            </div></div>
+            ${innerWidth < 760 ? '<p class="peta-petua">Leret peta ke kiri dan kanan ›</p>' : ''}
             <div class="baris-butang">
                 <button class="btn" data-bunyi data-p="menu">Menu Utama</button>
                 ${semua ? '<button class="btn utama berkilau" data-p="agung">Buka Peti Agung</button>' : ''}
             </div>
         </div>`, 'tengah');
     $$('.nod:not([disabled])').forEach((b) => (b.onclick = () => { bunyi.klik(); masukLokasi(+b.dataset.i); }));
+    // skrin sempit: tatal peta ke lokasi yang sedang terbuka
+    const gulung = $('.peta-gulung');
+    const sasar = $('.nod.terbuka') || $$('.nod.selesai').pop();
+    if (gulung && sasar && gulung.scrollWidth > gulung.clientWidth) {
+        gulung.scrollLeft = sasar.offsetLeft - gulung.clientWidth / 2;
+    }
     $('[data-p=menu]').onclick = skrinMenu;
     const ag = $('[data-p=agung]');
     if (ag) ag.onclick = () => { bunyi.klik(); petiAgung(); };

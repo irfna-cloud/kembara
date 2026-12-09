@@ -461,3 +461,21 @@ body[data-latar='air-terjun'] #latar::after { content: ''; position: absolute; i
         6px 9px 0 #3a0812, 0 14px 18px rgb(0 0 0 / 0.45);
 }
 .logo .reben, .logo p.reben { color: #ffd84a; font-size: clamp(1rem, 2.8vw, 1.45rem); }
+
+/* ---------------- peta misi (gambar peta baharu) ---------------- */
+body[data-latar='peta'] #latar { background-image: url('/images/peta-misi.jpg'); opacity: 1; transform: scale(1.06); filter: blur(4px) brightness(0.8); }
+.peta { width: min(1100px, 100%); }
+.peta-kanvas { height: auto; aspect-ratio: 16 / 9; max-height: 70vh; margin: 0 auto; background: url('/images/peta-misi.jpg') center / 100% 100% no-repeat; }
+.peta-kanvas::before { background: none; }
+.laluan polyline { stroke: #ffe27a; stroke-width: 4; stroke-dasharray: 10 8; }
+.nod .label { white-space: nowrap; }
+
+.laluan polyline { stroke: #fff1a8; stroke-width: 7; stroke-dasharray: 14 10; filter: drop-shadow(0 0 2px #3a1d00) drop-shadow(0 2px 3px rgb(0 0 0 / 0.6)); }
+.peta-gulung { border-radius: 18px; }
+.peta-petua { text-align: center; font-size: 0.8rem; color: #50607e; margin: 0.4rem 0 0; }
+@media (max-width: 760px) {
+    .peta-gulung { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 3px solid #1d2a44; }
+    .peta-gulung .peta-kanvas { width: 760px; max-width: none; max-height: none; border: 0; border-radius: 0; }
+    .peta-gulung .nod .huruf { width: 48px; height: 48px; font-size: 1.2rem; }
+    .peta-gulung .nod .label { font-size: 0.75rem; }
+}
