@@ -3,7 +3,7 @@ import { api } from './api.js';
 import { bunyi, kemaskini as kemaskiniAudio } from './audio.js';
 import * as S from './store.js';
 import { semakOffline, semakanAkhirOffline } from './evaluator.js';
-import { WARNA_PERMATA } from './builders.js';
+import { WARNA_PERMATA, WATAK, idWatak } from './builders.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -51,8 +51,11 @@ function hud(papar) {
     const d = D();
     h.innerHTML = `
         <div class="hud-kiri">
-            <div class="hud-nama">${esc(d.nama)} <span>${d.watak === 'pahlawan' ? 'Pahlawan' : 'Srikandi'}</span></div>
-            <div class="hud-tema">${esc(bank?.nama ?? '')}</div>
+            <img class="hud-avatar" src="/images/watak/${idWatak(d.watak)}.jpg" alt="">
+            <div>
+                <div class="hud-nama">${esc(d.nama)} <span>${WATAK[idWatak(d.watak)].nama}</span></div>
+                <div class="hud-tema">${esc(bank?.nama ?? '')}</div>
+            </div>
         </div>
         <div class="hud-permata">
             ${cfg.misi.map((m, i) => `<div class="slot ${d.misi[i].selesai ? 'ada' : ''}" style="--w:${hex(WARNA_PERMATA[i])}" title="${esc(m.permata)}"><span>${m.huruf}</span></div>`).join('')}
@@ -101,7 +104,7 @@ function skrinMenu() {
             <div class="logo">
                 <div class="logo-kecil">Misteri Tujuh Khazanah</div>
                 <h1>KEMBARA</h1>
-                <p>Bina ayat, kumpul khazanah, takluki karangan.</p>
+                <p class="reben">Mengembara Mencari Isi, Menjana Karangan Berkualiti</p>
             </div>
             <div class="menu-butang">
                 <button class="btn utama" data-bunyi data-m="mula">Mula Permainan</button>
@@ -166,19 +169,23 @@ function modalTetapan() {
 // ------------------------------------------------------------------ watak dan tema
 function skrinWatak() {
     const d = D();
-    let jenis = d.watak || 'pahlawan';
+    let jenis = idWatak(d.watak);
     world.pratonton(jenis);
     tunjuk(`
-        <div class="panel panel-kanan">
+        <div class="panel panel-kanan panel-watak">
             <div class="langkah">Langkah 1 / 2</div>
             <h2>Siapakah anda, wahai pengembara?</h2>
             <label class="medan">Nama
                 <input id="nama" maxlength="40" placeholder="Tulis nama anda" value="${esc(d.nama)}" autocomplete="off">
             </label>
             <div class="pilih-watak">
-                <button class="kad-watak" data-w="pahlawan"><b>Pahlawan</b><span>Tanjak dan samping songket</span></button>
-                <button class="kad-watak" data-w="srikandi"><b>Srikandi</b><span>Tudung dan baju kurung</span></button>
+                ${Object.entries(WATAK).map(([id, w]) => `
+                    <button class="kad-watak" data-w="${id}" title="${esc(w.ket)}">
+                        <img src="/images/watak/${id}.jpg" alt="${esc(w.nama)}" loading="eager">
+                        <b>${esc(w.nama)}</b><span>${esc(w.jenis)}</span>
+                    </button>`).join('')}
             </div>
+            <p class="ket-watak" id="ket-watak"></p>
             <p class="ralat" id="ralat"></p>
             <div class="baris-butang">
                 <button class="btn" data-bunyi data-k="kembali">Kembali</button>
@@ -188,6 +195,7 @@ function skrinWatak() {
     const pilih = (w) => {
         jenis = w;
         $$('.kad-watak').forEach((b) => b.classList.toggle('aktif', b.dataset.w === w));
+        $('#ket-watak').innerHTML = `<b>${esc(WATAK[w].nama)}</b> · ${esc(WATAK[w].jenis)} · ${esc(WATAK[w].ket)}`;
         world.pratonton(w);
     };
     $$('.kad-watak').forEach((b) => (b.onclick = () => { bunyi.klik(); pilih(b.dataset.w); }));

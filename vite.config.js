@@ -15,6 +15,12 @@ export default defineConfig({
                 bunny('Fredoka', {
                     weights: [500, 600, 700],
                 }),
+                bunny('Rye', {
+                    weights: [400],
+                }),
+                bunny('Kaushan Script', {
+                    weights: [400],
+                }),
             ],
         }),
         tailwindcss(),

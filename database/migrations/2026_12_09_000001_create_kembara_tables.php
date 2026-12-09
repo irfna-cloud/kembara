@@ -36,7 +36,7 @@ return new class extends Migration
             $table->id();
             $table->uuid('token')->unique();
             $table->string('nama', 60);
-            $table->string('watak', 20); // pahlawan | srikandi
+            $table->string('watak', 20); // adi | iskandar | aisyah | melati
             $table->string('tema');
             $table->unsignedInteger('syiling')->default(0);
             $table->json('kemajuan')->nullable();

@@ -51,7 +51,7 @@ class GameController extends Controller
     {
         $data = $request->validate([
             'nama' => 'required|string|max:60',
-            'watak' => 'required|in:pahlawan,srikandi',
+            'watak' => 'required|in:adi,iskandar,aisyah,melati',
             'tema' => 'required|exists:themes,slug',
         ]);
 

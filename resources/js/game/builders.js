@@ -209,40 +209,65 @@ function muka(g, y, z) {
     g.add(at(box(0.05, 0.05, 0.02, 0x5a1a1a), 0.15, y - 0.1, z));
 }
 
-// Watak pemain gaya blok: Pahlawan (tanjak, baju Melayu, samping) atau Srikandi (tudung, baju kurung)
-export function watak(jenis = 'pahlawan') {
+// Empat watak pengembara (ikut potret dalam public/images/watak)
+export const WATAK = {
+    adi: { nama: 'Adi', jenis: 'Pahlawan', ket: 'Ceria dan berani', baju: 0x8a1f35, hiasan: 0xe0b04a, seluar: 0x6b4a2b, tutup: 'tengkolok', warnaTutup: 0x7a1830 },
+    iskandar: { nama: 'Iskandar', jenis: 'Pahlawan', ket: 'Tenang dan bijak', baju: 0x3f6b3a, hiasan: 0xe0b04a, seluar: 0x3a3330, tutup: 'tengkolok', warnaTutup: 0x355e32 },
+    aisyah: { nama: 'Aisyah', jenis: 'Srikandi', ket: 'Teliti, membawa kompas', baju: 0x8a1f35, hiasan: 0xe0b04a, seluar: 0x8a1f35, tutup: 'tudung', warnaTutup: 0xf1e2c8, kain: true },
+    melati: { nama: 'Melati', jenis: 'Srikandi', ket: 'Kreatif, membawa peta', baju: 0xd97a8a, hiasan: 0xf0c060, seluar: 0xd97a8a, tutup: 'rambut', warnaTutup: 0x5a3220, kain: true },
+};
+// simpanan lama (pahlawan/srikandi) dipetakan kepada watak baharu
+export const idWatak = (j) => (WATAK[j] ? j : j === 'srikandi' ? 'aisyah' : 'adi');
+
+// Watak pemain gaya blok: baju berhias, beg galas, but kulit
+export function watak(id = 'adi') {
+    const w = WATAK[idWatak(id)];
     const g = new THREE.Group();
     const kulit = 0xf2c28b;
-    const pahlawan = jenis === 'pahlawan';
-    const baju = pahlawan ? 0x1e9e5a : 0xe0457b;
-    const seluar = pahlawan ? 0x23408e : 0xe0457b;
+    const kulitBut = 0x6b3f22;
     const bahagian = {};
 
     const kaki = (x) => {
         const p = new THREE.Group();
         p.position.set(x, 0.9, 0);
-        p.add(at(box(0.38, 0.9, 0.4, seluar), 0, -0.45, 0));
+        if (!w.kain) p.add(at(box(0.38, 0.6, 0.4, w.seluar), 0, -0.3, 0));
+        p.add(at(box(0.4, 0.34, 0.44, kulitBut), 0, -0.72, 0.02)); // but
+        p.add(at(box(0.41, 0.05, 0.45, 0xd9b48a), 0, -0.56, 0.02)); // tali but
         return p;
     };
     bahagian.kakiKiri = kaki(-0.2);
     bahagian.kakiKanan = kaki(0.2);
     g.add(bahagian.kakiKiri, bahagian.kakiKanan);
 
-    g.add(at(box(0.8, 0.85, 0.42, baju), 0, 1.33, 0));
-    if (pahlawan) {
-        g.add(at(box(0.84, 0.3, 0.46, 0xffc531), 0, 0.98, 0)); // samping songket
-        g.add(at(box(0.84, 0.06, 0.47, 0xd9302c), 0, 1.06, 0));
-        g.add(at(box(0.1, 0.1, 0.1, 0xffc531), 0, 1.62, 0.22)); // butang
+    // badan + hiasan songket
+    g.add(at(box(0.8, 0.85, 0.42, w.baju), 0, 1.33, 0));
+    g.add(at(box(0.82, 0.08, 0.44, w.hiasan), 0, 0.95, 0));
+    g.add(at(box(0.1, 0.8, 0.43, w.hiasan), 0.08, 1.33, 0.005));
+    g.add(at(box(0.84, 0.1, 0.46, 0x6b3f22), 0, 1.12, 0)); // tali pinggang
+    g.add(at(box(0.14, 0.12, 0.47, 0xe0b04a), 0, 1.12, 0.005)); // kepala tali pinggang
+    g.add(at(box(0.12, 0.9, 0.44, 0x6b3f22), -0.12, 1.38, 0.01).rotateZ(0.6)); // tali beg silang
+    if (w.kain) {
+        g.add(at(box(0.92, 0.75, 0.52, w.baju), 0, 0.55, 0)); // kain labuh
+        g.add(at(box(0.93, 0.08, 0.53, w.hiasan), 0, 0.22, 0));
     } else {
-        g.add(at(box(0.9, 0.55, 0.5, baju), 0, 0.62, 0)); // kain kurung
-        g.add(at(box(0.84, 0.08, 0.46, 0xffc531), 0, 1.0, 0));
+        g.add(at(box(0.84, 0.25, 0.44, w.baju), 0, 0.85, 0)); // hujung baju
+        g.add(at(box(0.86, 0.06, 0.45, w.hiasan), 0, 0.74, 0));
     }
+
+    // beg galas dan tikar gulung
+    g.add(at(box(0.62, 0.7, 0.3, 0x7a5030), 0, 1.35, -0.36));
+    g.add(at(box(0.5, 0.2, 0.06, 0x5e3a20), 0, 1.25, -0.52));
+    const gulung = cyl(0.14, 0.14, 0.7, 0xc9a06a, 8);
+    gulung.rotation.z = Math.PI / 2;
+    gulung.position.set(0, 1.78, -0.36);
+    g.add(gulung);
 
     const tangan = (x) => {
         const p = new THREE.Group();
         p.position.set(x, 1.72, 0);
-        p.add(at(box(0.36, 0.6, 0.38, baju), 0, -0.25, 0));
-        p.add(at(box(0.34, 0.28, 0.36, kulit), 0, -0.68, 0));
+        p.add(at(box(0.36, 0.6, 0.38, w.baju), 0, -0.25, 0));
+        p.add(at(box(0.38, 0.08, 0.4, w.hiasan), 0, -0.5, 0));
+        p.add(at(box(0.34, 0.26, 0.36, 0x4a2e1c), 0, -0.68, 0)); // sarung tangan
         return p;
     };
     bahagian.tanganKiri = tangan(-0.59);
@@ -253,19 +278,40 @@ export function watak(jenis = 'pahlawan') {
     g.add(at(box(0.66, 0.62, 0.62, kulit), 0, 2.08, 0));
     muka(g, 2.08, 0.32);
 
-    if (pahlawan) {
-        g.add(at(box(0.72, 0.16, 0.68, 0xd9302c), 0, 2.44, 0)); // ikatan tanjak
-        const tanjak = box(0.5, 0.42, 0.5, 0xffc531);
-        tanjak.position.set(0.08, 2.68, 0);
-        tanjak.rotation.z = -0.35;
-        g.add(tanjak);
+    if (w.tutup === 'tengkolok') {
+        g.add(at(box(0.72, 0.1, 0.68, 0x1c1410), 0, 2.36, 0)); // rambut
+        g.add(at(box(0.72, 0.22, 0.68, w.warnaTutup), 0, 2.5, 0));
+        g.add(at(box(0.74, 0.05, 0.7, w.hiasan), 0, 2.43, 0));
+        const lipat = box(0.46, 0.3, 0.5, w.warnaTutup);
+        lipat.position.set(0.1, 2.68, 0);
+        lipat.rotation.z = -0.35;
+        g.add(lipat);
+        g.add(at(box(0.48, 0.04, 0.52, w.hiasan), 0.12, 2.6, 0).rotateZ(-0.35));
+    } else if (w.tutup === 'tudung') {
+        const t = w.warnaTutup;
+        g.add(at(box(0.74, 0.2, 0.7, t), 0, 2.45, -0.02));
+        g.add(at(box(0.1, 0.66, 0.7, t), -0.37, 2.06, -0.02));
+        g.add(at(box(0.1, 0.66, 0.7, t), 0.37, 2.06, -0.02));
+        g.add(at(box(0.74, 0.7, 0.1, t), 0, 2.06, -0.36));
+        g.add(at(box(0.92, 0.3, 0.52, t), 0, 1.68, 0.02));
+        g.add(at(box(0.6, 0.06, 0.02, 0xe8a0b0), 0, 2.33, 0.33)); // anak tudung
     } else {
-        // tudung membalut kepala
-        g.add(at(box(0.74, 0.2, 0.7, 0x7b5cff), 0, 2.45, -0.02));
-        g.add(at(box(0.1, 0.66, 0.7, 0x7b5cff), -0.37, 2.06, -0.02));
-        g.add(at(box(0.1, 0.66, 0.7, 0x7b5cff), 0.37, 2.06, -0.02));
-        g.add(at(box(0.74, 0.7, 0.1, 0x7b5cff), 0, 2.06, -0.36));
-        g.add(at(box(0.9, 0.3, 0.5, 0x7b5cff), 0, 1.68, 0));
+        // rambut panjang berombak + bunga
+        const r = w.warnaTutup;
+        g.add(at(box(0.74, 0.18, 0.7, r), 0, 2.44, -0.02));
+        g.add(at(box(0.12, 0.8, 0.66, r), -0.38, 1.98, -0.04));
+        g.add(at(box(0.12, 0.8, 0.66, r), 0.38, 1.98, -0.04));
+        g.add(at(box(0.76, 1.1, 0.14, r), 0, 1.86, -0.36));
+        g.add(at(box(0.24, 0.06, 0.04, r), -0.2, 2.33, 0.32)); // jambul
+        const bunga = new THREE.Group();
+        for (let i = 0; i < 5; i++) {
+            const k = box(0.1, 0.1, 0.04, 0xff7aa8);
+            k.position.set(Math.cos((i / 5) * Math.PI * 2) * 0.08, Math.sin((i / 5) * Math.PI * 2) * 0.08, 0);
+            bunga.add(k);
+        }
+        bunga.add(box(0.07, 0.07, 0.05, 0xffd84a));
+        bunga.position.set(0.3, 2.38, 0.28);
+        g.add(bunga);
     }
     g.userData.bahagian = bahagian;
     return g;
