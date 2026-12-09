@@ -26,6 +26,8 @@ class BankSoalanSeeder extends Seeder
                     'contoh' => $misi['contoh'],
                 ]);
             }
+            // buang misi lama di luar formula semasa (contoh: urutan 6 daripada versi 7 huruf)
+            $theme->missions()->where('urutan', '>=', count($data['misi']))->delete();
         }
     }
 }

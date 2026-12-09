@@ -102,7 +102,7 @@ function skrinMenu() {
     tunjuk(`
         <div class="menu">
             <div class="logo">
-                <div class="logo-kecil">Misteri Tujuh Khazanah</div>
+                <div class="logo-kecil">Misteri Enam Khazanah</div>
                 <h1>KEMBARA</h1>
                 <p class="reben">Mengembara Mencari Isi, Menjana Karangan Berkualiti</p>
             </div>
@@ -135,7 +135,9 @@ function modalCara() {
             <li>Hampiri peti bercahaya: cari kata kunci, susun frasa, kemudian bina ayat sendiri.</li>
             <li>Ayat yang betul membuka peti: anda dapat permata dan 100 syiling.</li>
             <li>Setiap lokasi ada dua peti bonus biru: +20 syiling setiap satu (sekali sahaja).</li>
-            <li>Lengkapkan K → E → M → B → A → R → A, kemudian buka Peti Agung untuk menyunting perenggan dan dapatkan sijil.</li>
+            <li>Lengkapkan enam langkah <b>KE → M → B → A → R → A</b>: Kenal pasti isi, Mengapa, Bagaimana, Apa contoh, Reaksi/kesan, Akhiri dengan penegasan.</li>
+            <li>Pergi ke Istana Agung untuk membuka Peti Agung, sunting perenggan, dan buat Semakan Akhir.</li>
+            <li>Selepas lulus: salin perenggan untuk semakan bersama guru, dan cetak sijil anda.</li>
         </ol>
         <div class="baris-butang"><button class="btn utama" data-tutup>Faham</button></div>`);
     $('[data-tutup]', modal).onclick = () => { bunyi.klik(); tutupModal(); };
@@ -269,9 +271,9 @@ async function skrinPenjaga() {
     const id = idWatak(d.watak);
     const halaman = [
         `Selamat datang ke istana, ${esc(d.nama)}. Beta ialah Penjaga Khazanah Kerajaan.`,
-        `Tujuh khazanah diraja telah hilang di tujuh pelosok negeri. Setiap khazanah terkunci dalam peti yang hanya terbuka dengan <b>ayat yang tepat</b>.`,
-        `Tema pengembaraanmu: <b>${esc(bank.nama)}</b> — "${esc(bank.tajuk)}". Bina satu ayat bagi setiap huruf <b>K·E·M·B·A·R·A</b>.`,
-        `Kumpul ketujuh-tujuh permata, dan Peti Agung akan menyatukan ayat-ayatmu menjadi Manuskrip Agung. Sudikah engkau menerima misi ini?`,
+        `Enam khazanah diraja telah hilang di enam pelosok negeri. Setiap khazanah terkunci dalam peti yang hanya terbuka dengan <b>ayat yang tepat</b>.`,
+        `Tema pengembaraanmu: <b>${esc(bank.nama)}</b> — "${esc(bank.tajuk)}". Ikut enam langkah <b>KE·M·B·A·R·A</b>: Kenal pasti isi, Mengapa, Bagaimana, Apa contoh, Reaksi/kesan, dan Akhiri dengan penegasan.`,
+        `Kumpul keenam-enam permata, kemudian datang ke Istana Agung. Peti Agung akan menyatukan ayat-ayatmu menjadi Manuskrip Agung. Sudikah engkau menerima misi ini?`,
     ];
     let i = 0;
     const papar = () => {
@@ -294,7 +296,8 @@ async function skrinPenjaga() {
 
 // ------------------------------------------------------------------ peta
 // Kedudukan (%) ikut tempat dalam gambar peta: rumah kayu, rumah kecil, taman, gua, jambatan, air terjun, istana
-const KEDUDUKAN = [[27, 44], [46, 48], [52, 66], [62, 36], [68, 60], [86, 48], [88, 24]];
+const KEDUDUKAN = [[27, 44], [46, 48], [52, 66], [62, 36], [68, 60], [86, 48]];
+const KEDUDUKAN_ISTANA = [88, 24];
 
 function skrinPeta() {
     tutupModal();
@@ -304,14 +307,14 @@ function skrinPeta() {
     latar('peta');
     hud(true);
     const d = D();
-    const semua = S.bilSelesai() === 7;
+    const semua = S.bilSelesai() === cfg.misi.length;
     tunjuk(`
         <div class="peta">
             <h2>Peta Kerajaan</h2>
-            <p class="peta-sub">${semua ? 'Semua khazanah telah dikumpul! Bukalah Peti Agung.' : 'Pilih lokasi yang terbuka. Lokasi seterusnya terbuka apabila misi sebelumnya selesai.'}</p>
+            <p class="peta-sub">${semua ? 'Semua khazanah telah dikumpul! Pergi ke Istana Agung dan buka Peti Agung.' : 'Pilih lokasi yang terbuka. Lokasi seterusnya terbuka apabila misi sebelumnya selesai.'}</p>
             <div class="peta-gulung"><div class="peta-kanvas">
                 <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="laluan">
-                    <polyline points="${KEDUDUKAN.map(([x, y]) => `${x},${y}`).join(' ')}" />
+                    <polyline points="${[...KEDUDUKAN, KEDUDUKAN_ISTANA].map(([x, y]) => `${x},${y}`).join(' ')}" />
                 </svg>
                 ${cfg.misi.map((m, i) => {
                     const st = d.misi[i].selesai ? 'selesai' : S.misiTerbuka(i) ? 'terbuka' : 'kunci';
@@ -320,14 +323,18 @@ function skrinPeta() {
                         <span class="label">${esc(m.lokasi)}<small>${st === 'kunci' ? 'Terkunci' : st === 'selesai' ? m.permata + ' ✓' : m.fungsi}</small></span>
                     </button>`;
                 }).join('')}
+                <button class="nod agung ${semua ? 'terbuka' : 'kunci'}" data-p="agung" style="left:${KEDUDUKAN_ISTANA[0]}%;top:${KEDUDUKAN_ISTANA[1]}%" ${semua ? '' : 'disabled'}>
+                    <span class="huruf">♛</span>
+                    <span class="label">Istana Agung<small>${semua ? 'Buka Peti Agung' : 'Kumpul semua khazanah'}</small></span>
+                </button>
             </div></div>
             ${innerWidth < 760 ? '<p class="peta-petua">Leret peta ke kiri dan kanan ›</p>' : ''}
             <div class="baris-butang">
                 <button class="btn" data-bunyi data-p="menu">Menu Utama</button>
-                ${semua ? '<button class="btn utama berkilau" data-p="agung">Buka Peti Agung</button>' : ''}
+                ${semua ? '<button class="btn utama berkilau" data-p="agung-btn">Buka Peti Agung</button>' : ''}
             </div>
         </div>`, 'tengah');
-    $$('.nod:not([disabled])').forEach((b) => (b.onclick = () => { bunyi.klik(); masukLokasi(+b.dataset.i); }));
+    $$('.nod[data-i]:not([disabled])').forEach((b) => (b.onclick = () => { bunyi.klik(); masukLokasi(+b.dataset.i); }));
     // skrin sempit: tatal peta ke lokasi yang sedang terbuka
     const gulung = $('.peta-gulung');
     const sasar = $('.nod.terbuka') || $$('.nod.selesai').pop();
@@ -335,8 +342,7 @@ function skrinPeta() {
         gulung.scrollLeft = sasar.offsetLeft - gulung.clientWidth / 2;
     }
     $('[data-p=menu]').onclick = skrinMenu;
-    const ag = $('[data-p=agung]');
-    if (ag) ag.onclick = () => { bunyi.klik(); petiAgung(); };
+    $$('[data-p=agung], [data-p=agung-btn]').forEach((b) => !b.disabled && (b.onclick = () => { bunyi.klik(); petiAgung(); }));
 }
 
 // ------------------------------------------------------------------ eksplorasi
@@ -360,7 +366,7 @@ function masukLokasi(i) {
     tunjuk(`
         <div class="sepanduk">
             <div class="sep-huruf" style="--w:${hex(WARNA_PERMATA[i])}">${m.huruf}</div>
-            <div><b>${esc(m.lokasi)}</b><span>${d.misi[i].selesai ? 'Khazanah sudah dikumpul. Kembali ke peta untuk misi seterusnya.' : `Misi: bina ayat <b>${esc(m.fungsi)}</b>. Cari peti yang bercahaya.`}
+            <div><b>${esc(m.lokasi)}</b><span>${d.misi[i].selesai ? 'Khazanah sudah dikumpul. Kembali ke peta untuk misi seterusnya.' : `Langkah <b>${esc(m.fungsi)}</b>: ${esc(m.soalan)} Cari peti yang bercahaya.`}
                 <em class="info-bonus" id="info-bonus">Peti bonus biru: ${bilBonus()}/2 dibuka</em></span></div>
         </div>
         <div class="arahan" id="arahan" hidden></div>`, 'eksplor');
@@ -415,7 +421,7 @@ function kepalaCabaran(i, langkah) {
     return `
         <div class="cab-kepala">
             <div class="sep-huruf" style="--w:${hex(WARNA_PERMATA[i])}">${m.huruf}</div>
-            <div><b>${esc(m.lokasi)}</b><span>Ayat ${esc(m.fungsi)}: ${esc(m.huraian)}</span></div>
+            <div><b>${esc(m.lokasi)} · ${esc(m.fungsi)}</b><span>${esc(m.soalan)} ${esc(m.huraian)}</span></div>
             <button class="tutup" data-c="tutup" aria-label="Tutup">✕</button>
         </div>
         <div class="cab-langkah">
@@ -488,7 +494,7 @@ function renderCabaran(i, langkah) {
     } else {
         const m = cfg.misi[i];
         bukaModal(`${kepalaCabaran(i, 3)}
-            <p>Bina <b>ayat anda sendiri</b> (${esc(m.fungsi)}) bertemakan <b>${esc(bank.nama)}</b>. Gunakan penanda seperti <i>${m.penanda.slice(0, 3).map(esc).join(', ')}</i>.</p>
+            <p>Jawab soalan <b>"${esc(m.soalan)}"</b> dengan <b>ayat anda sendiri</b> bertemakan <b>${esc(bank.nama)}</b>. Gunakan penanda seperti <i>${m.penanda.slice(0, 3).map(esc).join(', ')}</i>.</p>
             <div class="rujukan">Kata kunci: ${kataUntukMisi(i).betul.map((k) => `<span>${esc(k)}</span>`).join('')}</div>
             <textarea id="ayat" rows="3" maxlength="600" placeholder="Taip ayat anda di sini…">${esc(misi.ayat)}</textarea>
             <div id="hasil"></div>
@@ -569,6 +575,7 @@ async function ganjaran(i) {
             <h2>Khazanah ${esc(m.permata)} diperoleh!</h2>
             <p>${pertama ? `+${cfg.syiling_per_misi} syiling` : 'Syiling hanya diberikan sekali.'} · Ayat ${m.huruf} telah disimpan.</p>
             <blockquote>${esc(d.misi[i].ayat)}</blockquote>
+            ${S.bilSelesai() === cfg.misi.length ? '<p class="seterusnya-nota"><b>Semua khazanah dikumpul!</b> Tekan Seterusnya, kemudian pilih <b>Istana Agung</b> pada peta untuk membuka Peti Agung.</p>' : ''}
             <div class="baris-butang">
                 <button class="btn" data-g="jelajah">Terus menjelajah</button>
                 <button class="btn utama" data-g="seterusnya">Seterusnya</button>
@@ -583,7 +590,7 @@ async function petiAgung() {
     tunjuk('');
     hud(false);
     world.lokasiSemasa = 'agung';
-    world.binaPetiAgung();
+    world.binaPetiAgung(cfg.misi.length);
     bunyi.peti();
     await world.cantumPermata();
     bunyi.betul();
@@ -592,29 +599,30 @@ async function petiAgung() {
 
 function skrinManuskrip(hasil = null) {
     const d = D();
-    if (!d.manuskrip) d.manuskrip = d.misi.map((m) => m.ayat.trim());
+    if (!d.manuskrip) d.manuskrip = d.misi.map((m) => (m.ayat || "").trim());
     tunjuk(`
         <div class="manuskrip">
             <div class="manu-kepala">
                 <div class="logo-kecil">Manuskrip Agung KEMBARA</div>
                 <h2>${esc(bank.tajuk)}</h2>
-                <p>Baca dan sunting ketujuh-tujuh ayat anda. Pastikan idea bersambung dan tema konsisten.</p>
+                <p>Baca dan sunting keenam-enam ayat anda. Pastikan idea bersambung dan tema konsisten, kemudian tekan <b>Semakan Akhir</b>.</p>
             </div>
             <div class="manu-isi">
                 ${cfg.misi.map((m, i) => {
                     const h = hasil?.ayat?.[i];
                     return `<label class="manu-ayat ${h ? h.status : ''}">
                         <span class="manu-huruf" style="--w:${hex(WARNA_PERMATA[i])}">${m.huruf}</span>
-                        <span class="manu-fungsi">${esc(m.fungsi)}${h ? ` · ${h.markah ?? '?'}/100` : ''}</span>
+                        <span class="manu-fungsi">${esc(m.fungsi)}${h ? ` · ${h.markah ?? '?'}/100` : ''} <i>${esc(m.soalan)}</i></span>
                         <textarea data-i="${i}" rows="2">${esc(d.manuskrip[i])}</textarea>
                         ${h && h.status !== 'betul' ? `<small>${h.isu.map(esc).join(' ')}</small>` : ''}
                     </label>`;
                 }).join('')}
             </div>
             <div class="manu-pratonton"><b>Pratonton perenggan</b><p id="perenggan"></p></div>
-            ${hasil ? `<div class="hasil ${hasil.lulus ? 'betul' : 'hampir'}"><ul class="isu">${hasil.isu.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
-            <div class="baris-butang">
+            ${hasil ? `<div class="hasil ${hasil.lulus ? 'betul' : 'hampir'}"><b>Belum lulus.</b> Baiki ayat bertanda merah di atas, kemudian tekan Semakan Akhir sekali lagi.<ul class="isu">${hasil.isu.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+            <div class="baris-butang manu-tindakan">
                 <button class="btn" data-bunyi data-x="peta">Kembali ke Peta</button>
+                <button class="btn" data-bunyi data-x="salin">Salin Perenggan</button>
                 <button class="btn utama" data-x="semak">Semakan Akhir</button>
             </div>
         </div>`, 'tengah gulung');
@@ -622,6 +630,12 @@ function skrinManuskrip(hasil = null) {
     $$('.manu-isi textarea').forEach((t) => (t.oninput = () => { d.manuskrip[+t.dataset.i] = t.value; S.simpan(); pratonton(); }));
     pratonton();
     $('[data-x=peta]').onclick = () => { world.lokasiSemasa = null; skrinPeta(); };
+    $('[data-x=salin]').onclick = salinPerenggan;
+    // auto-besar kotak teks supaya seluruh ayat kelihatan tanpa tatal dalaman
+    const besar = (t) => { t.style.height = 'auto'; t.style.height = `${t.scrollHeight + 2}px`; };
+    $$('.manu-isi textarea').forEach((t) => { besar(t); t.addEventListener('input', () => besar(t)); });
+    // selepas semakan gagal: bawa murid ke ayat pertama yang perlu dibaiki
+    if (hasil && !hasil.lulus) $('.manu-ayat.salah, .manu-ayat.hampir, .manu-ayat.tidak_pasti')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
     $('[data-x=semak]').onclick = async (e) => {
         e.target.disabled = true;
         e.target.textContent = 'Menyemak…';
@@ -642,13 +656,58 @@ function skrinManuskrip(hasil = null) {
 function hasilTeks() {
     const d = D();
     return [
-        'KEMBARA: Misteri Tujuh Khazanah',
+        'KEMBARA: Misteri Enam Khazanah — Manuskrip Agung',
         `Nama: ${d.nama}`,
         `Tema: ${bank.nama} — ${bank.tajuk}`,
         `Markah akhir: ${d.akhir?.markah ?? '-'} / 100`,
         '',
         d.manuskrip.join(' '),
     ].join('\n');
+}
+
+function teksSalinan() {
+    const d = D();
+    return [
+        `KEMBARA — Manuskrip Agung`,
+        `Nama: ${d.nama}`,
+        `Tema: ${bank.nama} (${bank.tajuk})`,
+        `Markah keseluruhan: ${d.akhir?.markah ?? '-'} / 100`,
+        '',
+        'Perenggan:',
+        d.manuskrip.map((x) => x.trim()).filter(Boolean).join(' '),
+        '',
+        'Ikut langkah KEMBARA:',
+        ...cfg.misi.map((m, i) => `${m.huruf} (${m.fungsi}): ${(d.manuskrip[i] || '').trim()}`),
+    ].join('\n');
+}
+
+async function salinPerenggan() {
+    const teks = teksSalinan();
+    let ok = false;
+    try {
+        await navigator.clipboard.writeText(teks);
+        ok = true;
+    } catch {
+        // pelayar lama / iPad tanpa izin papan klip: guna textarea sementara
+        const t = document.createElement('textarea');
+        t.value = teks;
+        t.setAttribute('readonly', '');
+        t.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+        document.body.appendChild(t);
+        t.select();
+        t.setSelectionRange(0, teks.length);
+        try { ok = document.execCommand('copy'); } catch { ok = false; }
+        t.remove();
+    }
+    if (ok) {
+        bunyi.betul();
+        toast('Perenggan disalin! Tampal (paste) dalam WhatsApp atau Google Classroom untuk dihantar kepada guru.');
+    } else {
+        bunyi.salah();
+        bukaModal(`<h2>Salin perenggan</h2><p>Tekan lama pada teks di bawah, pilih semua, kemudian salin.</p>
+            <textarea class="salinan" readonly rows="10">${esc(teks)}</textarea>
+            <div class="baris-butang"><button class="btn utama" data-tutup>Tutup</button></div>`);
+    }
 }
 
 function simpanHasil() {
@@ -664,24 +723,33 @@ function skrinLaporan() {
     const d = D();
     const cubaan = d.misi.reduce((s, m) => s + m.cubaan + (m.cubaanLain || 0), 0);
     const cubaanAyat = d.misi.reduce((s, m) => s + m.cubaan, 0);
-    const layak = d.akhir?.lulus && S.bilSelesai() === 7;
+    const layak = d.akhir?.lulus && S.bilSelesai() === cfg.misi.length;
     tunjuk(`
         <div class="panel panel-lebar laporan">
             <div class="logo-kecil">Laporan Pengembaraan</div>
             <h2>${esc(d.nama)}</h2>
             <div class="statistik">
-                <div><b>${d.akhir?.markah ?? '-'}</b><span>Markah sebenar</span></div>
+                <div><b>${d.akhir?.markah ?? '-'}</b><span>Markah keseluruhan</span></div>
                 <div><b>${cubaan}</b><span>Jumlah percubaan<br><small>${cubaanAyat} semakan ayat</small></span></div>
-                <div><b>${S.bilSelesai()}/7</b><span>Khazanah</span></div>
+                <div><b>${S.bilSelesai()}/${cfg.misi.length}</b><span>Khazanah</span></div>
                 <div><b>${d.syiling}</b><span>Syiling</span></div>
             </div>
             <div class="laporan-permata">${cfg.misi.map((m, i) => `<div class="slot ada" style="--w:${hex(WARNA_PERMATA[i])}"><span>${m.huruf}</span></div>`).join('')}</div>
             <div class="manu-pratonton"><b>Hasil penulisan — ${esc(bank.tajuk)}</b><p>${esc(d.manuskrip.join(' '))}</p></div>
+            <div class="seterusnya">
+                <h3>Apa yang perlu dibuat sekarang?</h3>
+                <ol>
+                    <li><b>Salin perenggan</b> anda, kemudian tampal dan hantar kepada guru (WhatsApp atau Google Classroom) untuk <b>semakan bersama guru</b>.${d.token ? ' Guru juga boleh melihat manuskrip ini di halaman guru.' : ''}</li>
+                    <li>${layak ? '<b>Lihat dan cetak sijil</b> Pahlawan Bahasa anda.' : 'Lengkapkan semua khazanah untuk mendapat sijil.'}</li>
+                    <li>Mahu berlatih lagi? Pilih <b>Tema Baharu</b> dan kembara semula dengan tajuk lain.</li>
+                </ol>
+            </div>
             <div class="baris-butang">
-                <button class="btn" data-bunyi data-l="simpan">Simpan Hasil</button>
+                <button class="btn utama" data-bunyi data-l="salin">Salin Perenggan</button>
+                ${layak ? '<button class="btn utama berkilau" data-l="sijil">Lihat Sijil</button>' : ''}
+                <button class="btn" data-bunyi data-l="simpan">Muat Turun (.txt)</button>
                 <button class="btn" data-bunyi data-l="baharu">Tema Baharu</button>
                 <button class="btn" data-bunyi data-l="menu">Menu Utama</button>
-                ${layak ? '<button class="btn utama berkilau" data-l="sijil">Lihat Sijil</button>' : ''}
             </div>
         </div>`, 'tengah gulung');
     butangAkhir();
@@ -690,9 +758,11 @@ function skrinLaporan() {
 }
 
 function butangAkhir() {
-    $('[data-l=simpan]').onclick = simpanHasil;
-    $('[data-l=menu]').onclick = skrinMenu;
-    $('[data-l=baharu]').onclick = () => {
+    const pada = (k, fn) => { const b = $(`[data-l=${k}]`); if (b) b.onclick = fn; };
+    pada('simpan', simpanHasil);
+    pada('salin', salinPerenggan);
+    pada('menu', skrinMenu);
+    pada('baharu', () => {
         const { nama, watak } = D();
         S.reset({ nama, watak });
         world.modLatar();
@@ -700,7 +770,7 @@ function butangAkhir() {
         skrinTema();
         hud(false);
         tunjuk('');
-    };
+    });
 }
 
 function skrinSijil() {
@@ -714,7 +784,7 @@ function skrinSijil() {
                     <h1>Sijil Pahlawan Bahasa</h1>
                     <p>Dengan ini diperakui bahawa</p>
                     <div class="sijil-nama">${esc(d.nama)}</div>
-                    <p>telah berjaya mengumpul tujuh khazanah dan menyiapkan Manuskrip Agung bertajuk</p>
+                    <p>telah berjaya mengumpul enam khazanah KEMBARA dan menyiapkan Manuskrip Agung bertajuk</p>
                     <div class="sijil-tajuk">"${esc(bank.tajuk)}"</div>
                     <div class="lencana">
                         <svg viewBox="0 0 100 100"><polygon points="50,4 61,36 96,36 68,57 78,92 50,71 22,92 32,57 4,36 39,36" /></svg>
@@ -728,14 +798,16 @@ function skrinSijil() {
                 </div>
             </div>
             <div class="baris-butang tiada-cetak">
-                <button class="btn" data-bunyi data-l="simpan">Simpan Hasil</button>
                 <button class="btn utama" data-bunyi data-l="cetak">Cetak Sijil</button>
+                <button class="btn" data-bunyi data-l="salin">Salin Perenggan</button>
+                <button class="btn" data-bunyi data-l="laporan">Kembali ke Laporan</button>
                 <button class="btn" data-bunyi data-l="baharu">Tema Baharu</button>
                 <button class="btn" data-bunyi data-l="menu">Menu Utama</button>
             </div>
         </div>`, 'tengah gulung');
     butangAkhir();
     $('[data-l=cetak]').onclick = () => window.print();
+    $('[data-l=laporan]').onclick = skrinLaporan;
 }
 
 // ------------------------------------------------------------------ sambung

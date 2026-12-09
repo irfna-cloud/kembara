@@ -71,8 +71,8 @@ class GameController extends Controller
     public function saveProgress(Request $request, string $token): JsonResponse
     {
         $player = Player::where('token', $token)->firstOrFail();
-        // maksimum: 7 misi x (syiling misi + 2 peti bonus)
-        $maks = 7 * (config('kembara.syiling_per_misi') + 2 * config('kembara.syiling_bonus'));
+        // maksimum: bilangan misi x (syiling misi + 2 peti bonus)
+        $maks = count(config('kembara.missions')) * (config('kembara.syiling_per_misi') + 2 * config('kembara.syiling_bonus'));
         $data = $request->validate([
             'kemajuan' => 'required|array',
             'syiling' => 'required|integer|min:0|max:'.$maks,
@@ -87,7 +87,7 @@ class GameController extends Controller
     {
         $data = $request->validate([
             'tema' => 'required|exists:themes,slug',
-            'urutan' => 'required|integer|min:0|max:6',
+            'urutan' => 'required|integer|min:0|max:'.(count(config('kembara.missions')) - 1),
             'ayat' => 'nullable|string|max:600',
             'cubaan' => 'nullable|integer|min:1|max:50',
             'token' => 'nullable|uuid',
@@ -110,12 +110,12 @@ class GameController extends Controller
         return response()->json($result);
     }
 
-    /** Semakan akhir manuskrip (7 ayat). */
+    /** Semakan akhir manuskrip (satu ayat bagi setiap langkah KEMBARA). */
     public function finalCheck(Request $request): JsonResponse
     {
         $data = $request->validate([
             'tema' => 'required|exists:themes,slug',
-            'ayat' => 'required|array|size:7',
+            'ayat' => 'required|array|size:'.count(config('kembara.missions')),
             'ayat.*' => 'nullable|string|max:600',
             'token' => 'nullable|uuid',
         ]);

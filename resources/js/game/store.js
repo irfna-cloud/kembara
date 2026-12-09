@@ -2,6 +2,18 @@
 const KEY = 'kembara.simpanan.v1';
 const KEY_TETAPAN = 'kembara.tetapan.v1';
 
+// Formula KEMBARA: enam langkah (KE-M-B-A-R-A)
+export const BIL_MISI = 6;
+
+const misiKosong = () => ({
+    selesai: false,
+    ayat: '',
+    markah: null,
+    cubaan: 0,
+    kataKunci: false,
+    frasa: false,
+});
+
 export function kosong() {
     return {
         nama: '',
@@ -9,14 +21,7 @@ export function kosong() {
         tema: null,
         token: null,
         syiling: 0,
-        misi: Array.from({ length: 7 }, () => ({
-            selesai: false,
-            ayat: '',
-            markah: null,
-            cubaan: 0,
-            kataKunci: false,
-            frasa: false,
-        })),
+        misi: Array.from({ length: BIL_MISI }, misiKosong),
         manuskrip: null,
         akhir: null, // { markah, lulus, tarikh }
         dikemaskini: null,
@@ -38,6 +43,15 @@ export function muat() {
     try {
         const d = JSON.parse(localStorage.getItem(KEY));
         if (d) state.data = { ...kosong(), ...d };
+        // Simpanan versi lama (7 huruf) tidak sepadan dengan formula 6 langkah:
+        // kekalkan nama, watak, tema dan syiling; misi dimulakan semula.
+        if (state.data.misi?.length !== BIL_MISI) {
+            state.data.misi = Array.from({ length: BIL_MISI }, misiKosong);
+            state.data.manuskrip = null;
+            state.data.akhir = null;
+            state.data.syiling = Math.min(state.data.syiling || 0, BIL_MISI * 140);
+            simpan();
+        }
     } catch {
         state.data = kosong();
     }

@@ -7,7 +7,7 @@ const has = (teks, f) => new RegExp('(^|\\s)' + f.replace(/[.*+?^${}()|[\]\\]/g,
 
 function petunjuk(cfg, bank, i, cubaan) {
     const m = cfg.misi[i];
-    const p = [`Petunjuk 1: Ayat ${m.huruf} ialah ayat ${m.fungsi}. ${m.huraian}`];
+    const p = [`Petunjuk 1: Langkah ${m.huruf} (${m.fungsi}) menjawab soalan "${m.soalan}" ${m.huraian}`];
     if (cubaan >= 2) p.push(`Petunjuk 2: Cuba mulakan dengan penanda seperti "${m.penanda.slice(0, 3).join('", "')}".`);
     if (cubaan >= 3) p.push(`Petunjuk 3: Ikut pola ini, kemudian tambah idea anda sendiri: "${bank.misi[i].frasa.join(' ')}"`);
     return p;
@@ -28,7 +28,7 @@ export function semakOffline(cfg, bank, i, ayatAsal, cubaan = 1) {
     const isu = [];
 
     const fungsi = m.penanda.some((p) => has(teks, p)) ? R.fungsi : 0;
-    if (!fungsi) isu.push(`Fungsi ayat belum jelas. Misi ${m.huruf} memerlukan ayat ${m.fungsi}: ${m.huraian}`);
+    if (!fungsi) isu.push(`Fungsi ayat belum jelas. Langkah ${m.huruf} (${m.fungsi}) menjawab soalan "${m.soalan}" ${m.huraian}`);
 
     const jumpa = new Set();
     bank.kata_kunci.forEach((k) => has(teks, k.toLowerCase()) && jumpa.add(k));
@@ -98,7 +98,7 @@ export function semakanAkhirOffline(cfg, bank, ayat) {
         if (r.status !== 'betul') isu.push(`Ayat ${m.huruf} (${m.fungsi}) perlu dibaiki.`);
         return { huruf: m.huruf, fungsi: m.fungsi, status: r.status, markah: r.markah, isu: r.isu };
     });
-    if (berTema < 5) isu.push('Kesinambungan idea lemah: kebanyakan ayat perlu merujuk tema yang sama.');
+    if (berTema < cfg.misi.length - 2) isu.push('Kesinambungan idea lemah: kebanyakan ayat perlu merujuk tema yang sama.');
     const sah = hasil.map((h) => h.markah).filter((m) => m !== null);
     const markah = sah.length ? Math.round(sah.reduce((a, b) => a + b, 0) / sah.length) : 0;
     const lulus = isu.length === 0;

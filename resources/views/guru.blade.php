@@ -39,6 +39,9 @@
         .betul { background: #dff3e5; color: #1d6b39; } .hampir { background: #fff1cc; color: #8a5a00; } .salah { background: #fde0e0; color: #a3222a; }
         .kosong { color: var(--kelabu); font-style: italic; }
         .gulung { overflow-x: auto; }
+        .baris-manuskrip td { background: #fffbea; }
+        .baris-manuskrip summary { cursor: pointer; font-weight: 600; color: var(--marun); }
+        .baris-manuskrip p { text-indent: 2em; line-height: 1.7; text-align: justify; margin: 0.5rem 0 0; }
         @media (max-width: 640px) { .borang { grid-template-columns: 1fr; } }
     </style>
 </head>
@@ -118,12 +121,15 @@
                 <td>{{ $p['nama'] }}</td>
                 <td>{{ ucfirst($p['watak']) }}</td>
                 <td>{{ $p['tema'] }}</td>
-                <td>{{ $p['selesai'] }}/7</td>
+                <td>{{ $p['selesai'] }}/{{ $misi->count() }}</td>
                 <td>{{ $p['syiling'] }}</td>
                 <td>{{ $p['markah_akhir'] ?? '—' }}</td>
                 <td>{{ $p['sijil'] ? 'Ya' : '—' }}</td>
                 <td>{{ $p['dikemas']?->format('d/m/Y H:i') }}</td>
             </tr>
+            @if ($p['manuskrip'])
+                <tr class="baris-manuskrip"><td colspan="8"><details><summary>Manuskrip {{ $p['nama'] }} (untuk semakan bersama)</summary><p>{{ $p['manuskrip'] }}</p></details></td></tr>
+            @endif
         @empty
             <tr><td colspan="8" class="kosong">Belum ada pemain.</td></tr>
         @endforelse

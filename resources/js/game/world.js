@@ -696,15 +696,15 @@ export class World {
         });
     }
 
-    // Babak akhir: tujuh permata bercantum dan Peti Agung terbuka
-    binaPetiAgung() {
+    // Babak akhir: permata KEMBARA bercantum dan Peti Agung terbuka
+    binaPetiAgung(bil = 6) {
         this.kosongkan();
         this.lokasi.singgahsana.call(this);
         this._latarLokasi('singgahsana');
         const p = B.peti(WARNA.emas, 2.2);
         this.tambah(p.group, 0, -6);
         this.petiObj = p;
-        this.permataAgung = B.WARNA_PERMATA.map((_, i) => {
+        this.permataAgung = B.WARNA_PERMATA.slice(0, bil).map((_, i) => {
             const g = B.permata(i);
             this.scene.add(g);
             return g;
@@ -725,7 +725,7 @@ export class World {
                     a.t += dt;
                     const jejari = Math.max(0, 3 - Math.max(0, a.t - 1.5) * 1.5);
                     this.permataAgung.forEach((g, i) => {
-                        const sudut = a.t * 2 + (i / 7) * Math.PI * 2;
+                        const sudut = a.t * 2 + (i / this.permataAgung.length) * Math.PI * 2;
                         g.position.set(pusat.x + Math.cos(sudut) * jejari, pusat.y + Math.sin(a.t * 3 + i) * 0.2, pusat.z + Math.sin(sudut) * jejari);
                         g.rotation.y += dt * 5;
                         if (jejari === 0) g.scale.multiplyScalar(0.92);

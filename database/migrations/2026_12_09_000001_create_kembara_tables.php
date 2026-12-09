@@ -24,7 +24,7 @@ return new class extends Migration
         Schema::create('theme_missions', function (Blueprint $table) {
             $table->id();
             $table->foreignId('theme_id')->constrained()->cascadeOnDelete();
-            $table->unsignedTinyInteger('urutan'); // 0..6
+            $table->unsignedTinyInteger('urutan'); // indeks langkah KEMBARA (0..5)
             $table->json('frasa');
             $table->text('contoh');
             $table->timestamps();

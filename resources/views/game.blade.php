@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="description" content="KEMBARA: Misteri Tujuh Khazanah — permainan pengembaraan 3D membina ayat untuk murid Tingkatan 1 hingga 3.">
+    <meta name="description" content="KEMBARA: Misteri Enam Khazanah — permainan pengembaraan 3D membina ayat untuk murid Tingkatan 1 hingga 3.">
     <meta name="theme-color" content="#16352a">
-    <title>KEMBARA: Misteri Tujuh Khazanah</title>
+    <title>KEMBARA: Misteri Enam Khazanah</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
@@ -14,7 +14,7 @@
     <canvas id="kanvas"></canvas>
 
     <div id="memuat">
-        <div class="logo-kecil">Misteri Tujuh Khazanah</div>
+        <div class="logo-kecil">Misteri Enam Khazanah</div>
         <h1>KEMBARA</h1>
         <div class="pemuat"></div>
     </div>

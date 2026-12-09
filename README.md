@@ -1,11 +1,24 @@
-# KEMBARA: Misteri Tujuh Khazanah
+# KEMBARA: Misteri Enam Khazanah
 
 Permainan pengembaraan 3D bertemakan kerajaan Melayu untuk murid Tingkatan 1–3.
-Murid membina tujuh ayat (K·E·M·B·A·R·A), mengumpul tujuh khazanah, dan menghasilkan satu perenggan karangan.
+*Mengembara Mencari Isi, Menjana Karangan Berkualiti.* Satu pengembaraan, enam langkah menjana idea:
+
+| Langkah | Soalan panduan | Lokasi |
+|---|---|---|
+| **KE** Kenal Pasti Isi | Apakah isi utama? | Balai Penghadapan |
+| **M** Mengapa | Mengapakah perkara ini penting? | Perpustakaan Diraja |
+| **B** Bagaimana | Bagaimanakah perkara ini dilakukan? | Taman Larangan |
+| **A** Apa Contoh | Apakah contoh yang sesuai? | Gua Misteri |
+| **R** Reaksi/Kesan | Apakah kesan daripada tindakan ini? | Sungai Hikmah |
+| **A** Akhiri dengan Penegasan | Apakah rumusan bagi isi tersebut? | Menara Diraja |
+
+Setiap langkah membuka satu khazanah. Selepas keenam-enam khazanah dikumpul, murid ke **Istana Agung**
+untuk membuka Peti Agung, menyunting perenggan (Manuskrip Agung), membuat Semakan Akhir, menyalin
+perenggan untuk semakan bersama guru, dan mencetak sijil. Setiap lokasi juga ada dua peti bonus syiling.
 
 - **Backend:** Laravel 13 (PHP 8.3)
 - **Pangkalan data:** Supabase (PostgreSQL), atau SQLite untuk pembangunan setempat
-- **3D:** Three.js (model blok dibina dengan kod, tiada aset luaran)
+- **3D:** Three.js, dengan potret, sprite watak dan latar lokasi daripada `public/images/`
 
 ## Mula (pembangunan)
 
@@ -46,10 +59,12 @@ Jangan commit fail `.env`.
 
 | Fail | Fungsi |
 |---|---|
-| `config/kembara.php` | Misi K-E-M-B-A-R-A, fungsi ayat, penanda, rubrik |
-| `database/data/bank_soalan.php` | Bank soalan 6 tema |
+| `config/kembara.php` | Formula KE-M-B-A-R-A (soalan, penanda), rubrik, syiling, PIN guru |
+| `database/data/bank_soalan.php` | Bank soalan 6 tema × 6 langkah |
 | `app/Services/SentenceEvaluator.php` | Semakan ayat (rubrik 30/25/20/15/10) |
 | `app/Http/Controllers/GameController.php` | API permainan |
+| `app/Http/Controllers/GuruController.php` | Halaman guru `/guru` |
+| `tests/Feature/KembaraTest.php` | Ujian formula, bank soalan, penilai, API, halaman guru (`php artisan test`) |
 | `resources/js/game/world.js` | Dunia 3D, lokasi, kawalan pemain |
 | `resources/js/game/builders.js` | Model 3D (istana, watak, peti, permata) |
 | `resources/js/game/main.js` | Aliran skrin: menu → misi → manuskrip → sijil |
@@ -61,10 +76,17 @@ Jangan commit fail `.env`.
 - `players`: pemain, kemajuan, manuskrip, markah akhir, sijil
 - `mission_attempts`: setiap percubaan ayat (status `tidak_pasti` ditanda untuk semakan guru)
 
-## Nota
+## Halaman guru
 
-Fungsi ayat bagi setiap huruf dalam `config/kembara.php` ialah **cadangan sementara**.
-Gantikan dengan akronim rasmi produk Mira.
+Buka `/guru` dan masukkan PIN daripada pembolehubah `GURU_PIN` (kosong = halaman ditutup).
+Guru boleh melihat statistik, kemajuan dan manuskrip setiap pemain, dan memberi markah serta ulasan
+bagi ayat yang ditanda "tidak pasti" oleh penilai automatik.
+
+## Keselamatan Supabase
+
+Semua jadual dalam schema `public` mempunyai Row Level Security tanpa polisi
+(migrasi `enable_rls_supabase`), jadi Data API Supabase (anon key) tidak boleh membaca data.
+Laravel menyambung sebagai pemilik jadual dan tidak terjejas.
 
 ## Publish di Render
 
@@ -76,6 +98,6 @@ Projek ini dideploy sebagai Docker (`Dockerfile`, `docker/`, `render.yaml`).
    - `DB_USERNAME`: `postgres.<project-ref>` (Supabase > Connect > Session pooler)
    - `DB_PASSWORD`: kata laluan pangkalan data Supabase
 3. Setiap kali bekas bermula, `docker/start.sh` menjalankan `config:cache`, `route:cache`,
-   `view:cache` dan `migrate --force`. Seed bank soalan dijalankan sekali sahaja dari komputer:
-   `php artisan db:seed --force` (sudah dibuat).
+   `view:cache`, `migrate --force` dan seed bank soalan (`BankSoalanSeeder`, selamat diulang).
+3a. Tambah `GURU_PIN` dalam Environment untuk membuka halaman guru.
 4. Pelan percuma tidur selepas 15 minit tanpa pelawat; lawatan pertama selepas itu mengambil masa ~1 minit.

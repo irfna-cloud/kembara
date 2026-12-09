@@ -2,13 +2,13 @@
 
 /*
 |--------------------------------------------------------------------------
-| KEMBARA: Misteri Tujuh Khazanah
+| KEMBARA: Misteri Enam Khazanah
 |--------------------------------------------------------------------------
 |
-| PENTING: "fungsi" setiap huruf di bawah ialah CADANGAN SEMENTARA.
-| Mengikut spesifikasi, fungsi ayat bagi setiap huruf mesti mengikut
-| akronim rasmi produk Mira. Gantikan 'fungsi', 'huraian' dan 'penanda'
-| dengan akronim rasmi tanpa perlu mengubah kod lain.
+| Formula rasmi KEMBARA (poster BMP3123): "Satu pengembaraan, enam langkah
+| menjana idea". Setiap misi = satu langkah KE-M-B-A-R-A, dengan soalan
+| panduan yang sama seperti pada poster. Lokasi ketujuh (Singgahsana Agung)
+| ialah tempat Peti Agung, bukan misi.
 |
 */
 
@@ -16,46 +16,46 @@ return [
 
     'missions' => [
         [
-            'huruf' => 'K', 'lokasi' => 'Balai Penghadapan', 'slug' => 'balai',
-            'fungsi' => 'Kenyataan isi', 'huraian' => 'Nyatakan isi utama atau idea pokok perenggan.',
-            'penanda' => ['merupakan', 'ialah', 'adalah', 'salah satu', 'antara', 'amat penting', 'langkah', 'cara'],
+            'huruf' => 'KE', 'lokasi' => 'Balai Penghadapan', 'slug' => 'balai',
+            'fungsi' => 'Kenal Pasti Isi', 'soalan' => 'Apakah isi utama?',
+            'huraian' => 'Nyatakan isi utama atau idea pokok perenggan.',
+            'penanda' => ['merupakan', 'ialah', 'adalah', 'salah satu', 'antara', 'dapat', 'mampu', 'melahirkan', 'membantu', 'faedah', 'kepentingan', 'peranan', 'langkah', 'cara'],
             'permata' => 'Delima',
         ],
         [
-            'huruf' => 'E', 'lokasi' => 'Perpustakaan Diraja', 'slug' => 'perpustakaan',
-            'fungsi' => 'Elaborasi', 'huraian' => 'Huraikan sebab atau jelaskan isi utama.',
-            'penanda' => ['hal ini kerana', 'ini kerana', 'hal ini disebabkan', 'disebabkan', 'kerana', 'sebabnya', 'hal ini demikian'],
+            'huruf' => 'M', 'lokasi' => 'Perpustakaan Diraja', 'slug' => 'perpustakaan',
+            'fungsi' => 'Mengapa', 'soalan' => 'Mengapakah perkara ini penting?',
+            'huraian' => 'Huraikan sebab isi itu penting.',
+            'penanda' => ['hal ini dikatakan demikian kerana', 'hal ini demikian kerana', 'hal ini kerana', 'ini kerana', 'hal ini disebabkan', 'disebabkan', 'kerana', 'sebabnya', 'lantaran'],
             'permata' => 'Zamrud',
         ],
         [
-            'huruf' => 'M', 'lokasi' => 'Taman Larangan', 'slug' => 'taman',
-            'fungsi' => 'Misalan', 'huraian' => 'Berikan contoh yang menyokong isi.',
-            'penanda' => ['contohnya', 'misalnya', 'sebagai contoh', 'seperti', 'umpamanya', 'antaranya'],
+            'huruf' => 'B', 'lokasi' => 'Taman Larangan', 'slug' => 'taman',
+            'fungsi' => 'Bagaimana', 'soalan' => 'Bagaimanakah perkara ini dilakukan?',
+            'huraian' => 'Terangkan cara atau langkah untuk melakukannya.',
+            'penanda' => ['dengan cara', 'melalui', 'menerusi', 'caranya', 'boleh', 'hendaklah', 'perlulah', 'memperuntukkan', 'meluangkan', 'secara', 'dengan'],
             'permata' => 'Nilam',
         ],
         [
-            'huruf' => 'B', 'lokasi' => 'Gua Misteri', 'slug' => 'gua',
-            'fungsi' => 'Bukti', 'huraian' => 'Kemukakan bukti, fakta atau pendapat pakar.',
-            'penanda' => ['kajian', 'menurut', 'statistik', 'peratus', 'laporan', 'terbukti', 'data', 'pakar', 'berdasarkan'],
+            'huruf' => 'A', 'lokasi' => 'Gua Misteri', 'slug' => 'gua',
+            'fungsi' => 'Apa Contoh', 'soalan' => 'Apakah contoh yang sesuai?',
+            'huraian' => 'Berikan contoh yang menyokong isi.',
+            'penanda' => ['contohnya', 'misalnya', 'sebagai contoh', 'umpamanya', 'antaranya', 'seperti'],
             'permata' => 'Topaz',
         ],
         [
-            'huruf' => 'A', 'lokasi' => 'Sungai Hikmah', 'slug' => 'sungai',
-            'fungsi' => 'Akibat', 'huraian' => 'Nyatakan kesan atau akibat daripada isi.',
-            'penanda' => ['kesannya', 'akibatnya', 'natijahnya', 'menyebabkan', 'mengakibatkan', 'dapat', 'mampu', 'boleh'],
+            'huruf' => 'R', 'lokasi' => 'Sungai Hikmah', 'slug' => 'sungai',
+            'fungsi' => 'Reaksi/Kesan', 'soalan' => 'Apakah kesan daripada tindakan ini?',
+            'huraian' => 'Nyatakan kesan atau hasil daripada tindakan itu.',
+            'penanda' => ['kesannya', 'akibatnya', 'natijahnya', 'hasilnya', 'impaknya', 'dengan itu', 'dengan demikian', 'menyebabkan', 'mengakibatkan', 'semakin'],
             'permata' => 'Mutiara',
         ],
         [
-            'huruf' => 'R', 'lokasi' => 'Menara Diraja', 'slug' => 'menara',
-            'fungsi' => 'Rumusan cadangan', 'huraian' => 'Cadangkan langkah atau tindakan yang wajar.',
-            'penanda' => ['oleh itu', 'oleh yang demikian', 'justeru', 'sewajarnya', 'seharusnya', 'hendaklah', 'perlu', 'wajar'],
+            'huruf' => 'A', 'lokasi' => 'Menara Diraja', 'slug' => 'menara',
+            'fungsi' => 'Akhiri dengan Penegasan', 'soalan' => 'Apakah rumusan bagi isi tersebut?',
+            'huraian' => 'Tutup perenggan dengan penegasan atau rumusan.',
+            'penanda' => ['tegasnya', 'jelaslah', 'kesimpulannya', 'tuntasnya', 'intihanya', 'pendek kata', 'ringkasnya', 'oleh itu', 'oleh yang demikian', 'justeru', 'sewajarnya'],
             'permata' => 'Kecubung',
-        ],
-        [
-            'huruf' => 'A', 'lokasi' => 'Singgahsana Agung', 'slug' => 'singgahsana',
-            'fungsi' => 'Akhiran', 'huraian' => 'Tutup perenggan dengan kesimpulan.',
-            'penanda' => ['kesimpulannya', 'tuntasnya', 'intihanya', 'akhirnya', 'secara keseluruhannya', 'jelaslah', 'konklusinya'],
-            'permata' => 'Intan',
         ],
     ],
 

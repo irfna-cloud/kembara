@@ -32,6 +32,7 @@ class GuruController extends Controller
             'syiling' => $p->syiling,
             'selesai' => collect($p->kemajuan['misi'] ?? [])->where('selesai', true)->count(),
             'markah_akhir' => $p->markah_akhir,
+            'manuskrip' => $p->manuskrip,
             'sijil' => $p->sijil,
             'dikemas' => $p->updated_at,
         ]);

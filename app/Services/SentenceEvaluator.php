@@ -45,7 +45,7 @@ class SentenceEvaluator
             }
         }
         if ($fungsi === 0) {
-            $isu[] = "Fungsi ayat belum jelas. Misi {$misi['huruf']} memerlukan ayat {$misi['fungsi']}: {$misi['huraian']}";
+            $isu[] = "Fungsi ayat belum jelas. Langkah {$misi['huruf']} ({$misi['fungsi']}) menjawab soalan \"{$misi['soalan']}\" {$misi['huraian']}";
         }
 
         // 2. Tema (25)
@@ -150,7 +150,7 @@ class SentenceEvaluator
         return $this->result($status, $markah, $pecahan, $isu, $status === 'betul' ? [] : $this->petunjuk($theme, $urutan, $cubaan));
     }
 
-    /** Semakan akhir manuskrip: tujuh ayat mengikut urutan akronim. */
+    /** Semakan akhir manuskrip: satu ayat bagi setiap langkah KE-M-B-A-R-A. */
     public function evaluateParagraph(Theme $theme, array $ayat): array
     {
         $keputusan = [];
@@ -168,7 +168,7 @@ class SentenceEvaluator
             }
         }
 
-        if ($berTema < 5) {
+        if ($berTema < count(config('kembara.missions')) - 2) {
             $isu[] = 'Kesinambungan idea lemah: kebanyakan ayat perlu merujuk tema yang sama.';
         }
 
@@ -187,7 +187,7 @@ class SentenceEvaluator
     private function petunjuk(Theme $theme, int $urutan, int $cubaan): array
     {
         $misi = config('kembara.missions')[$urutan];
-        $p = ["Petunjuk 1: Ayat {$misi['huruf']} ialah ayat {$misi['fungsi']}. {$misi['huraian']}"];
+        $p = ["Petunjuk 1: Langkah {$misi['huruf']} ({$misi['fungsi']}) menjawab soalan \"{$misi['soalan']}\" {$misi['huraian']}"];
         if ($cubaan >= 2) {
             $p[] = 'Petunjuk 2: Cuba mulakan dengan penanda seperti "'.implode('", "', array_slice($misi['penanda'], 0, 3)).'".';
         }
