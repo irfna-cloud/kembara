@@ -215,6 +215,7 @@ export class World {
         this.petiBonus = [];
         this.dekatPeti = false;
         this.sasaranDekat = null;
+        this.permukaan = [];
         this.air = null;
         this.panji = null;
         this.perahu = null;
@@ -378,21 +379,49 @@ export class World {
         this.kosongkan();
         const r = this.lokasi[slug].call(this);
         this._latarLokasi(slug);
+        this._kesanPermukaan();
         this.lokasiSemasa = slug;
         // peti misi
         const p = B.peti(r.warnaPeti ?? WARNA.kayu);
         p.terbuka = false;
         p.group.rotation.y = r.petiRot ?? 0;
-        this.tambah(p.group, r.peti[0], r.peti[1], 1.1);
+        this.tambah(p.group, r.peti[0], r.peti[1], 1.1, this.tinggiTanah(r.peti[0], r.peti[1]));
         this.petiObj = p;
         // cahaya panduan di atas peti
         const tanda = new THREE.Mesh(new THREE.OctahedronGeometry(0.25), new THREE.MeshBasicMaterial({ color: 0xffe08a }));
-        tanda.position.set(r.peti[0], 2.4, r.peti[1]);
+        tanda.position.set(r.peti[0], p.group.position.y + 2.4, r.peti[1]);
         this.scene.add(tanda);
         this.tandaPeti = tanda;
         this.indeksMisi = i;
         this._letakPetiBonus(r);
         return r;
+    }
+
+    // Permukaan boleh dipijak: kotak rata dan rendah (lantai balai, karpet, jambatan, anak tangga).
+    // Dikesan automatik supaya kaki watak dan peti tidak tenggelam di dalamnya.
+    _kesanPermukaan() {
+        this.permukaan = [];
+        const kotak = new THREE.Box3();
+        const saiz = new THREE.Vector3();
+        this.scene.updateMatrixWorld(true);
+        this.scene.traverse((o) => {
+            if (!o.isMesh || o.geometry?.type !== 'BoxGeometry' || o === this.pemain?.obj) return;
+            kotak.setFromObject(o);
+            kotak.getSize(saiz);
+            const rata = saiz.y < 0.6 && saiz.x > 0.9 && saiz.z > 0.9;
+            if (rata && kotak.max.y > 0.02 && kotak.max.y < 0.9 && kotak.min.y > -0.5) {
+                this.permukaan.push({ x0: kotak.min.x, x1: kotak.max.x, z0: kotak.min.z, z1: kotak.max.z, h: kotak.max.y });
+            }
+        });
+    }
+
+    // Ketinggian permukaan tertinggi di (x, z); 0 = tanah
+    tinggiTanah(x, z, tepi = 0.15) {
+        let h = 0;
+        for (const p of this.permukaan || []) {
+            if (x >= p.x0 - tepi && x <= p.x1 + tepi && z >= p.z0 - tepi && z <= p.z1 + tepi && p.h > h) h = p.h;
+        }
+        return h;
     }
 
     // Dua peti bonus syiling: cari tempat lapang jauh dari titik mula dan peti misi
@@ -417,9 +446,9 @@ export class World {
             peti.group.rotation.y = Math.atan2(r.spawn[0] - x, r.spawn[1] - z);
             peti.cahaya.intensity = 3;
             peti.cahaya.color.set(0x7fd8ff);
-            this.tambah(peti.group, x, z, 1);
+            this.tambah(peti.group, x, z, 1, this.tinggiTanah(x, z));
             const tanda = new THREE.Mesh(new THREE.OctahedronGeometry(0.22), new THREE.MeshBasicMaterial({ color: 0x7fe8ff }));
-            tanda.position.set(x, 2.1, z);
+            tanda.position.set(x, peti.group.position.y + 2.1, z);
             this.scene.add(tanda);
             return { peti, tanda, terbuka: false };
         });
@@ -641,7 +670,7 @@ export class World {
         bayang.renderOrder = -1;
         p.add(bayang);
         p.userData.sprite = { papan, hadap, bayang, kadBayang, bahanBayang, tekstur, pandang: null, bingkai: null, tinggi: 2.5 };
-        p.position.set(x, 0, z);
+        p.position.set(x, this.tinggiTanah(x, z), z);
         p.rotation.y = Math.PI;
         this.scene.add(p);
         this.pemain = { obj: p, vy: 0, darat: true, fasa: 0 };
@@ -695,9 +724,27 @@ export class World {
             this.onLompat();
         }
         this.input.lompat = false;
-        P.vy -= 20 * dt;
-        o.position.y += P.vy * dt;
-        if (o.position.y <= 0) { o.position.y = 0; P.vy = 0; P.darat = true; }
+        // ketinggian tanah di bawah kaki: naik/turun anak tangga rendah terus, jatuh jika lebih tinggi
+        const tanah = this.tinggiTanah(o.position.x, o.position.z);
+        P.tanah = tanah;
+        if (P.darat) {
+            if (tanah > o.position.y && tanah - o.position.y > 0.65) {
+                // terlalu tinggi untuk dipijak: tolak balik (jarang; pelantar tinggi ialah halangan)
+                o.position.x -= gerak.x * laju * dt;
+                o.position.z -= gerak.z * laju * dt;
+            } else if (o.position.y - tanah < 0.4) {
+                o.position.y = tanah; // langkah naik/turun
+            } else {
+                P.darat = false; // terjatuh dari tebing pelantar
+                P.vy = 0;
+            }
+        }
+        if (!P.darat) {
+            P.vy -= 20 * dt;
+            o.position.y += P.vy * dt;
+            const bawah = this.tinggiTanah(o.position.x, o.position.z);
+            if (o.position.y <= bawah) { o.position.y = bawah; P.vy = 0; P.darat = true; }
+        }
 
         // sprite: pilih pandangan depan/sisi/belakang ikut arah watak berbanding kamera
         const sp = o.userData.sprite;
@@ -746,9 +793,10 @@ export class World {
         // kad bayang menghadap arah matahari supaya bayang siluet penuh
         sp.kadBayang.scale.set(tinggi * nisbah, tinggi, 1);
         sp.kadBayang.rotation.y = Math.atan2(20, 15) - o.rotation.y;
-        sp.bayang.position.y = 0.03 - o.position.y;
-        sp.bayang.scale.set(Math.max(0.45, 1 - o.position.y * 0.15), Math.max(0.35, 0.75 - o.position.y * 0.1), 1);
-        sp.bayang.material.opacity = Math.max(0.2, 0.55 - o.position.y * 0.08);
+        sp.bayang.position.y = (P.tanah ?? 0) + 0.03 - o.position.y;
+        const atas = o.position.y - (P.tanah ?? 0); // jarak kaki dari permukaan
+        sp.bayang.scale.set(Math.max(0.45, 1 - atas * 0.15), Math.max(0.35, 0.75 - atas * 0.1), 1);
+        sp.bayang.material.opacity = Math.max(0.2, 0.55 - atas * 0.08);
 
         // kamera orang ketiga
         const sasaranKam = new THREE.Vector3(o.position.x + Math.sin(this.yaw) * 7.5, o.position.y + 3.1, o.position.z + Math.cos(this.yaw) * 7.5);
@@ -863,11 +911,11 @@ export class World {
         if (this.panji) this.panji.forEach((p, i) => (p.rotation.y = Math.sin(t * 3 + i) * 0.25));
         if (this.tandaPeti) {
             this.tandaPeti.rotation.y = t * 2;
-            this.tandaPeti.position.y = 2.4 + Math.sin(t * 3) * 0.2;
+            this.tandaPeti.position.y = (this.petiObj?.group.position.y ?? 0) + 2.4 + Math.sin(t * 3) * 0.2;
         }
         this.petiBonus.forEach((b, k) => {
             b.tanda.rotation.y = t * 2.5;
-            b.tanda.position.y = 2.1 + Math.sin(t * 3 + k) * 0.18;
+            b.tanda.position.y = b.peti.group.position.y + 2.1 + Math.sin(t * 3 + k) * 0.18;
         });
         if (this.penjagaObj) this.penjagaObj.rotation.y = Math.sin(t * 0.8) * 0.15;
         if (this.pratontonObj) this.pratontonObj.rotation.y = 0.35 + Math.sin(t * 0.9) * 0.25;
