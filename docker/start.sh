@@ -4,6 +4,10 @@ set -e
 export PORT="${PORT:-10000}"
 cd /var/www/html
 
+# Pulihkan APP_KEY jika kosong/salah format (elak ralat 500 penyulitan cookie)
+APP_KEY="$(php docker/kunci.php)"
+export APP_KEY
+
 php artisan config:cache
 php artisan route:cache
 php artisan view:cache
