@@ -479,3 +479,17 @@ body[data-latar='peta'] #latar { background-image: url('/images/peta-misi.jpg');
     .peta-gulung .nod .huruf { width: 48px; height: 48px; font-size: 1.2rem; }
     .peta-gulung .nod .label { font-size: 0.75rem; }
 }
+
+/* ---------------- potret watak (gambar, bukan model blok) ---------------- */
+.kad-watak img { background: radial-gradient(circle at 50% 30%, #fff4dc, #e9b86a 70%, #b9773a); }
+.hud-avatar { background: #f6d9a0; }
+.pentas-watak { flex: 1; align-self: stretch; display: flex; align-items: flex-end; justify-content: center; pointer-events: none !important; min-width: 0; }
+.pentas-watak img { max-height: calc(100vh - 2.5rem); max-width: 100%; object-fit: contain; filter: drop-shadow(0 14px 18px rgb(0 0 0 / 0.45)); }
+.pentas-watak img.masuk { animation: potret-masuk 0.35s ease-out; }
+@keyframes potret-masuk { from { opacity: 0; transform: translateY(18px) scale(0.97); } to { opacity: 1; transform: none; } }
+.potret-dialog { position: fixed; left: max(1rem, calc(50% - 640px)); bottom: 0; height: min(82vh, 760px); pointer-events: none !important; filter: drop-shadow(0 14px 18px rgb(0 0 0 / 0.45)); animation: potret-masuk 0.4s ease-out; }
+.skrin.bawah .dialog { position: relative; z-index: 1; }
+@media (max-width: 760px) {
+    .pentas-watak { display: none; }
+    .potret-dialog { height: 46vh; left: 50%; transform: translateX(-50%); bottom: 11rem; animation: none; }
+}

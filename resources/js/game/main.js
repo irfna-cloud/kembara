@@ -51,7 +51,7 @@ function hud(papar) {
     const d = D();
     h.innerHTML = `
         <div class="hud-kiri">
-            <img class="hud-avatar" src="/images/watak/${idWatak(d.watak)}.jpg" alt="">
+            <img class="hud-avatar" src="/images/watak/${idWatak(d.watak)}.webp" alt="">
             <div>
                 <div class="hud-nama">${esc(d.nama)} <span>${WATAK[idWatak(d.watak)].nama}</span></div>
                 <div class="hud-tema">${esc(bank?.nama ?? '')}</div>
@@ -170,8 +170,9 @@ function modalTetapan() {
 function skrinWatak() {
     const d = D();
     let jenis = idWatak(d.watak);
-    world.pratonton(jenis);
+    world.modLatar(); // tiada model blok: watak dipapar sebagai gambar
     tunjuk(`
+        <div class="pentas-watak"><img id="potret-besar" alt=""></div>
         <div class="panel panel-kanan panel-watak">
             <div class="langkah">Langkah 1 / 2</div>
             <h2>Siapakah anda, wahai pengembara?</h2>
@@ -181,7 +182,7 @@ function skrinWatak() {
             <div class="pilih-watak">
                 ${Object.entries(WATAK).map(([id, w]) => `
                     <button class="kad-watak" data-w="${id}" title="${esc(w.ket)}">
-                        <img src="/images/watak/${id}.jpg" alt="${esc(w.nama)}" loading="eager">
+                        <img src="/images/watak/${id}.webp" alt="${esc(w.nama)}" loading="eager">
                         <b>${esc(w.nama)}</b><span>${esc(w.jenis)}</span>
                     </button>`).join('')}
             </div>
@@ -196,7 +197,12 @@ function skrinWatak() {
         jenis = w;
         $$('.kad-watak').forEach((b) => b.classList.toggle('aktif', b.dataset.w === w));
         $('#ket-watak').innerHTML = `<b>${esc(WATAK[w].nama)}</b> · ${esc(WATAK[w].jenis)} · ${esc(WATAK[w].ket)}`;
-        world.pratonton(w);
+        const img = $('#potret-besar');
+        img.src = `/images/watak/${w}.webp`;
+        img.alt = WATAK[w].nama;
+        img.classList.remove('masuk');
+        void img.offsetWidth;
+        img.classList.add('masuk');
     };
     $$('.kad-watak').forEach((b) => (b.onclick = () => { bunyi.klik(); pilih(b.dataset.w); }));
     pilih(jenis);
@@ -249,7 +255,6 @@ function skrinTema() {
         const { nama, watak } = D();
         const token = await api.cipta(nama, watak, pilihan);
         S.reset({ nama, watak, tema: pilihan, token });
-        if (world.pratontonObj) world.scene.remove(world.pratontonObj);
         skrinPenjaga();
     };
 }
@@ -259,11 +264,8 @@ async function skrinPenjaga() {
     tunjuk('');
     world.modLatar();
     latar('kampung');
-    world.letakPenjaga();
-    // angkat penjaga sedikit supaya tidak dilindungi kotak dialog
-    world.camera.position.set(0, 1.6, 7);
-    world.camera.lookAt(0, 0.4, 0);
     const d = D();
+    const id = idWatak(d.watak);
     const halaman = [
         `Selamat datang ke istana, ${esc(d.nama)}. Beta ialah Penjaga Khazanah Kerajaan.`,
         `Tujuh khazanah diraja telah hilang di tujuh pelosok negeri. Setiap khazanah terkunci dalam peti yang hanya terbuka dengan <b>ayat yang tepat</b>.`,
@@ -273,6 +275,7 @@ async function skrinPenjaga() {
     let i = 0;
     const papar = () => {
         tunjuk(`
+            <img class="potret-dialog" src="/images/watak/${id}.webp" alt="${esc(WATAK[id].nama)}">
             <div class="dialog">
                 <div class="dialog-nama">Penjaga Khazanah</div>
                 <p>${halaman[i]}</p>
