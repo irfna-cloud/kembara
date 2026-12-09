@@ -1,0 +1,748 @@
+import { World } from './world.js';
+import { api } from './api.js';
+import { bunyi, kemaskini as kemaskiniAudio } from './audio.js';
+import * as S from './store.js';
+import { semakOffline, semakanAkhirOffline } from './evaluator.js';
+import { WARNA_PERMATA } from './builders.js';
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const hex = (n) => '#' + n.toString(16).padStart(6, '0');
+const kocak = (a) => {
+    const b = [...a];
+    for (let i = b.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [b[i], b[j]] = [b[j], b[i]];
+    }
+    return b;
+};
+
+let cfg = null;
+let bank = null;
+let world = null;
+const D = () => S.state.data;
+
+// ------------------------------------------------------------------ util UI
+const skrin = $('#skrin');
+const modal = $('#modal');
+
+function tunjuk(html, kelas = '') {
+    skrin.className = 'skrin ' + kelas;
+    skrin.innerHTML = html;
+    skrin.hidden = !html;
+    $$('[data-bunyi]', skrin).forEach((b) => b.addEventListener('click', () => bunyi.klik()));
+}
+
+function bukaModal(html, kelas = '') {
+    modal.innerHTML = `<div class="modal-kotak ${kelas}">${html}</div>`;
+    modal.hidden = false;
+}
+
+function tutupModal() {
+    modal.hidden = true;
+    modal.innerHTML = '';
+}
+
+function hud(papar) {
+    const h = $('#hud');
+    h.hidden = !papar;
+    if (!papar) return;
+    const d = D();
+    h.innerHTML = `
+        <div class="hud-kiri">
+            <div class="hud-nama">${esc(d.nama)} <span>${d.watak === 'pahlawan' ? 'Pahlawan' : 'Srikandi'}</span></div>
+            <div class="hud-tema">${esc(bank?.nama ?? '')}</div>
+        </div>
+        <div class="hud-permata">
+            ${cfg.misi.map((m, i) => `<div class="slot ${d.misi[i].selesai ? 'ada' : ''}" style="--w:${hex(WARNA_PERMATA[i])}" title="${esc(m.permata)}"><span>${m.huruf}</span></div>`).join('')}
+        </div>
+        <div class="hud-kanan">
+            <div class="syiling"><i></i>${d.syiling}</div>
+            <button class="btn-kecil" data-h="peta" ${world.mode === 'explore' ? '' : 'hidden'}>Peta</button>
+            <button class="btn-kecil" data-h="tetapan">Tetapan</button>
+        </div>`;
+    $('[data-h=peta]', h)?.addEventListener('click', () => { bunyi.klik(); skrinPeta(); });
+    $('[data-h=tetapan]', h).addEventListener('click', () => { bunyi.klik(); modalTetapan(); });
+}
+
+function kawalan(papar) {
+    $('#kawalan').hidden = !papar;
+}
+
+function simpan() {
+    S.simpan();
+    api.simpan(D().token, D(), D().syiling);
+}
+
+function toast(teks) {
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.textContent = teks;
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 3200);
+}
+
+// ------------------------------------------------------------------ menu utama
+function skrinMenu() {
+    tutupModal();
+    hud(false);
+    kawalan(false);
+    world.binaIstana();
+    world.orbit();
+    tunjuk(`
+        <div class="menu">
+            <div class="logo">
+                <div class="logo-kecil">Misteri Tujuh Khazanah</div>
+                <h1>KEMBARA</h1>
+                <p>Bina ayat, kumpul khazanah, takluki karangan.</p>
+            </div>
+            <div class="menu-butang">
+                <button class="btn utama" data-bunyi data-m="mula">Mula Permainan</button>
+                <button class="btn" data-bunyi data-m="sambung" ${S.ada() ? '' : 'disabled'}>Sambung</button>
+                <button class="btn" data-bunyi data-m="cara">Cara Bermain</button>
+                <button class="btn" data-bunyi data-m="tetapan">Tetapan</button>
+            </div>
+            <div class="menu-kaki">${api.online ? '' : 'Mod offline: kemajuan disimpan dalam peranti ini.'}</div>
+        </div>`, 'tengah');
+    $('[data-m=mula]').onclick = async () => {
+        bunyi.mula();
+        kemaskiniAudio();
+        tunjuk('');
+        await world.kameraKe([0, 3.2, 14], [0, 2.4, 4], 1.8);
+        skrinWatak();
+    };
+    $('[data-m=sambung]').onclick = () => { bunyi.mula(); kemaskiniAudio(); sambung(); };
+    $('[data-m=cara]').onclick = modalCara;
+    $('[data-m=tetapan]').onclick = modalTetapan;
+}
+
+function modalCara() {
+    bukaModal(`
+        <h2>Cara Bermain</h2>
+        <ol class="senarai">
+            <li>Masukkan nama dan pilih watak <b>Pahlawan</b> atau <b>Srikandi</b>.</li>
+            <li>Pilih tema karangan. Penjaga khazanah akan memberi misi.</li>
+            <li>Buka peta dan masuk ke lokasi yang terbuka.</li>
+            <li>Bergerak dengan <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> atau joystick. <kbd>Shift</kbd> untuk lari, <kbd>Space</kbd> untuk lompat, <kbd>E</kbd> untuk interaksi. Seret skrin untuk pusing kamera.</li>
+            <li>Hampiri peti bercahaya: cari kata kunci, susun frasa, kemudian bina ayat sendiri.</li>
+            <li>Ayat yang betul membuka peti: anda dapat permata dan 100 syiling.</li>
+            <li>Lengkapkan K → E → M → B → A → R → A, kemudian buka Peti Agung untuk menyunting perenggan dan dapatkan sijil.</li>
+        </ol>
+        <div class="baris-butang"><button class="btn utama" data-tutup>Faham</button></div>`);
+    $('[data-tutup]', modal).onclick = () => { bunyi.klik(); tutupModal(); };
+}
+
+function modalTetapan() {
+    const t = S.tetapan();
+    bukaModal(`
+        <h2>Tetapan</h2>
+        <label class="suis"><input type="checkbox" data-t="audio" ${t.audio ? 'checked' : ''}> Kesan bunyi</label>
+        <label class="suis"><input type="checkbox" data-t="muzik" ${t.muzik ? 'checked' : ''}> Muzik latar</label>
+        <label class="julat">Kelantangan <input type="range" min="0" max="1" step="0.05" value="${t.volum}" data-t="volum"></label>
+        <div class="baris-butang">
+            ${world.mode === 'explore' || !$('#hud').hidden ? '<button class="btn" data-menu>Menu Utama</button>' : ''}
+            <button class="btn utama" data-tutup>Simpan</button>
+        </div>`);
+    $('[data-tutup]', modal).onclick = () => {
+        S.simpanTetapan({
+            audio: $('[data-t=audio]', modal).checked,
+            muzik: $('[data-t=muzik]', modal).checked,
+            volum: parseFloat($('[data-t=volum]', modal).value),
+        });
+        bunyi.mula();
+        kemaskiniAudio();
+        bunyi.klik();
+        tutupModal();
+    };
+    const m = $('[data-menu]', modal);
+    if (m) m.onclick = () => { tutupModal(); skrinMenu(); };
+}
+
+// ------------------------------------------------------------------ watak dan tema
+function skrinWatak() {
+    const d = D();
+    let jenis = d.watak || 'pahlawan';
+    world.pratonton(jenis);
+    tunjuk(`
+        <div class="panel panel-kanan">
+            <div class="langkah">Langkah 1 / 2</div>
+            <h2>Siapakah anda, wahai pengembara?</h2>
+            <label class="medan">Nama
+                <input id="nama" maxlength="40" placeholder="Tulis nama anda" value="${esc(d.nama)}" autocomplete="off">
+            </label>
+            <div class="pilih-watak">
+                <button class="kad-watak" data-w="pahlawan"><b>Pahlawan</b><span>Tanjak dan samping songket</span></button>
+                <button class="kad-watak" data-w="srikandi"><b>Srikandi</b><span>Tudung dan baju kurung</span></button>
+            </div>
+            <p class="ralat" id="ralat"></p>
+            <div class="baris-butang">
+                <button class="btn" data-bunyi data-k="kembali">Kembali</button>
+                <button class="btn utama" data-bunyi data-k="seterusnya">Seterusnya</button>
+            </div>
+        </div>`);
+    const pilih = (w) => {
+        jenis = w;
+        $$('.kad-watak').forEach((b) => b.classList.toggle('aktif', b.dataset.w === w));
+        world.pratonton(w);
+    };
+    $$('.kad-watak').forEach((b) => (b.onclick = () => { bunyi.klik(); pilih(b.dataset.w); }));
+    pilih(jenis);
+    $('#nama').focus();
+    $('[data-k=kembali]').onclick = skrinMenu;
+    $('[data-k=seterusnya]').onclick = () => {
+        const nama = $('#nama').value.trim();
+        if (nama.length < 2) {
+            $('#ralat').textContent = 'Sila masukkan nama (sekurang-kurangnya 2 huruf).';
+            return;
+        }
+        d.nama = nama;
+        d.watak = jenis;
+        skrinTema();
+    };
+}
+
+function skrinTema() {
+    tunjuk(`
+        <div class="panel panel-lebar">
+            <div class="langkah">Langkah 2 / 2</div>
+            <h2>Pilih tema karangan</h2>
+            <div class="grid-tema">
+                ${cfg.tema.map((t) => `<button class="kad-tema" data-t="${t.slug}"><b>${esc(t.nama)}</b><span>${esc(t.tajuk)}</span></button>`).join('')}
+            </div>
+            <p class="ralat" id="ralat"></p>
+            <div class="baris-butang">
+                <button class="btn" data-bunyi data-k="kembali">Kembali</button>
+                <button class="btn utama" data-bunyi data-k="mula" disabled>Mulakan Pengembaraan</button>
+            </div>
+        </div>`, 'tengah');
+    let pilihan = null;
+    $$('.kad-tema').forEach((b) => (b.onclick = () => {
+        bunyi.klik();
+        pilihan = b.dataset.t;
+        $$('.kad-tema').forEach((x) => x.classList.toggle('aktif', x === b));
+        $('[data-k=mula]').disabled = false;
+    }));
+    $('[data-k=kembali]').onclick = skrinWatak;
+    $('[data-k=mula]').onclick = async (e) => {
+        e.target.disabled = true;
+        e.target.textContent = 'Memuatkan bank soalan…';
+        bank = await api.bank(pilihan);
+        if (!bank) {
+            $('#ralat').textContent = 'Bank soalan tidak dapat dimuatkan. Semak sambungan internet.';
+            e.target.disabled = false;
+            e.target.textContent = 'Mulakan Pengembaraan';
+            return;
+        }
+        const { nama, watak } = D();
+        const token = await api.cipta(nama, watak, pilihan);
+        S.reset({ nama, watak, tema: pilihan, token });
+        if (world.pratontonObj) world.scene.remove(world.pratontonObj);
+        skrinPenjaga();
+    };
+}
+
+// ------------------------------------------------------------------ penjaga istana
+async function skrinPenjaga() {
+    tunjuk('');
+    world.letakPenjaga();
+    await world.kameraKe([2.5, 3, 8], [0, 2.1, 2], 1.4);
+    const d = D();
+    const halaman = [
+        `Selamat datang ke istana, ${esc(d.nama)}. Beta ialah Penjaga Khazanah Kerajaan.`,
+        `Tujuh khazanah diraja telah hilang di tujuh pelosok negeri. Setiap khazanah terkunci dalam peti yang hanya terbuka dengan <b>ayat yang tepat</b>.`,
+        `Tema pengembaraanmu: <b>${esc(bank.nama)}</b> — "${esc(bank.tajuk)}". Bina satu ayat bagi setiap huruf <b>K·E·M·B·A·R·A</b>.`,
+        `Kumpul ketujuh-tujuh permata, dan Peti Agung akan menyatukan ayat-ayatmu menjadi Manuskrip Agung. Sudikah engkau menerima misi ini?`,
+    ];
+    let i = 0;
+    const papar = () => {
+        tunjuk(`
+            <div class="dialog">
+                <div class="dialog-nama">Penjaga Khazanah</div>
+                <p>${halaman[i]}</p>
+                <div class="baris-butang">
+                    ${i < halaman.length - 1 ? '<button class="btn utama" data-d="lagi">Teruskan ▸</button>' : '<button class="btn utama" data-d="terima">Terima Misi</button>'}
+                </div>
+            </div>`, 'bawah');
+        const lagi = $('[data-d=lagi]');
+        if (lagi) lagi.onclick = () => { bunyi.klik(); i++; papar(); };
+        const terima = $('[data-d=terima]');
+        if (terima) terima.onclick = () => { bunyi.betul(); simpan(); skrinPeta(); };
+    };
+    papar();
+}
+
+// ------------------------------------------------------------------ peta
+const KEDUDUKAN = [[12, 78], [28, 52], [44, 76], [56, 40], [70, 68], [82, 34], [90, 70]];
+
+function skrinPeta() {
+    tutupModal();
+    kawalan(false);
+    world.mode = 'map';
+    if (world.lokasiSemasa !== 'peta') {
+        world.binaIstana();
+        world.lokasiSemasa = 'peta';
+    }
+    world.orbit();
+    hud(true);
+    const d = D();
+    const semua = S.bilSelesai() === 7;
+    tunjuk(`
+        <div class="peta">
+            <h2>Peta Kerajaan</h2>
+            <p class="peta-sub">${semua ? 'Semua khazanah telah dikumpul! Bukalah Peti Agung.' : 'Pilih lokasi yang terbuka. Lokasi seterusnya terbuka apabila misi sebelumnya selesai.'}</p>
+            <div class="peta-kanvas">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="laluan">
+                    <polyline points="${KEDUDUKAN.map(([x, y]) => `${x},${y}`).join(' ')}" />
+                </svg>
+                ${cfg.misi.map((m, i) => {
+                    const st = d.misi[i].selesai ? 'selesai' : S.misiTerbuka(i) ? 'terbuka' : 'kunci';
+                    return `<button class="nod ${st}" data-i="${i}" style="left:${KEDUDUKAN[i][0]}%;top:${KEDUDUKAN[i][1]}%;--w:${hex(WARNA_PERMATA[i])}" ${st === 'kunci' ? 'disabled' : ''}>
+                        <span class="huruf">${m.huruf}</span>
+                        <span class="label">${esc(m.lokasi)}<small>${st === 'kunci' ? 'Terkunci' : st === 'selesai' ? m.permata + ' ✓' : m.fungsi}</small></span>
+                    </button>`;
+                }).join('')}
+            </div>
+            <div class="baris-butang">
+                <button class="btn" data-bunyi data-p="menu">Menu Utama</button>
+                ${semua ? '<button class="btn utama berkilau" data-p="agung">Buka Peti Agung</button>' : ''}
+            </div>
+        </div>`, 'tengah');
+    $$('.nod:not([disabled])').forEach((b) => (b.onclick = () => { bunyi.klik(); masukLokasi(+b.dataset.i); }));
+    $('[data-p=menu]').onclick = skrinMenu;
+    const ag = $('[data-p=agung]');
+    if (ag) ag.onclick = () => { bunyi.klik(); petiAgung(); };
+}
+
+// ------------------------------------------------------------------ eksplorasi
+function masukLokasi(i) {
+    const m = cfg.misi[i];
+    const d = D();
+    const r = world.binaLokasi(m.slug, i);
+    world.lokasiSemasa = m.slug;
+    world.letakPemain(d.watak, r.spawn);
+    if (d.misi[i].selesai) {
+        world.petiObj.terbuka = true;
+        world.petiObj.lid.rotation.x = -1.9;
+        if (world.tandaPeti) world.tandaPeti.visible = false;
+    }
+    hud(true);
+    kawalan(true);
+    tunjuk(`
+        <div class="sepanduk">
+            <div class="sep-huruf" style="--w:${hex(WARNA_PERMATA[i])}">${m.huruf}</div>
+            <div><b>${esc(m.lokasi)}</b><span>${d.misi[i].selesai ? 'Khazanah sudah dikumpul. Kembali ke peta untuk misi seterusnya.' : `Misi: bina ayat <b>${esc(m.fungsi)}</b>. Cari peti yang bercahaya.`}</span></div>
+        </div>
+        <div class="arahan" id="arahan" hidden>Tekan <kbd>E</kbd> atau butang <b>Interaksi</b> untuk membuka peti</div>`, 'eksplor');
+    world.onDekatPeti = (dekat) => ($('#arahan').hidden = !dekat);
+    world.onInteraksi = () => bukaCabaran(i);
+    world.onLompat = () => bunyi.lompat();
+}
+
+// ------------------------------------------------------------------ cabaran
+function kataUntukMisi(i) {
+    const k = bank.kata_kunci;
+    const p = bank.pengganggu;
+    const betul = [0, 1, 2, 3].map((n) => k[(i * 3 + n) % k.length]);
+    const salah = [0, 1, 2].map((n) => p[(i * 2 + n) % p.length]);
+    return { betul, semua: kocak([...betul, ...salah]) };
+}
+
+function bukaCabaran(i) {
+    world.mode = 'ui';
+    kawalan(false);
+    $('#arahan').hidden = true;
+    const misi = D().misi[i];
+    const langkah = !misi.kataKunci ? 1 : !misi.frasa ? 2 : 3;
+    renderCabaran(i, langkah);
+}
+
+function tutupCabaran() {
+    tutupModal();
+    world.mode = 'explore';
+    kawalan(true);
+    world.dekatPeti = false; // paparkan semula arahan jika masih dekat
+}
+
+function kepalaCabaran(i, langkah) {
+    const m = cfg.misi[i];
+    return `
+        <div class="cab-kepala">
+            <div class="sep-huruf" style="--w:${hex(WARNA_PERMATA[i])}">${m.huruf}</div>
+            <div><b>${esc(m.lokasi)}</b><span>Ayat ${esc(m.fungsi)}: ${esc(m.huraian)}</span></div>
+            <button class="tutup" data-c="tutup" aria-label="Tutup">✕</button>
+        </div>
+        <div class="cab-langkah">
+            ${['Cari kata kunci', 'Susun frasa', 'Bina ayat'].map((t, n) => `<div class="${n + 1 === langkah ? 'aktif' : n + 1 < langkah ? 'siap' : ''}">${n + 1}. ${t}</div>`).join('')}
+        </div>`;
+}
+
+function renderCabaran(i, langkah) {
+    const misi = D().misi[i];
+    if (langkah === 1) {
+        const { betul, semua } = kataUntukMisi(i);
+        bukaModal(`${kepalaCabaran(i, 1)}
+            <p>Pilih <b>empat</b> kata kunci yang berkaitan dengan tema <b>${esc(bank.nama)}</b>.</p>
+            <div class="cip-grup">${semua.map((k) => `<button class="cip" data-k="${esc(k)}">${esc(k)}</button>`).join('')}</div>
+            <p class="maklum" id="maklum"></p>
+            <div class="baris-butang"><button class="btn utama" data-c="semak">Semak</button></div>`, 'cabaran');
+        $$('.cip', modal).forEach((c) => (c.onclick = () => { bunyi.klik(); c.classList.toggle('aktif'); }));
+        $('[data-c=semak]', modal).onclick = () => {
+            misi.cubaanLain = (misi.cubaanLain || 0) + 1;
+            const dipilih = $$('.cip.aktif', modal).map((c) => c.dataset.k);
+            const tepat = dipilih.filter((k) => betul.includes(k)).length;
+            const silap = dipilih.length - tepat;
+            if (tepat === 4 && silap === 0) {
+                bunyi.betul();
+                misi.kataKunci = true;
+                simpan();
+                renderCabaran(i, 2);
+            } else {
+                bunyi.salah();
+                $$('.cip.aktif', modal).forEach((c) => !betul.includes(c.dataset.k) && c.classList.add('silap'));
+                $('#maklum').innerHTML = `<span class="merah">${tepat} betul${silap ? `, ${silap} tidak berkaitan dengan tema` : ''}.</span> ${tepat < 4 ? 'Cari lagi kata kunci yang berkaitan.' : 'Buang pilihan yang tidak berkaitan.'}`;
+                simpan();
+            }
+        };
+    } else if (langkah === 2) {
+        const frasa = bank.misi[i].frasa;
+        let baki = kocak(frasa);
+        if (baki.join('|') === frasa.join('|')) baki = [...baki].reverse();
+        let jawapan = [];
+        const lukis = () => {
+            $('#jawapan').innerHTML = jawapan.length ? jawapan.map((f, n) => `<button class="cip aktif" data-n="${n}">${esc(f)}</button>`).join('') : '<span class="kabur">Tekan frasa di bawah mengikut urutan…</span>';
+            $('#baki').innerHTML = baki.map((f, n) => `<button class="cip" data-n="${n}">${esc(f)}</button>`).join('');
+            $$('#jawapan .cip').forEach((b) => (b.onclick = () => { bunyi.klik(); baki.push(jawapan.splice(+b.dataset.n, 1)[0]); lukis(); }));
+            $$('#baki .cip').forEach((b) => (b.onclick = () => { bunyi.klik(); jawapan.push(baki.splice(+b.dataset.n, 1)[0]); lukis(); }));
+        };
+        bukaModal(`${kepalaCabaran(i, 2)}
+            <p>Susun frasa supaya menjadi ayat <b>${esc(cfg.misi[i].fungsi)}</b> yang gramatis.</p>
+            <div class="kotak-jawapan" id="jawapan"></div>
+            <div class="cip-grup" id="baki"></div>
+            <p class="maklum" id="maklum"></p>
+            <div class="baris-butang"><button class="btn utama" data-c="semak">Semak</button></div>`, 'cabaran');
+        lukis();
+        $('[data-c=semak]', modal).onclick = () => {
+            if (jawapan.length < frasa.length) {
+                $('#maklum').innerHTML = '<span class="merah">Gunakan semua frasa.</span>';
+                return;
+            }
+            misi.cubaanLain = (misi.cubaanLain || 0) + 1;
+            if (jawapan.join('|') === frasa.join('|')) {
+                bunyi.betul();
+                misi.frasa = true;
+                simpan();
+                renderCabaran(i, 3);
+            } else {
+                bunyi.salah();
+                $('#maklum').innerHTML = '<span class="merah">Urutan belum tepat.</span> Ingat: ayat bermula dengan penanda wacana, diikuti subjek dan predikat.';
+                simpan();
+            }
+        };
+    } else {
+        const m = cfg.misi[i];
+        bukaModal(`${kepalaCabaran(i, 3)}
+            <p>Bina <b>ayat anda sendiri</b> (${esc(m.fungsi)}) bertemakan <b>${esc(bank.nama)}</b>. Gunakan penanda seperti <i>${m.penanda.slice(0, 3).map(esc).join(', ')}</i>.</p>
+            <div class="rujukan">Kata kunci: ${kataUntukMisi(i).betul.map((k) => `<span>${esc(k)}</span>`).join('')}</div>
+            <textarea id="ayat" rows="3" maxlength="600" placeholder="Taip ayat anda di sini…">${esc(misi.ayat)}</textarea>
+            <div id="hasil"></div>
+            <div class="baris-butang"><button class="btn utama" data-c="semak">Semak Jawapan</button></div>`, 'cabaran');
+        $('#ayat').focus();
+        $('[data-c=semak]', modal).onclick = () => semakAyat(i);
+    }
+    $('[data-c=tutup]', modal).onclick = () => { bunyi.klik(); tutupCabaran(); };
+}
+
+const LABEL_RUBRIK = { fungsi: 'Fungsi ayat', tema: 'Tema', tatabahasa: 'Tatabahasa', kejelasan: 'Kejelasan', ejaan: 'Ejaan & tanda baca' };
+const LABEL_STATUS = {
+    betul: ['Betul', 'Tahniah! Ayat anda tepat. Peti boleh dibuka.'],
+    hampir: ['Hampir betul', 'Baiki kesalahan di bawah, kemudian semak semula.'],
+    salah: ['Belum tepat', 'Peti masih terkunci. Gunakan petunjuk di bawah.'],
+    tidak_pasti: ['Tidak pasti', 'Sistem tidak memberi markah rekaan untuk ayat ini.'],
+};
+
+async function semakAyat(i) {
+    const misi = D().misi[i];
+    const ayat = $('#ayat').value;
+    const btn = $('[data-c=semak]', modal);
+    btn.disabled = true;
+    btn.textContent = 'Menyemak…';
+    misi.cubaan += 1;
+    misi.ayat = ayat;
+    const payload = { tema: D().tema, urutan: i, ayat, cubaan: misi.cubaan, token: D().token };
+    const r = (await api.semak(payload)) || semakOffline(cfg, bank, i, ayat, misi.cubaan);
+    btn.disabled = false;
+    btn.textContent = 'Semak Jawapan';
+    misi.markah = r.markah;
+    simpan();
+
+    const [tajuk, ket] = LABEL_STATUS[r.status];
+    $('#hasil').innerHTML = `
+        <div class="hasil ${r.status}">
+            <div class="hasil-atas">
+                <div><b>${tajuk}</b><span>${ket}</span></div>
+                <div class="markah">${r.markah === null ? '—' : r.markah}<small>/100</small></div>
+            </div>
+            ${Object.keys(r.pecahan || {}).length ? `<div class="rubrik">${Object.entries(cfg.rubrik).map(([k, max]) => {
+                const v = r.pecahan[k] ?? 0;
+                return `<div class="rb"><span>${LABEL_RUBRIK[k]}</span><div class="bar"><i style="width:${(v / max) * 100}%"></i></div><b>${r.status === 'tidak_pasti' && (k === 'fungsi' || k === 'tema') ? '?' : v}/${max}</b></div>`;
+            }).join('')}</div>` : ''}
+            ${r.isu.length ? `<ul class="isu">${r.isu.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+            ${r.petunjuk.length ? `<ul class="petunjuk">${r.petunjuk.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+            ${r.offline ? '<p class="kabur">Disemak secara offline.</p>' : ''}
+        </div>`;
+
+    if (r.status === 'betul') {
+        bunyi.betul();
+        btn.textContent = 'Buka Peti';
+        btn.classList.add('berkilau');
+        btn.onclick = () => ganjaran(i);
+    } else {
+        bunyi.salah();
+    }
+}
+
+async function ganjaran(i) {
+    const d = D();
+    const m = cfg.misi[i];
+    tutupModal();
+    world.mode = 'cutscene';
+    bunyi.peti();
+    const pertama = !d.misi[i].selesai;
+    await world.bukaPeti(i);
+    if (pertama) {
+        d.misi[i].selesai = true;
+        d.syiling += cfg.syiling_per_misi;
+        bunyi.syiling();
+    }
+    simpan();
+    hud(true);
+    bukaModal(`
+        <div class="ganjaran">
+            <div class="permata-besar" style="--w:${hex(WARNA_PERMATA[i])}"></div>
+            <h2>Khazanah ${esc(m.permata)} diperoleh!</h2>
+            <p>${pertama ? `+${cfg.syiling_per_misi} syiling` : 'Syiling hanya diberikan sekali.'} · Ayat ${m.huruf} telah disimpan.</p>
+            <blockquote>${esc(d.misi[i].ayat)}</blockquote>
+            <div class="baris-butang">
+                <button class="btn" data-g="jelajah">Terus menjelajah</button>
+                <button class="btn utama" data-g="seterusnya">Seterusnya</button>
+            </div>
+        </div>`);
+    $('[data-g=seterusnya]', modal).onclick = () => { bunyi.klik(); skrinPeta(); };
+    $('[data-g=jelajah]', modal).onclick = () => { bunyi.klik(); tutupModal(); world.mode = 'explore'; kawalan(true); };
+}
+
+// ------------------------------------------------------------------ peti agung dan manuskrip
+async function petiAgung() {
+    tunjuk('');
+    hud(false);
+    world.lokasiSemasa = 'agung';
+    world.binaPetiAgung();
+    bunyi.peti();
+    await world.cantumPermata();
+    bunyi.betul();
+    skrinManuskrip();
+}
+
+function skrinManuskrip(hasil = null) {
+    const d = D();
+    if (!d.manuskrip) d.manuskrip = d.misi.map((m) => m.ayat.trim());
+    tunjuk(`
+        <div class="manuskrip">
+            <div class="manu-kepala">
+                <div class="logo-kecil">Manuskrip Agung KEMBARA</div>
+                <h2>${esc(bank.tajuk)}</h2>
+                <p>Baca dan sunting ketujuh-tujuh ayat anda. Pastikan idea bersambung dan tema konsisten.</p>
+            </div>
+            <div class="manu-isi">
+                ${cfg.misi.map((m, i) => {
+                    const h = hasil?.ayat?.[i];
+                    return `<label class="manu-ayat ${h ? h.status : ''}">
+                        <span class="manu-huruf" style="--w:${hex(WARNA_PERMATA[i])}">${m.huruf}</span>
+                        <span class="manu-fungsi">${esc(m.fungsi)}${h ? ` · ${h.markah ?? '?'}/100` : ''}</span>
+                        <textarea data-i="${i}" rows="2">${esc(d.manuskrip[i])}</textarea>
+                        ${h && h.status !== 'betul' ? `<small>${h.isu.map(esc).join(' ')}</small>` : ''}
+                    </label>`;
+                }).join('')}
+            </div>
+            <div class="manu-pratonton"><b>Pratonton perenggan</b><p id="perenggan"></p></div>
+            ${hasil ? `<div class="hasil ${hasil.lulus ? 'betul' : 'hampir'}"><ul class="isu">${hasil.isu.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+            <div class="baris-butang">
+                <button class="btn" data-bunyi data-x="peta">Kembali ke Peta</button>
+                <button class="btn utama" data-x="semak">Semakan Akhir</button>
+            </div>
+        </div>`, 'tengah gulung');
+    const pratonton = () => ($('#perenggan').textContent = d.manuskrip.filter(Boolean).join(' '));
+    $$('.manu-isi textarea').forEach((t) => (t.oninput = () => { d.manuskrip[+t.dataset.i] = t.value; S.simpan(); pratonton(); }));
+    pratonton();
+    $('[data-x=peta]').onclick = () => { world.lokasiSemasa = null; skrinPeta(); };
+    $('[data-x=semak]').onclick = async (e) => {
+        e.target.disabled = true;
+        e.target.textContent = 'Menyemak…';
+        const ayat = d.manuskrip.map((s) => s.trim());
+        const r = (await api.semakanAkhir({ tema: d.tema, ayat, token: d.token })) || semakanAkhirOffline(cfg, bank, ayat);
+        d.akhir = { markah: r.markah, lulus: r.lulus, tarikh: new Date().toISOString() };
+        simpan();
+        if (r.lulus) {
+            bunyi.betul();
+            skrinLaporan();
+        } else {
+            bunyi.salah();
+            skrinManuskrip(r);
+        }
+    };
+}
+
+function hasilTeks() {
+    const d = D();
+    return [
+        'KEMBARA: Misteri Tujuh Khazanah',
+        `Nama: ${d.nama}`,
+        `Tema: ${bank.nama} — ${bank.tajuk}`,
+        `Markah akhir: ${d.akhir?.markah ?? '-'} / 100`,
+        '',
+        d.manuskrip.join(' '),
+    ].join('\n');
+}
+
+function simpanHasil() {
+    const blob = new Blob([hasilTeks()], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `kembara-${D().nama.replace(/\s+/g, '-').toLowerCase()}.txt`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+}
+
+function skrinLaporan() {
+    const d = D();
+    const cubaan = d.misi.reduce((s, m) => s + m.cubaan + (m.cubaanLain || 0), 0);
+    const cubaanAyat = d.misi.reduce((s, m) => s + m.cubaan, 0);
+    const layak = d.akhir?.lulus && S.bilSelesai() === 7;
+    tunjuk(`
+        <div class="panel panel-lebar laporan">
+            <div class="logo-kecil">Laporan Pengembaraan</div>
+            <h2>${esc(d.nama)}</h2>
+            <div class="statistik">
+                <div><b>${d.akhir?.markah ?? '-'}</b><span>Markah sebenar</span></div>
+                <div><b>${cubaan}</b><span>Jumlah percubaan<br><small>${cubaanAyat} semakan ayat</small></span></div>
+                <div><b>${S.bilSelesai()}/7</b><span>Khazanah</span></div>
+                <div><b>${d.syiling}</b><span>Syiling</span></div>
+            </div>
+            <div class="laporan-permata">${cfg.misi.map((m, i) => `<div class="slot ada" style="--w:${hex(WARNA_PERMATA[i])}"><span>${m.huruf}</span></div>`).join('')}</div>
+            <div class="manu-pratonton"><b>Hasil penulisan — ${esc(bank.tajuk)}</b><p>${esc(d.manuskrip.join(' '))}</p></div>
+            <div class="baris-butang">
+                <button class="btn" data-bunyi data-l="simpan">Simpan Hasil</button>
+                <button class="btn" data-bunyi data-l="baharu">Tema Baharu</button>
+                <button class="btn" data-bunyi data-l="menu">Menu Utama</button>
+                ${layak ? '<button class="btn utama berkilau" data-l="sijil">Lihat Sijil</button>' : ''}
+            </div>
+        </div>`, 'tengah gulung');
+    butangAkhir();
+    const s = $('[data-l=sijil]');
+    if (s) s.onclick = () => { bunyi.klik(); skrinSijil(); };
+}
+
+function butangAkhir() {
+    $('[data-l=simpan]').onclick = simpanHasil;
+    $('[data-l=menu]').onclick = skrinMenu;
+    $('[data-l=baharu]').onclick = () => {
+        const { nama, watak } = D();
+        S.reset({ nama, watak });
+        world.binaIstana();
+        world.kameraKe([0, 3.2, 14], [0, 2.4, 4], 1).then(skrinTema);
+        hud(false);
+        tunjuk('');
+    };
+}
+
+function skrinSijil() {
+    const d = D();
+    const tarikh = new Date(d.akhir?.tarikh || Date.now()).toLocaleDateString('ms-MY', { day: 'numeric', month: 'long', year: 'numeric' });
+    tunjuk(`
+        <div class="sijil-bungkus">
+            <div class="sijil" id="sijil">
+                <div class="sijil-bingkai">
+                    <div class="logo-kecil">Kerajaan KEMBARA</div>
+                    <h1>Sijil Pahlawan Bahasa</h1>
+                    <p>Dengan ini diperakui bahawa</p>
+                    <div class="sijil-nama">${esc(d.nama)}</div>
+                    <p>telah berjaya mengumpul tujuh khazanah dan menyiapkan Manuskrip Agung bertajuk</p>
+                    <div class="sijil-tajuk">"${esc(bank.tajuk)}"</div>
+                    <div class="lencana">
+                        <svg viewBox="0 0 100 100"><polygon points="50,4 61,36 96,36 68,57 78,92 50,71 22,92 32,57 4,36 39,36" /></svg>
+                        <span>Pahlawan<br>Bahasa</span>
+                    </div>
+                    <div class="sijil-kaki">
+                        <div><b>${d.akhir?.markah}/100</b><span>Markah</span></div>
+                        <div><b>${tarikh}</b><span>Tarikh</span></div>
+                        <div><b>Penjaga Khazanah</b><span>Tandatangan</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="baris-butang tiada-cetak">
+                <button class="btn" data-bunyi data-l="simpan">Simpan Hasil</button>
+                <button class="btn utama" data-bunyi data-l="cetak">Cetak Sijil</button>
+                <button class="btn" data-bunyi data-l="baharu">Tema Baharu</button>
+                <button class="btn" data-bunyi data-l="menu">Menu Utama</button>
+            </div>
+        </div>`, 'tengah gulung');
+    butangAkhir();
+    $('[data-l=cetak]').onclick = () => window.print();
+}
+
+// ------------------------------------------------------------------ sambung
+async function sambung() {
+    const d = S.muat();
+    bank = await api.bank(d.tema);
+    if (!bank) {
+        toast('Bank soalan tidak dapat dimuatkan.');
+        return;
+    }
+    if (d.akhir?.lulus) return skrinLaporan();
+    world.lokasiSemasa = null;
+    skrinPeta();
+}
+
+// ------------------------------------------------------------------ kawalan sentuh
+function sediaKawalanSentuh() {
+    const pad = $('#joystick');
+    const tombol = $('#joystick i');
+    let id = null;
+    const set = (e) => {
+        const r = pad.getBoundingClientRect();
+        let x = (e.clientX - r.left - r.width / 2) / (r.width / 2);
+        let y = (e.clientY - r.top - r.height / 2) / (r.height / 2);
+        const l = Math.hypot(x, y);
+        if (l > 1) { x /= l; y /= l; }
+        tombol.style.transform = `translate(${x * 35}px, ${y * 35}px)`;
+        world.input.x = x;
+        world.input.y = -y;
+    };
+    pad.addEventListener('pointerdown', (e) => { id = e.pointerId; pad.setPointerCapture(id); set(e); e.stopPropagation(); });
+    pad.addEventListener('pointermove', (e) => e.pointerId === id && set(e));
+    const lepas = () => { id = null; world.input.x = 0; world.input.y = 0; tombol.style.transform = ''; };
+    pad.addEventListener('pointerup', lepas);
+    pad.addEventListener('pointercancel', lepas);
+
+    const lari = $('[data-b=lari]');
+    lari.onclick = () => { world.input.lari = !world.input.lari; lari.classList.toggle('aktif', world.input.lari); };
+    $('[data-b=lompat]').onclick = () => (world.input.lompat = true);
+    $('[data-b=interaksi]').onclick = () => world.interaksi();
+}
+
+// ------------------------------------------------------------------ mula
+async function mula() {
+    world = new World($('#kanvas'));
+    cfg = await api.config();
+    if (!cfg) {
+        tunjuk('<div class="panel"><h2>Tidak dapat memuatkan permainan</h2><p>Semak sambungan internet dan muat semula halaman.</p></div>', 'tengah');
+        return;
+    }
+    sediaKawalanSentuh();
+    if (S.ada()) S.muat();
+    $('#memuat').remove();
+    skrinMenu();
+}
+
+mula();

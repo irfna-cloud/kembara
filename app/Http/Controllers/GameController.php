@@ -1,0 +1,133 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Player;
+use App\Models\Theme;
+use App\Services\SentenceEvaluator;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use Illuminate\View\View;
+
+class GameController extends Controller
+{
+    public function __construct(private SentenceEvaluator $evaluator) {}
+
+    public function index(): View
+    {
+        return view('game');
+    }
+
+    /** Senarai tema + konfigurasi misi (huruf, lokasi, fungsi). */
+    public function config(): JsonResponse
+    {
+        return response()->json([
+            'tema' => Theme::orderBy('id')->get(['slug', 'nama', 'tajuk']),
+            'misi' => config('kembara.missions'),
+            'rubrik' => config('kembara.rubrik'),
+            'ejaan_salah' => config('kembara.ejaan_salah'),
+            'syiling_per_misi' => config('kembara.syiling_per_misi'),
+        ]);
+    }
+
+    /** Bank soalan bagi satu tema. */
+    public function bank(string $slug): JsonResponse
+    {
+        $theme = Theme::with('missions')->where('slug', $slug)->firstOrFail();
+
+        return response()->json([
+            'slug' => $theme->slug,
+            'nama' => $theme->nama,
+            'tajuk' => $theme->tajuk,
+            'kata_tema' => $theme->kata_tema,
+            'kata_kunci' => $theme->kata_kunci,
+            'pengganggu' => $theme->pengganggu,
+            'misi' => $theme->missions->map(fn ($m) => ['urutan' => $m->urutan, 'frasa' => $m->frasa]),
+        ]);
+    }
+
+    public function createPlayer(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'nama' => 'required|string|max:60',
+            'watak' => 'required|in:pahlawan,srikandi',
+            'tema' => 'required|exists:themes,slug',
+        ]);
+
+        $player = Player::create($data + ['token' => (string) Str::uuid()]);
+
+        return response()->json(['token' => $player->token]);
+    }
+
+    public function showPlayer(string $token): JsonResponse
+    {
+        $player = Player::where('token', $token)->firstOrFail();
+
+        return response()->json($player->only(['nama', 'watak', 'tema', 'syiling', 'kemajuan', 'manuskrip', 'markah_akhir', 'sijil']));
+    }
+
+    public function saveProgress(Request $request, string $token): JsonResponse
+    {
+        $player = Player::where('token', $token)->firstOrFail();
+        $data = $request->validate([
+            'kemajuan' => 'required|array',
+            'syiling' => 'required|integer|min:0|max:700',
+        ]);
+        $player->update($data);
+
+        return response()->json(['ok' => true]);
+    }
+
+    /** Semak satu ayat misi. Rekod percubaan jika pemain dikenal pasti. */
+    public function evaluate(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'tema' => 'required|exists:themes,slug',
+            'urutan' => 'required|integer|min:0|max:6',
+            'ayat' => 'nullable|string|max:600',
+            'cubaan' => 'nullable|integer|min:1|max:50',
+            'token' => 'nullable|uuid',
+        ]);
+
+        $theme = Theme::with('missions')->where('slug', $data['tema'])->firstOrFail();
+        $result = $this->evaluator->evaluate($theme, $data['urutan'], $data['ayat'] ?? '', $data['cubaan'] ?? 1);
+
+        if (! empty($data['token']) && ($player = Player::where('token', $data['token'])->first())) {
+            $player->attempts()->create([
+                'urutan' => $data['urutan'],
+                'ayat' => $data['ayat'] ?? '',
+                'markah' => $result['markah'],
+                'status' => $result['status'],
+                'pecahan' => $result['pecahan'],
+                'perlu_semakan_guru' => $result['perlu_semakan_guru'],
+            ]);
+        }
+
+        return response()->json($result);
+    }
+
+    /** Semakan akhir manuskrip (7 ayat). */
+    public function finalCheck(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'tema' => 'required|exists:themes,slug',
+            'ayat' => 'required|array|size:7',
+            'ayat.*' => 'nullable|string|max:600',
+            'token' => 'nullable|uuid',
+        ]);
+
+        $theme = Theme::with('missions')->where('slug', $data['tema'])->firstOrFail();
+        $result = $this->evaluator->evaluateParagraph($theme, $data['ayat']);
+
+        if (! empty($data['token']) && ($player = Player::where('token', $data['token'])->first())) {
+            $player->update([
+                'manuskrip' => implode(' ', array_map('trim', $data['ayat'])),
+                'markah_akhir' => $result['markah'],
+                'sijil' => $result['lulus'],
+            ]);
+        }
+
+        return response()->json($result);
+    }
+}

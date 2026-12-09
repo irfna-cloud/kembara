@@ -1,0 +1,25 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Theme extends Model
+{
+    protected $fillable = ['slug', 'nama', 'tajuk', 'kata_tema', 'kata_kunci', 'pengganggu'];
+
+    protected function casts(): array
+    {
+        return [
+            'kata_tema' => 'array',
+            'kata_kunci' => 'array',
+            'pengganggu' => 'array',
+        ];
+    }
+
+    public function missions(): HasMany
+    {
+        return $this->hasMany(ThemeMission::class)->orderBy('urutan');
+    }
+}
