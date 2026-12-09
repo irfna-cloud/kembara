@@ -81,6 +81,7 @@ function latar(nama) {
 }
 
 function toast(teks) {
+    document.querySelectorAll('.toast').forEach((x) => x.remove());
     const t = document.createElement('div');
     t.className = 'toast';
     t.textContent = teks;
@@ -730,10 +731,32 @@ function sediaKawalanSentuh() {
     pad.addEventListener('pointerup', lepas);
     pad.addEventListener('pointercancel', lepas);
 
-    const lari = $('[data-b=lari]');
-    lari.onclick = () => { world.input.lari = !world.input.lari; lari.classList.toggle('aktif', world.input.lari); };
-    $('[data-b=lompat]').onclick = () => (world.input.lompat = true);
-    $('[data-b=interaksi]').onclick = () => world.interaksi();
+    // pointerdown + preventDefault: tindak balas segera pada skrin sentuh, dan butang tidak
+    // mengambil fokus (jika tidak, kekunci Space/Enter akan 'menekan' butang itu sekali lagi)
+    const tekan = (sel, fn) => {
+        const b = $(sel);
+        b.tabIndex = -1;
+        b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); fn(b); });
+    };
+    tekan('[data-b=lari]', (b) => {
+        world.input.lari = !world.input.lari;
+        b.classList.toggle('aktif', world.input.lari);
+        b.textContent = world.input.lari ? 'Lari ✓' : 'Lari';
+        bunyi.klik();
+        toast(world.input.lari ? 'Mod lari: HIDUP. Bergerak dengan WASD atau joystick.' : 'Mod lari: MATI.');
+    });
+    tekan('[data-b=lompat]', () => (world.input.lompat = true));
+    tekan('[data-b=interaksi]', () => world.interaksi());
+
+    let akhirMaklum = 0;
+    world.onTiadaInteraksi = ({ terbuka, jarak }) => {
+        if (Date.now() - akhirMaklum < 1500) return;
+        akhirMaklum = Date.now();
+        bunyi.salah();
+        toast(terbuka
+            ? 'Khazanah di sini sudah dikumpul. Tekan Peta untuk misi seterusnya.'
+            : `Tiada apa untuk diinteraksi. Peti kira-kira ${jarak} langkah lagi: ikut cahaya kuning.`);
+    };
 }
 
 // ------------------------------------------------------------------ mula

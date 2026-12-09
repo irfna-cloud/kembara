@@ -27,6 +27,7 @@ export class World {
         this.dekatPeti = false;
         this.onDekatPeti = () => {};
         this.onInteraksi = () => {};
+        this.onTiadaInteraksi = () => {};
         this.onLompat = () => {};
         this.aktif = true;
 
@@ -70,7 +71,12 @@ export class World {
     }
 
     _cubaInteraksi() {
-        if (this.dekatPeti && this.petiObj && !this.petiObj.terbuka) this.onInteraksi();
+        if (!this.petiObj || !this.pemain || this.mode !== 'explore') return;
+        if (this.petiObj.terbuka) return this.onTiadaInteraksi({ terbuka: true });
+        if (this.dekatPeti) return this.onInteraksi();
+        const a = this.pemain.obj.position;
+        const b = this.petiObj.group.position;
+        this.onTiadaInteraksi({ jarak: Math.round(Math.hypot(a.x - b.x, a.z - b.z)) });
     }
 
     interaksi() {
@@ -462,7 +468,7 @@ export class World {
         // dekat peti?
         if (this.petiObj) {
             const pp = this.petiObj.group.position;
-            const dekat = Math.hypot(o.position.x - pp.x, o.position.z - pp.z) < 2.6 && !this.petiObj.terbuka;
+            const dekat = Math.hypot(o.position.x - pp.x, o.position.z - pp.z) < 3.2 && !this.petiObj.terbuka;
             if (dekat !== this.dekatPeti) {
                 this.dekatPeti = dekat;
                 this.onDekatPeti(dekat);
