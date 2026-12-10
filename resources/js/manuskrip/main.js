@@ -26,13 +26,13 @@ const WATAK = [
 
 const TAHAP = {
     arena: [
-        { nama: 'Pengembara Muda', akt: 'Padankan enam ayat dengan label KE, M, B, A, R, A.', masa: 300, set: 3, unit: 'set' },
-        { nama: 'Pendekar Bahasa', akt: 'Susun enam ayat rawak tanpa label fungsi.', masa: 480, set: 3, unit: 'set' },
+        { nama: 'Pengembara Muda', akt: 'Padankan enam ayat dengan label KE, M, B, A, R, A.', masa: 480, set: 3, unit: 'set' },
+        { nama: 'Pendekar Bahasa', akt: 'Susun enam ayat rawak tanpa label fungsi.', masa: 720, set: 3, unit: 'set' },
         { nama: 'Adiwira Bahasa', akt: 'Pilih enam daripada sepuluh kad dan susun. Empat kad ialah pengganggu.', masa: 0, set: 3, unit: 'set' },
     ],
     pulih: [
-        { nama: 'Pemulih Manuskrip', akt: 'Bina satu ayat yang hilang dalam setiap manuskrip.', masa: 360, set: 3, unit: 'manuskrip' },
-        { nama: 'Penulis Istana', akt: 'Bina tiga ayat yang hilang dalam setiap manuskrip.', masa: 600, set: 2, unit: 'manuskrip' },
+        { nama: 'Pemulih Manuskrip', akt: 'Bina satu ayat yang hilang dalam setiap manuskrip.', masa: 600, set: 3, unit: 'manuskrip' },
+        { nama: 'Penulis Istana', akt: 'Bina tiga ayat yang hilang dalam setiap manuskrip.', masa: 1200, set: 2, unit: 'manuskrip' },
         { nama: 'Mahaguru Karangan', akt: 'Pilih satu tajuk dan bina enam ayat sendiri bagi setiap isi: tiga perenggan.', masa: 0, set: 3, unit: 'perenggan' },
     ],
 };
@@ -253,8 +253,14 @@ function skrinTahap(g, n) {
     $('#kembali').onclick = peta;
     $('#tutorial').onclick = () => mulaTahap(g, n, true);
     $('#mula').onclick = () => {
-        if (S.d.sesi) return sahkan('Ada permainan yang belum selesai. Mula baharu akan membuang permainan tersebut. Teruskan?', () => mulaTahap(g, n, false), 'Mula baharu');
-        mulaTahap(g, n, false);
+        const lama = S.d.sesi;
+        if (!lama) return mulaTahap(g, n, false);
+        const ket = `${NAMA_GAME[lama.permainan]} Tahap ${lama.tahap}, ${lama.permainan === 'pulih' && lama.tahap === 3 ? 'isi' : 'set'} ${lama.i + 1}/${lama.set.length}`;
+        modal(`<p class="soalan">Kamu masih ada satu permainan yang disimpan separuh jalan: <b>${ket}</b>.</p>
+            <p>Keputusan tahap yang sudah tamat <b>tidak terjejas</b>. Pilih <i>Sambung</i> untuk menghabiskan permainan itu, atau <i>Mula baharu</i> untuk membuangnya dan bermain tahap ini.</p>
+            <div class="baris-butang"><button class="b" data-tutup>Batal</button><button class="b" id="sambung-lama">Sambung</button><button class="b utama" id="mula-baharu">Mula baharu</button></div>`);
+        $('#sambung-lama').onclick = () => { tutupModal(); sambungSesi(); };
+        $('#mula-baharu').onclick = () => { tutupModal(); lama.tamat = true; S.d.sesi = null; simpan(); mulaTahap(g, n, false); };
     };
 }
 
@@ -298,7 +304,7 @@ async function mulaTahap(g, n, latihan) {
         }
     }
     const sesi = { kid: uid(), permainan: g, tahap: n, latihan, set, i: 0, masaBaki: latihan ? null : t.masa || null, saat: 0, tamatMasa: false, percubaan: 0, bantuan: 0, mula: Date.now() };
-    if (!latihan) { S.d.sesi = sesi; simpan(); }
+    if (!latihan) { S.d.sesi = sesi; simpan(); } // sesi baharu menggantikan sesi lama
     main(sesi);
 }
 
@@ -348,7 +354,12 @@ function mulaPemasa(sesi, kemasJam, bilaTamat) {
 }
 
 function simpanSesi(sesi) {
-    if (!sesi.latihan) { S.d.sesi = sesi; simpan(); }
+    // sesi yang sudah tamat (atau sesi lain yang telah menggantikannya) tidak boleh ditulis semula:
+    // dahulu simpanan automatik selepas Seterusnya memulihkan sesi lama dan memaparkan amaran "belum selesai"
+    if (sesi.latihan || sesi.tamat) return;
+    if (S.d.sesi && S.d.sesi.kid !== sesi.kid) return;
+    S.d.sesi = sesi;
+    simpan();
 }
 
 // ---------------------------------------------------------------- aktiviti (bingkai bersama)
@@ -763,6 +774,7 @@ function tamatTahap(sesi) {
     };
     if (!S.d.rekod.some((r) => r.kid === rekod.kid)) S.d.rekod.push(rekod); // percubaan baharu tidak memadam rekod lama
     if (n < 3) S.d.buka[g] = Math.max(S.d.buka[g], n + 1);
+    sesi.tamat = true;
     S.d.sesi = null;
     simpan();
     segerak(kemasSegerak);

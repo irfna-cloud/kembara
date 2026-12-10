@@ -115,4 +115,16 @@ class KembaraTest extends TestCase
         config(['kembara.guru_pin' => null]);
         $this->get('/guru')->assertOk()->assertSee('belum diaktifkan');
     }
+
+    public function test_penanda_hal_ini_kerana_ditegur(): void
+    {
+        $theme = Theme::with('missions')->where('slug', 'membaca')->first();
+        $penilai = app(SentenceEvaluator::class);
+        $salah = $penilai->evaluate($theme, 1, 'Hal ini kerana membaca dapat menambahkan ilmu pengetahuan murid.');
+        $this->assertStringContainsString('tidak gramatis', implode(' ', $salah['isu']));
+        $betul = $penilai->evaluate($theme, 1, 'Hal ini disebabkan oleh buku yang mengandungi pelbagai ilmu pengetahuan.');
+        $this->assertStringNotContainsString('tidak gramatis', implode(' ', $betul['isu']));
+        $this->assertNotContains('hal ini kerana', config('kembara.missions')[1]['penanda']);
+        $this->assertSame('Antibuli', Theme::where('slug', 'anti-buli')->value('nama'));
+    }
 }

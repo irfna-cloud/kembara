@@ -79,6 +79,10 @@ class SentenceEvaluator
                 break;
             }
         }
+        if (preg_match('/^(hal )?ini kerana\b/u', $teks)) {
+            $tatabahasa -= 5;
+            $isu[] = 'Penanda "Hal ini kerana" tidak gramatis. Gunakan "Hal ini disebabkan oleh", "Hal ini berpunca daripada" atau "Hal ini dikatakan demikian kerana".';
+        }
         if (! $this->hasVerb($perkataan)) {
             $tatabahasa -= 5;
             $isu[] = 'Pastikan ayat mempunyai predikat yang jelas (contoh: kata kerja seperti "membekalkan" atau kata pemeri "ialah", "merupakan").';

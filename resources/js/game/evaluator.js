@@ -46,6 +46,7 @@ export function semakOffline(cfg, bank, i, ayatAsal, cubaan = 1) {
     const h = ayat[0];
     if (h !== h.toUpperCase() || !/\p{L}/u.test(h)) { tb -= 5; isu.push('Mulakan ayat dengan huruf besar.'); }
     if (ayat === ayat.toUpperCase() && ayat.length > 3) { tb -= 5; isu.push('Jangan tulis semua perkataan dalam huruf besar.'); }
+    if (/^(hal )?ini kerana\b/iu.test(ayat.trim())) { tb -= 5; isu.push('Penanda "Hal ini kerana" tidak gramatis. Gunakan "Hal ini disebabkan oleh", "Hal ini berpunca daripada" atau "Hal ini dikatakan demikian kerana".'); }
     for (let k = 1; k < kata.length; k++) {
         if (kata[k] === kata[k - 1] && !kata[k].includes('-')) {
             tb -= 5;

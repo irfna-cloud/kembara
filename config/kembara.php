@@ -26,7 +26,8 @@ return [
             'huruf' => 'M', 'lokasi' => 'Perpustakaan Diraja', 'slug' => 'perpustakaan',
             'fungsi' => 'Mengapa', 'soalan' => 'Mengapakah perkara ini penting?',
             'huraian' => 'Huraikan sebab isi itu penting.',
-            'penanda' => ['hal ini dikatakan demikian kerana', 'hal ini demikian kerana', 'hal ini kerana', 'ini kerana', 'hal ini disebabkan', 'disebabkan', 'kerana', 'sebabnya', 'lantaran'],
+            // "Hal ini kerana" tidak gramatis: tidak dicadangkan, dan ditegur oleh penilai
+            'penanda' => ['hal ini dikatakan demikian kerana', 'hal ini disebabkan oleh', 'hal ini berpunca daripada', 'hal ini demikian kerana', 'disebabkan oleh', 'berpunca daripada', 'kerana', 'sebabnya', 'lantaran'],
             'permata' => 'Zamrud',
         ],
         [

@@ -132,17 +132,17 @@ return [
     ],
 
     'anti-buli' => [
-        'nama' => 'Anti-Buli',
-        'tajuk' => 'Kempen Anti-Buli di Sekolah',
+        'nama' => 'Antibuli',
+        'tajuk' => 'Kempen Antibuli di Sekolah',
         'kata_tema' => ['buli', 'membuli', 'pembuli', 'mangsa', 'sekolah', 'murid', 'rakan', 'kawan', 'guru', 'kaunselor', 'kaunseling', 'disiplin', 'aduan', 'mengadu', 'hormat', 'selamat', 'keselamatan', 'ejek', 'mengejek'],
         'kata_kunci' => ['gejala buli', 'mangsa buli', 'guru kaunseling', 'laporan', 'keselamatan murid', 'hormat-menghormati', 'disiplin', 'rakan sebaya'],
         'pengganggu' => ['nasi lemak', 'kapal terbang', 'pantai', 'jam dinding', 'bunga raya', 'basikal'],
         'isi' => ['Melaporkan kejadian buli', 'Memupuk sikap hormat-menghormati', 'Peranan ibu bapa membanteras buli'],
         'misi' => [
-            ['frasa' => ['Kempen anti-buli', 'dapat mewujudkan', 'suasana sekolah yang selamat.'], 'contoh' => 'Kempen anti-buli dapat mewujudkan suasana sekolah yang selamat untuk semua murid.'],
+            ['frasa' => ['Kempen antibuli', 'dapat mewujudkan', 'suasana sekolah yang selamat.'], 'contoh' => 'Kempen antibuli dapat mewujudkan suasana sekolah yang selamat untuk semua murid.'],
             ['frasa' => ['Hal ini dikatakan demikian kerana', 'mangsa buli', 'berasa takut untuk ke sekolah.'], 'contoh' => 'Hal ini dikatakan demikian kerana mangsa buli sering berasa takut untuk ke sekolah.'],
             ['frasa' => ['Murid boleh', 'melaporkan kejadian buli', 'kepada guru kaunseling.'], 'contoh' => 'Murid boleh melaporkan setiap kejadian buli kepada guru kaunseling dengan segera.'],
-            ['frasa' => ['Contohnya,', 'pihak sekolah menganjurkan', 'ceramah anti-buli.'], 'contoh' => 'Contohnya, pihak sekolah boleh menganjurkan ceramah kesedaran tentang bahaya buli kepada murid.'],
+            ['frasa' => ['Contohnya,', 'pihak sekolah menganjurkan', 'ceramah antibuli.'], 'contoh' => 'Contohnya, pihak sekolah boleh menganjurkan ceramah kesedaran tentang bahaya buli kepada murid.'],
             ['frasa' => ['Kesannya,', 'murid berasa', 'lebih selamat di sekolah.'], 'contoh' => 'Kesannya, murid berasa lebih selamat dan seronok untuk belajar di sekolah.'],
             ['frasa' => ['Tegasnya,', 'gejala buli', 'perlu dibanteras bersama.'], 'contoh' => 'Tegasnya, gejala buli perlu dibanteras bersama oleh murid, guru dan ibu bapa.'],
         ],
