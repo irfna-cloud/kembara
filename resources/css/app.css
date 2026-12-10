@@ -45,6 +45,7 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
 .skrin.eksplor > * { pointer-events: none; }
 
 /* ---------------- butang ---------------- */
+a.btn { text-decoration: none; text-align: center; display: inline-block; }
 .btn { border: 2px solid var(--emas); background: rgb(22 53 42 / 0.85); color: var(--krim); padding: 0.75rem 1.4rem; border-radius: 999px; font-weight: 600; letter-spacing: 0.02em; transition: transform 0.15s, background 0.15s, box-shadow 0.15s; }
 .btn:hover:not(:disabled) { transform: translateY(-2px); background: var(--hijau-2); box-shadow: 0 6px 18px rgb(212 164 65 / 0.35); }
 .btn.utama { background: linear-gradient(180deg, var(--emas-2), var(--emas)); color: var(--hijau); border-color: #fff3c4; }

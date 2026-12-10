@@ -2,9 +2,14 @@
 
 use App\Http\Controllers\GameController;
 use App\Http\Controllers\GuruController;
+use App\Http\Controllers\ManuskripController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [GameController::class, 'index']);
+// Pautan utama: pilih permainan
+Route::view('/', 'pilih');
+// Game 1: pengembaraan 3D | Game 2: Arena Susun Ayat & Pulihkan Manuskrip
+Route::get('/pengembaraan', [GameController::class, 'index']);
+Route::get('/manuskrip', [ManuskripController::class, 'index']);
 
 Route::prefix('api')->middleware('throttle:120,1')->group(function () {
     Route::get('/config', [GameController::class, 'config']);
@@ -14,6 +19,14 @@ Route::prefix('api')->middleware('throttle:120,1')->group(function () {
     Route::post('/pemain/{token}/kemajuan', [GameController::class, 'saveProgress'])->whereUuid('token');
     Route::post('/semak', [GameController::class, 'evaluate']);
     Route::post('/semakan-akhir', [GameController::class, 'finalCheck']);
+
+    // game kedua
+    Route::get('/manuskrip/data', [ManuskripController::class, 'data']);
+    Route::get('/manuskrip/arena', [ManuskripController::class, 'arena']);
+    Route::get('/manuskrip/pulih', [ManuskripController::class, 'pulih']);
+    Route::post('/manuskrip/semak', [ManuskripController::class, 'semak']);
+    Route::post('/manuskrip/keputusan', [ManuskripController::class, 'keputusan']);
+    Route::get('/manuskrip/rekod/{peranti}', [ManuskripController::class, 'rekod'])->where('peranti', '[A-Za-z0-9-]{8,40}');
 });
 
 // Halaman guru (PIN dalam GURU_PIN)
@@ -22,4 +35,6 @@ Route::prefix('guru')->group(function () {
     Route::post('/masuk', [GuruController::class, 'masuk'])->middleware('throttle:10,1');
     Route::post('/keluar', [GuruController::class, 'keluar']);
     Route::post('/cubaan/{cubaan}', [GuruController::class, 'semak'])->whereNumber('cubaan');
+    Route::post('/manuskrip/{keputusan}', [GuruController::class, 'sahkan'])->whereNumber('keputusan');
+    Route::get('/manuskrip.csv', [GuruController::class, 'eksport']);
 });

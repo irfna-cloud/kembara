@@ -42,6 +42,13 @@
         .baris-manuskrip td { background: #fffbea; }
         .baris-manuskrip summary { cursor: pointer; font-weight: 600; color: var(--marun); }
         .baris-manuskrip p { text-indent: 2em; line-height: 1.7; text-align: justify; margin: 0.5rem 0 0; }
+        .peta td.p { text-align: center; font-weight: 700; }
+        .p-hijau { background: #dff3e5; color: #1d6b39; } .p-jingga { background: #fff1cc; color: #8a5a00; } .p-merah { background: #fde0e0; color: #a3222a; } .p-kelabu { background: #eef1f7; color: #8b93a5; }
+        .tab-game { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+        .tab-game a { color: var(--marun); font-weight: 700; }
+        a.butang { display: inline-block; background: var(--gelap); color: #fff; text-decoration: none; border-radius: 10px; padding: 0.5rem 1rem; font-weight: 700; }
+        .slot-ayat { margin: 0.25rem 0; } .slot-ayat .huruf { width: 1.5rem; height: 1.5rem; font-size: 0.75rem; }
+        .diberi { color: var(--kelabu); }
         @media (max-width: 640px) { .borang { grid-template-columns: 1fr; } }
     </style>
 </head>
@@ -76,7 +83,9 @@
         <div><b>{{ $jumlah['perlu'] }}</b><span>Perlu semakan guru</span></div>
     </div>
 
-    <h2 id="semak">Ayat perlu disemak ({{ $perluSemak->count() }})</h2>
+    <div class="tab-game">Lompat ke: <a href="#semak">Game 1 · Pengembaraan 3D</a> · <a href="#game2">Game 2 · Arena Susun Ayat &amp; Pulihkan Manuskrip</a></div>
+
+    <h2 id="semak">Game 1 · Ayat perlu disemak ({{ $perluSemak->count() }})</h2>
     <p class="meta">Penilai automatik tidak pasti tentang ayat ini (tiada penanda fungsi dan tiada kata tema), jadi tiada markah diberi. Sila beri markah 0–100.</p>
     @forelse ($perluSemak as $c)
         @php $m = $misi[$c->urutan] ?? null; @endphp
@@ -113,7 +122,7 @@
         </table></div>
     @endif
 
-    <h2>Kemajuan pemain</h2>
+    <h2>Game 1 · Kemajuan pemain</h2>
     <div class="gulung"><table>
         <tr><th>Nama</th><th>Watak</th><th>Tema</th><th>Misi</th><th>Syiling</th><th>Markah akhir</th><th>Sijil</th><th>Dikemas kini</th></tr>
         @forelse ($pemain as $p)
@@ -134,6 +143,65 @@
             <tr><td colspan="8" class="kosong">Belum ada pemain.</td></tr>
         @endforelse
     </table></div>
+
+    {{-- ============ GAME 2 ============ --}}
+    @php
+        $g2 = $game2;
+        $warna = fn ($v) => $v === null ? 'p-kelabu' : ($v >= 80 ? 'p-hijau' : ($v >= 50 ? 'p-jingga' : 'p-merah'));
+        $namaKod = ['KE' => 'Kenal pasti isi', 'M' => 'Mengapa', 'B' => 'Bagaimana', 'A1' => 'Apa contoh', 'R' => 'Reaksi/kesan', 'A2' => 'Akhiri dengan penegasan'];
+    @endphp
+    <h2 id="game2">Game 2 · Arena Susun Ayat &amp; Misi Pulihkan Manuskrip</h2>
+    <div class="statistik">
+        <div><b>{{ $g2['jumlah']['murid'] }}</b><span>Murid sudah bermain</span></div>
+        <div><b>{{ $g2['jumlah']['rekod'] }}</b><span>Tahap diselesaikan</span></div>
+        <div><b>{{ $g2['jumlah']['purata'] !== null ? $g2['jumlah']['purata'].'%' : '—' }}</b><span>Purata skor akhir</span></div>
+        <div><b>{{ $g2['jumlah']['lemah'] ?? '—' }}</b><span>Komponen paling lemah{{ $g2['jumlah']['lemah'] ? ' ('.$namaKod[$g2['jumlah']['lemah']].')' : '' }}</span></div>
+        <div><b>{{ $g2['jumlah']['menunggu'] }}</b><span>Menunggu pengesahan</span></div>
+    </div>
+    <p><a class="butang" href="/guru/manuskrip.csv">Eksport Excel/CSV</a></p>
+
+    <h3>Rekod dan peta penguasaan murid</h3>
+    <p class="meta">Peratus ialah purata skor terbaik setiap tahap. Peta penguasaan dikira daripada percubaan pertama: hijau ≥80%, jingga 50–79%, merah &lt;50%, kelabu belum ada bukti. A1 = Apa/contoh, A2 = penegasan. Kategori dalaman ini bukan TP rasmi PBD.</p>
+    <div class="gulung"><table class="peta">
+        <tr><th>Nama</th><th>Arena</th><th>Pulihkan</th><th>Status</th>@foreach ($g2['kod'] as $h)<th>{{ $h }}</th>@endforeach<th>Dikemas kini</th></tr>
+        @forelse ($g2['murid'] as $m)
+            <tr>
+                <td>{{ $m['nama'] }} @if ($m['menunggu'])<span class="lencana hampir">{{ $m['menunggu'] }} menunggu</span>@endif</td>
+                <td>{{ $m['arena'] !== null ? $m['arena'].'% ('.$m['arena_tahap'].'/3)' : '—' }}</td>
+                <td>{{ $m['pulih'] !== null ? $m['pulih'].'% ('.$m['pulih_tahap'].'/3)' : '—' }}</td>
+                <td>{{ $m['status'] }}</td>
+                @foreach ($g2['kod'] as $h)<td class="p {{ $warna($m['peta'][$h]) }}">{{ $m['peta'][$h] ?? '—' }}</td>@endforeach
+                <td>{{ $m['dikemas']?->format('d/m/Y H:i') }}</td>
+            </tr>
+        @empty
+            <tr><td colspan="11" class="kosong">Belum ada murid bermain game kedua.</td></tr>
+        @endforelse
+    </table></div>
+
+    <h3>Jawapan menunggu pengesahan guru ({{ $g2['menunggu']->count() }})</h3>
+    <p class="meta">Ayat yang sistem tidak pasti dan perenggan Tahap 3 yang dihantar. Skor ayat menunggu belum dikira; masukkan skor akhir dan sahkan.</p>
+    @forelse ($g2['menunggu'] as $k)
+        <div class="kotak cubaan">
+            <div class="meta"><b>{{ $k->nama }}</b> · {{ $k->permainan === 'arena' ? 'Arena Susun Ayat' : 'Pulihkan Manuskrip' }} Tahap {{ $k->tahap }} · skor sistem {{ $k->skor_akhir }}/{{ $k->maks }} (pertama {{ $k->skor_pertama }}) · {{ $k->bantuan }} bantuan · {{ $k->created_at?->format('d/m/Y H:i') }}</div>
+            @foreach (($k->jawapan['set'] ?? []) as $set)
+                <p><b>{{ $set['tajuk'] ?? '' }}</b>@if (! empty($set['isi'])) — isi: {{ $set['isi'] }}@endif</p>
+                @foreach (($set['ayat'] ?? []) as $a)
+                    <div class="slot-ayat {{ ! empty($a['diberi']) ? 'diberi' : '' }}">
+                        <span class="huruf">{{ $a['huruf'] ?? '?' }}</span>{{ $a['teks'] ?? '' }}
+                        @if (empty($a['diberi']))<span class="lencana {{ ($a['status'] ?? '') === 'tepat' ? 'betul' : (($a['status'] ?? '') === 'salah' ? 'salah' : 'hampir') }}">{{ $a['status'] ?? '' }}{{ isset($a['jumlah']) && $a['jumlah'] !== null ? ' '.$a['jumlah'].'/4' : '' }}</span>@endif
+                    </div>
+                @endforeach
+            @endforeach
+            <form class="borang" method="post" action="/guru/manuskrip/{{ $k->id }}" style="margin-top:.7rem">
+                @csrf
+                <input type="number" name="skor_akhir" min="0" max="{{ $k->maks }}" value="{{ $k->skor_akhir }}" required title="Skor akhir / {{ $k->maks }}">
+                <textarea name="ulasan" maxlength="500" placeholder="Ulasan untuk murid (pilihan)"></textarea>
+                <button>Sahkan</button>
+            </form>
+        </div>
+    @empty
+        <p class="kosong">Tiada jawapan menunggu.</p>
+    @endforelse
 @endif
 </main>
 </body>

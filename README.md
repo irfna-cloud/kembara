@@ -1,4 +1,11 @@
-# KEMBARA: Misteri Enam Khazanah
+# KEMBARA
+
+Pautan utama (`/`) memaparkan **dua permainan**:
+
+1. **Misteri Enam Khazanah** (`/pengembaraan`): pengembaraan 3D, diterangkan di bawah.
+2. **Balai Bahasa & Istana Manuskrip** (`/manuskrip`): ikut papan cerita KEMBARA (lihat bahagian *Permainan 2*).
+
+## Permainan 1: Misteri Enam Khazanah
 
 Permainan pengembaraan 3D bertemakan kerajaan Melayu untuk murid Tingkatan 1–3.
 *Mengembara Mencari Isi, Menjana Karangan Berkualiti.* Satu pengembaraan, enam langkah menjana idea:
@@ -55,6 +62,26 @@ Jika guna *transaction pooler* (port 6543), tambah `DB_EMULATE_PREPARES=true`.
 
 Jangan commit fail `.env`.
 
+## Permainan 2: Balai Bahasa & Istana Manuskrip
+
+| Permainan | Tahap | Aktiviti | Masa / set |
+|---|---|---|---|
+| Arena Susun Ayat | 1 Pengembara Muda | Padankan 6 ayat dengan label KE, M, B, A, R, A | 5 minit / 3 set |
+| | 2 Pendekar Bahasa | Susun 6 ayat rawak tanpa label (anak panah atau seret) | 8 minit / 3 set |
+| | 3 Adiwira Bahasa | Pilih 6 daripada 10 kad (4 pengganggu) dan susun | Tiada had / 3 set |
+| Misi Pulihkan Manuskrip | 1 Pemulih Manuskrip | Bina 1 ayat yang hilang | 6 minit / 3 manuskrip |
+| | 2 Penulis Istana | Bina 3 ayat yang hilang | 10 minit / 2 manuskrip |
+| | 3 Mahaguru Karangan | Pilih tajuk, bina 6 ayat bagi setiap 3 isi, hantar kepada guru | Tiada had |
+
+- Semak → jawapan tepat dikunci → betulkan yang salah sahaja → *Semak Pembetulan*. Skor pertama dan skor akhir disimpan berasingan.
+- Arena: 1 markah setiap kad tepat (18 setiap tahap). Pulihkan: 4 markah setiap ayat (fungsi, relevansi isi, tatabahasa, kesinambungan).
+- Ayat yang penilai tidak pasti, dan semua perenggan Tahap 3, berstatus *Menunggu semakan guru*.
+- Masa tamat: jawapan dan skor asal disimpan; pembetulan diteruskan tanpa had. Amaran pada 60 dan 15 saat. Jeda menyembunyikan soalan.
+- Kemajuan dan permainan yang belum selesai disimpan dalam peranti (*Sambung*); keputusan dihantar ke pelayan dengan id unik supaya
+  hantar semula ketika internet terputus tidak menduplikasi rekod.
+- Bank tema: 10 tema, setiap satu 6 ayat contoh dan 3 isi utama (`database/data/bank_soalan.php`).
+- Fail: `app/Http/Controllers/ManuskripController.php`, `resources/js/manuskrip/`, `resources/css/manuskrip.css`, `tests/Feature/ManuskripTest.php`.
+
 ## Struktur penting
 
 | Fail | Fungsi |
@@ -75,12 +102,17 @@ Jangan commit fail `.env`.
 - `themes`, `theme_missions`: bank soalan
 - `players`: pemain, kemajuan, manuskrip, markah akhir, sijil
 - `mission_attempts`: setiap percubaan ayat (status `tidak_pasti` ditanda untuk semakan guru)
+- `manuskrip_keputusan`: keputusan Permainan 2 setiap tahap (skor pertama/akhir, komponen KE..A2, masa, percubaan, bantuan, status)
 
 ## Halaman guru
 
 Buka `/guru` dan masukkan PIN daripada pembolehubah `GURU_PIN` (kosong = halaman ditutup).
 Guru boleh melihat statistik, kemajuan dan manuskrip setiap pemain, dan memberi markah serta ulasan
 bagi ayat yang ditanda "tidak pasti" oleh penilai automatik.
+
+Bagi Permainan 2: ringkasan (murid, purata, komponen paling lemah), peta penguasaan KE/M/B/A1/R/A2
+(hijau ≥80%, jingga 50–79%, merah <50%), pengesahan atau ubah markah dengan ulasan, dan **Eksport Excel/CSV**
+(`/guru/manuskrip.csv`). Kategori Menguasai / Sedang menguasai / Perlu bimbingan ialah kategori dalaman, bukan TP rasmi PBD.
 
 ## Keselamatan Supabase
 

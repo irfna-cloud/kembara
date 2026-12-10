@@ -111,6 +111,7 @@ function skrinMenu() {
                 <button class="btn" data-bunyi data-m="sambung" ${S.ada() ? '' : 'disabled'}>Sambung</button>
                 <button class="btn" data-bunyi data-m="cara">Cara Bermain</button>
                 <button class="btn" data-bunyi data-m="tetapan">Tetapan</button>
+                <a class="btn" href="/">Pilih Permainan Lain</a>
             </div>
             <div class="menu-kaki">${api.online ? '' : 'Mod offline: kemajuan disimpan dalam peranti ini.'}</div>
         </div>`, 'tengah');
