@@ -531,3 +531,10 @@ textarea.salinan { width: 100%; font: inherit; font-size: 0.9rem; padding: 0.6re
     .baris-butang.lekat .btn.utama { flex: 1; }
 }
 
+
+/* pilih nama murid daripada senarai guru */
+.pilih-murid { display: grid; gap: 0.6rem; }
+.medan select { font: inherit; padding: 0.7rem 0.9rem; border: 3px solid #b9cbe4; border-radius: 14px; background: #f7fbff; color: var(--dakwat); width: 100%; }
+.medan select:disabled { opacity: 0.6; }
+.pm-tiada { display: flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; color: #4a5670; cursor: pointer; }
+.pm-tiada input { width: 1.1rem; height: 1.1rem; }

@@ -9,7 +9,7 @@ class ManuskripKeputusan extends Model
     protected $table = 'manuskrip_keputusan';
 
     protected $fillable = [
-        'kid', 'peranti', 'nama', 'watak', 'permainan', 'tahap', 'skor_pertama', 'skor_akhir', 'maks',
+        'kid', 'murid_id', 'peranti', 'nama', 'watak', 'permainan', 'tahap', 'skor_pertama', 'skor_akhir', 'maks',
         'komponen', 'masa_saat', 'percubaan', 'bantuan', 'tamat_masa', 'status', 'jawapan',
         'ulasan_guru', 'disahkan_pada',
     ];
@@ -22,6 +22,11 @@ class ManuskripKeputusan extends Model
             'tamat_masa' => 'boolean',
             'disahkan_pada' => 'datetime',
         ];
+    }
+
+    public function murid(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Murid::class);
     }
 
     /** Peratus skor akhir (0–100). */

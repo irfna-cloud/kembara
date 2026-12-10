@@ -6,7 +6,7 @@ export const uid = () =>
     (crypto.randomUUID?.() || 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2)).slice(0, 40);
 
 function kosong() {
-    return { peranti: uid(), nama: '', watak: 'aisyah', buka: { arena: 1, pulih: 1 }, rekod: [], sesi: null };
+    return { peranti: uid(), murid_id: null, nama: '', watak: 'aisyah', buka: { arena: 1, pulih: 1 }, rekod: [], sesi: null };
 }
 
 export const S = { d: kosong() };
@@ -42,13 +42,22 @@ export async function segerak(kemas) {
     sedang = true;
     try {
         for (const r of S.d.rekod.filter((x) => !x.segerak)) {
-            try {
-                await req('POST', '/api/manuskrip/keputusan', {
-                    kid: r.kid, peranti: S.d.peranti, nama: S.d.nama || 'Murid', watak: S.d.watak,
+            const hantar = (murid_id) => req('POST', '/api/manuskrip/keputusan', {
+                    kid: r.kid, murid_id, peranti: S.d.peranti, nama: S.d.nama || 'Murid', watak: S.d.watak,
                     permainan: r.permainan, tahap: r.tahap, skor_pertama: r.skor_pertama, skor_akhir: r.skor_akhir,
                     maks: r.maks, komponen: r.komponen, masa_saat: r.masa, percubaan: r.percubaan, bantuan: r.bantuan,
                     tamat_masa: !!r.tamat_masa, status: r.status === 'menunggu' ? 'menunggu' : 'selesai', jawapan: r.jawapan,
                 });
+            try {
+                const id = r.murid_id ?? null;
+                try {
+                    await hantar(id);
+                } catch (e) {
+                    // nama telah dipadam guru daripada senarai: simpan sebagai tidak berdaftar
+                    if (!(id && String(e.message).includes('422'))) throw e;
+                    r.murid_id = null;
+                    await hantar(null);
+                }
                 r.segerak = true;
                 simpan();
             } catch {

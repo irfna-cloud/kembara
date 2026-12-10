@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\ManuskripKeputusan;
 use App\Models\MissionAttempt;
+use App\Models\Murid;
 use App\Models\Player;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -47,6 +48,10 @@ class GuruController extends Controller
             'sudahSemak' => MissionAttempt::with('player')->whereNotNull('disemak_pada')->latest('disemak_pada')->limit(20)->get(),
             'pemain' => $pemain,
             'game2' => $this->game2(),
+            'gabungan' => $this->gabungan($request->query('kelas')),
+            'senaraiKelas' => Murid::whereNotNull('kelas')->distinct()->orderBy('kelas')->pluck('kelas'),
+            'kelasDipilih' => $request->query('kelas'),
+            'muridSemua' => Murid::orderBy('kelas')->orderBy('nama')->get(),
             'jumlah' => [
                 'pemain' => Player::count(),
                 'sijil' => Player::where('sijil', true)->count(),
@@ -62,7 +67,9 @@ class GuruController extends Controller
         $rekod = ManuskripKeputusan::latest()->limit(2000)->get();
         $kod = ['KE', 'M', 'B', 'A1', 'R', 'A2'];
 
-        $murid = $rekod->groupBy('peranti')->map(function (Collection $r) use ($kod) {
+        $rekod->load('murid');
+        // murid berdaftar dicantum ikut id (peranti berlainan); yang lain ikut peranti
+        $murid = $rekod->groupBy(fn ($k) => $k->murid_id ? 'm'.$k->murid_id : 'p'.$k->peranti)->map(function (Collection $r) use ($kod) {
             $terbaik = fn (string $g) => $r->where('permainan', $g)->groupBy('tahap')
                 ->map(fn ($x) => $x->max(fn ($k) => $k->peratus()));
             $arena = $terbaik('arena');
@@ -79,7 +86,7 @@ class GuruController extends Controller
             $tahap = $arena->count() + $pulih->count();
 
             return [
-                'nama' => $r->first()->nama,
+                'nama' => $r->first()->murid?->nama ?? $r->first()->nama,
                 'arena' => $arena->isNotEmpty() ? (int) round($arena->avg()) : null,
                 'arena_tahap' => $arena->count(),
                 'pulih' => $pulih->isNotEmpty() ? (int) round($pulih->avg()) : null,
@@ -106,6 +113,91 @@ class GuruController extends Controller
                 'lemah' => $lemah,
             ],
         ];
+    }
+
+    /**
+     * Satu baris bagi setiap murid: Game 1 + Game 2 + status. Murid dalam senarai guru muncul walaupun
+     * belum bermain. Pemain yang tidak memilih nama dari senarai dikumpul ikut nama (tidak berdaftar).
+     */
+    private function gabungan(?string $kelas): Collection
+    {
+        $kunci = fn (?string $n) => mb_strtolower(trim(preg_replace('/\s+/u', ' ', (string) $n)));
+        $pemain = Player::latest('updated_at')->limit(2000)->get(['murid_id', 'nama', 'kemajuan', 'markah_akhir', 'sijil', 'updated_at']);
+        $rekod = ManuskripKeputusan::latest()->limit(3000)->get(['murid_id', 'nama', 'permainan', 'tahap', 'skor_akhir', 'maks', 'status', 'created_at']);
+
+        $baris = function (string $nama, ?string $kls, bool $daftar, Collection $p, Collection $r) {
+            $terbaik = fn (string $g) => $r->where('permainan', $g)->groupBy('tahap')->map(fn ($x) => $x->max(fn ($k) => $k->peratus()));
+            $arena = $terbaik('arena');
+            $pulih = $terbaik('pulih');
+            $misi = $p->max(fn ($x) => collect($x->kemajuan['misi'] ?? [])->where('selesai', true)->count()) ?? 0;
+            $sijil = $p->contains('sijil', true);
+            $g2Tahap = $arena->count() + $pulih->count();
+            $main = $p->isNotEmpty() || $r->isNotEmpty();
+
+            return [
+                'nama' => $nama,
+                'kelas' => $kls,
+                'berdaftar' => $daftar,
+                'g1_markah' => $p->max('markah_akhir'),
+                'g1_misi' => $misi,
+                'g1_sijil' => $sijil,
+                'g1_main' => $p->isNotEmpty(),
+                'arena' => $arena->isNotEmpty() ? (int) round($arena->avg()) : null,
+                'arena_tahap' => $arena->count(),
+                'pulih' => $pulih->isNotEmpty() ? (int) round($pulih->avg()) : null,
+                'pulih_tahap' => $pulih->count(),
+                'menunggu' => $r->where('status', 'menunggu')->count(),
+                'status' => ! $main ? 'Belum bermain' : ($sijil && $g2Tahap >= 6 ? 'Selesai' : 'Sedang bermain'),
+                'akhir' => collect([$p->max('updated_at'), $r->max('created_at')])->filter()->max(),
+            ];
+        };
+
+        $senarai = Murid::when($kelas, fn ($q) => $q->where('kelas', $kelas))->orderBy('kelas')->orderBy('nama')->get();
+        $hasil = $senarai->map(fn (Murid $m) => $baris($m->nama, $m->kelas, true,
+            $pemain->where('murid_id', $m->id), $rekod->where('murid_id', $m->id)));
+
+        if (! $kelas) {
+            $p0 = $pemain->whereNull('murid_id')->groupBy(fn ($x) => $kunci($x->nama));
+            $r0 = $rekod->whereNull('murid_id')->groupBy(fn ($x) => $kunci($x->nama));
+            foreach ($p0->keys()->merge($r0->keys())->unique() as $k) {
+                $p = $p0->get($k, collect());
+                $r = $r0->get($k, collect());
+                $hasil->push($baris(($p->first() ?? $r->first())->nama, null, false, $p, $r));
+            }
+        }
+
+        return $hasil->values();
+    }
+
+    /** Guru menampal senarai nama (satu nama setiap baris) bagi satu kelas. */
+    public function tambahMurid(Request $request): RedirectResponse
+    {
+        abort_unless($request->session()->get('guru'), 403);
+        $d = $request->validate([
+            'kelas' => 'nullable|string|max:30',
+            'senarai' => 'required|string|max:20000',
+        ]);
+        $kelas = trim((string) ($d['kelas'] ?? '')) ?: null;
+        $baru = 0;
+        foreach (preg_split('/\r\n|\r|\n/', $d['senarai']) as $nama) {
+            $nama = mb_substr(trim(preg_replace('/\s+/u', ' ', $nama)), 0, 60);
+            if (mb_strlen($nama) < 2) {
+                continue;
+            }
+            $m = Murid::firstOrCreate(['kelas' => $kelas, 'nama' => $nama]);
+            $baru += $m->wasRecentlyCreated ? 1 : 0;
+        }
+
+        return redirect('/guru#murid')->with('mesej', "$baru nama ditambah".($kelas ? " ke kelas $kelas" : '').'.');
+    }
+
+    /** Padam nama daripada senarai (rekod permainan murid itu kekal sebagai tidak berdaftar). */
+    public function padamMurid(Request $request, Murid $murid): RedirectResponse
+    {
+        abort_unless($request->session()->get('guru'), 403);
+        $murid->delete();
+
+        return redirect('/guru#murid')->with('mesej', "{$murid->nama} dipadam daripada senarai.");
     }
 
     /** Guru mengesahkan (atau mengubah) markah akhir rekod game kedua. */

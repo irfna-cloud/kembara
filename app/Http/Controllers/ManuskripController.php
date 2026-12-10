@@ -167,6 +167,7 @@ class ManuskripController extends Controller
     {
         $d = $request->validate([
             'kid' => 'required|string|max:40',
+            'murid_id' => 'nullable|integer|exists:murid,id',
             'peranti' => 'required|string|max:40',
             'nama' => 'required|string|max:60',
             'watak' => 'nullable|string|max:20',
@@ -187,6 +188,12 @@ class ManuskripController extends Controller
         $k = ManuskripKeputusan::firstOrCreate(['kid' => $d['kid']], $d);
 
         return response()->json(['ok' => true, 'id' => $k->id]);
+    }
+
+    /** Senarai nama murid yang dimasukkan guru (untuk dipilih semasa daftar). */
+    public function senaraiMurid(): JsonResponse
+    {
+        return response()->json(\App\Models\Murid::orderBy('kelas')->orderBy('nama')->get(['id', 'nama', 'kelas']));
     }
 
     /** Status rekod murid sendiri (Pasport): menunggu / disahkan, markah akhir guru dan ulasan. */

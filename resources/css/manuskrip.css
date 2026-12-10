@@ -267,3 +267,11 @@ h1, h2, h3 { margin: 0 0 0.5rem; }
     .tindakan .b { flex: none; padding: 0.45rem 0.8rem; font-size: 0.85rem; }
     .kepala-set h2 { font-size: 1.1rem; }
 }
+
+/* pilih nama murid daripada senarai guru */
+.pilih-murid { display: grid; gap: 0.2rem; margin: 0.6rem 0; }
+.pilih-murid .medan { margin: 0.3rem 0; }
+.medan select { padding: 0.7rem 0.9rem; border: 2px solid #d8c393; border-radius: 12px; background: #fff; font: inherit; }
+.pm-tiada { display: flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; color: var(--coklat); cursor: pointer; }
+.pm-tiada input { width: 1.1rem; height: 1.1rem; }
+.atas span .b { margin-left: 0.4rem; }

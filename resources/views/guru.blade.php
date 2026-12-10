@@ -49,6 +49,14 @@
         a.butang { display: inline-block; background: var(--gelap); color: #fff; text-decoration: none; border-radius: 10px; padding: 0.5rem 1rem; font-weight: 700; }
         .slot-ayat { margin: 0.25rem 0; } .slot-ayat .huruf { width: 1.5rem; height: 1.5rem; font-size: 0.75rem; }
         .diberi { color: var(--kelabu); }
+        .tapis { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.7rem; }
+        .tapis select, .borang-murid input { padding: 0.45rem 0.6rem; border: 2px solid #c9cfdb; border-radius: 10px; font: inherit; }
+        .borang-murid { display: grid; gap: 0.6rem; grid-template-columns: 200px 1fr; }
+        .borang-murid textarea { min-height: 8rem; }
+        .senarai-murid { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }
+        .senarai-murid form { display: inline-flex; align-items: center; gap: 0.3rem; background: #eef1f7; border-radius: 999px; padding: 0.15rem 0.2rem 0.15rem 0.7rem; font-size: 0.85rem; }
+        .senarai-murid button { background: transparent; color: #a3222a; padding: 0.1rem 0.45rem; font-size: 0.85rem; }
+        .belum { color: var(--kelabu); }
         @media (max-width: 640px) { .borang { grid-template-columns: 1fr; } }
     </style>
 </head>
@@ -81,6 +89,56 @@
         <div><b>{{ $jumlah['sijil'] }}</b><span>Dapat sijil</span></div>
         <div><b>{{ $jumlah['cubaan'] }}</b><span>Ayat dihantar</span></div>
         <div><b>{{ $jumlah['perlu'] }}</b><span>Perlu semakan guru</span></div>
+    </div>
+
+    <h2 id="rekod">Rekod murid: Game 1 &amp; Game 2</h2>
+    <form class="tapis" method="get" action="/guru#rekod">
+        <label>Kelas
+            <select name="kelas" onchange="this.form.submit()">
+                <option value="">Semua (termasuk tidak berdaftar)</option>
+                @foreach ($senaraiKelas as $k)<option value="{{ $k }}" @selected($kelasDipilih === $k)>{{ $k }}</option>@endforeach
+            </select>
+        </label>
+        <span class="meta">{{ $gabungan->where('status', 'Belum bermain')->count() }} belum bermain · {{ $gabungan->where('status', 'Sedang bermain')->count() }} sedang bermain · {{ $gabungan->where('status', 'Selesai')->count() }} selesai</span>
+    </form>
+    <div class="gulung"><table>
+        <tr><th>Nama</th><th>Kelas</th><th>Game 1 · Pengembaraan 3D</th><th>Game 2 · Arena</th><th>Game 2 · Pulihkan</th><th>Status</th><th>Aktiviti terakhir</th></tr>
+        @forelse ($gabungan as $m)
+            <tr>
+                <td>{{ $m['nama'] }} @unless ($m['berdaftar'])<span class="lencana hampir" title="Murid tidak memilih nama dari senarai guru">tidak berdaftar</span>@endunless @if ($m['menunggu'])<span class="lencana hampir">{{ $m['menunggu'] }} menunggu</span>@endif</td>
+                <td>{{ $m['kelas'] ?? '—' }}</td>
+                <td>@if ($m['g1_main']){{ $m['g1_markah'] !== null ? $m['g1_markah'].'%' : '—' }} · {{ $m['g1_misi'] }}/{{ $misi->count() }} khazanah{{ $m['g1_sijil'] ? ' · sijil' : '' }}@else<span class="belum">Belum</span>@endif</td>
+                <td>@if ($m['arena'] !== null){{ $m['arena'] }}% ({{ $m['arena_tahap'] }}/3 tahap)@else<span class="belum">Belum</span>@endif</td>
+                <td>@if ($m['pulih'] !== null){{ $m['pulih'] }}% ({{ $m['pulih_tahap'] }}/3 tahap)@else<span class="belum">Belum</span>@endif</td>
+                <td><span class="lencana {{ $m['status'] === 'Selesai' ? 'betul' : ($m['status'] === 'Belum bermain' ? 'salah' : 'hampir') }}">{{ $m['status'] }}</span></td>
+                <td>{{ $m['akhir'] ? \Illuminate\Support\Carbon::parse($m['akhir'])->format('d/m/Y H:i') : '—' }}</td>
+            </tr>
+        @empty
+            <tr><td colspan="7" class="kosong">Belum ada murid. Tambah senarai nama di bahagian "Senarai murid" di bawah.</td></tr>
+        @endforelse
+    </table></div>
+    <p class="meta">Game 1: markah semakan akhir dan bilangan khazanah. Game 2: purata skor terbaik setiap tahap. Status Selesai = sijil Game 1 dan enam tahap Game 2.</p>
+
+    <h2 id="murid">Senarai murid</h2>
+    <div class="kotak">
+        <p class="meta">Tampal nama murid, satu nama setiap baris. Murid akan memilih nama sendiri dari senarai semasa mula bermain, jadi rekod dari komputer atau telefon berlainan dicantum bagi murid yang sama. Murid yang belum bermain tetap muncul dalam rekod.</p>
+        <form class="borang-murid" method="post" action="/guru/murid">
+            @csrf
+            <input name="kelas" maxlength="30" placeholder="Kelas (contoh: 2 Bestari)">
+            <textarea name="senarai" required placeholder="Aiman bin Ali&#10;Aisyah binti Omar&#10;Danish&#10;Sofia"></textarea>
+            <span></span><div><button>Tambah ke senarai</button></div>
+        </form>
+        @if ($muridSemua->isNotEmpty())
+            <div class="senarai-murid">
+                @foreach ($muridSemua as $m)
+                    <form method="post" action="/guru/murid/{{ $m->id }}/padam" onsubmit="return confirm('Padam {{ addslashes($m->nama) }} daripada senarai? Rekod permainannya kekal sebagai tidak berdaftar.')">
+                        @csrf
+                        {{ $m->nama }}@if ($m->kelas) <span class="meta">({{ $m->kelas }})</span>@endif
+                        <button title="Padam">✕</button>
+                    </form>
+                @endforeach
+            </div>
+        @endif
     </div>
 
     <div class="tab-game">Lompat ke: <a href="#semak">Game 1 · Pengembaraan 3D</a> · <a href="#game2">Game 2 · Arena Susun Ayat &amp; Pulihkan Manuskrip</a></div>

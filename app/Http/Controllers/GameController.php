@@ -54,6 +54,7 @@ class GameController extends Controller
             'nama' => 'required|string|max:60',
             'watak' => 'required|in:adi,iskandar,aisyah,melati',
             'tema' => 'required|exists:themes,slug',
+            'murid_id' => 'nullable|integer|exists:murid,id',
         ]);
 
         $player = Player::create($data + ['token' => (string) Str::uuid()]);

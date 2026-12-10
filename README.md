@@ -102,9 +102,17 @@ Jangan commit fail `.env`.
 - `themes`, `theme_missions`: bank soalan
 - `players`: pemain, kemajuan, manuskrip, markah akhir, sijil
 - `mission_attempts`: setiap percubaan ayat (status `tidak_pasti` ditanda untuk semakan guru)
+- `murid`: senarai nama murid yang dimasukkan guru (`players` dan `manuskrip_keputusan` merujuk `murid_id`)
 - `manuskrip_keputusan`: keputusan Permainan 2 setiap tahap (skor pertama/akhir, komponen KE..A2, masa, percubaan, bantuan, status)
 
 ## Halaman guru
+
+**Senarai murid:** guru menampal nama (satu setiap baris) bagi satu kelas. Murid memilih kelas dan nama sendiri semasa
+mula bermain (Game 1 dan Game 2), jadi rekod dari peranti berlainan dicantum bagi murid yang sama. Jika senarai kosong,
+murid menaip nama seperti biasa; pilihan "Nama saya tiada dalam senarai" kekal tersedia (ditanda *tidak berdaftar*).
+
+**Rekod murid:** satu jadual bagi setiap murid dengan Game 1 (markah, khazanah, sijil), Game 2 (Arena, Pulihkan) dan
+status Belum bermain / Sedang bermain / Selesai, boleh ditapis ikut kelas.
 
 Buka `/guru` dan masukkan PIN daripada pembolehubah `GURU_PIN` (kosong = halaman ditutup).
 Guru boleh melihat statistik, kemajuan dan manuskrip setiap pemain, dan memberi markah serta ulasan

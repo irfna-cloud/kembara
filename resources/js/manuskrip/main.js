@@ -4,6 +4,7 @@
 import { S, muat, simpan, req, segerak, tarikStatus, uid } from './simpan.js';
 import { bunyi, kemaskini as kemaskiniAudio } from '../game/audio.js';
 import { tetapan, simpanTetapan } from '../game/store.js';
+import { muatMurid, htmlPilihMurid, sediaPilihMurid } from '../pilih-murid.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -176,11 +177,13 @@ function modalNota() {
 }
 
 // ---------------------------------------------------------------- daftar + watak
-function daftar() {
+async function daftar() {
+    tukar(`<div class="panel"><p>Memuatkan senarai murid…</p></div>`, 'skrin-panel');
+    const senarai = await muatMurid();
     tukar(`
         <div class="panel">
             ${tokGuru('Selamat datang ke Istana Manuskrip! Siapakah nama kamu?')}
-            <label class="medan">Nama murid<input id="nama" maxlength="40" value="${esc(S.d.nama)}" placeholder="Contoh: Aisyah binti Ali" autocomplete="off"></label>
+            ${htmlPilihMurid(senarai, { muridId: S.d.murid_id, nama: S.d.nama, placeholder: 'Contoh: Aisyah binti Ali' })}
             <h2>Pilih watak</h2>
             <div class="grid-watak">
                 ${WATAK.map((w) => `<button class="watak ${S.d.watak === w.id ? 'aktif' : ''}" data-w="${w.id}"><img src="/images/watak/sprite/${w.id}-depan.webp" alt=""><b>${w.nama}</b><span>${w.jenis}</span></button>`).join('')}
@@ -188,11 +191,13 @@ function daftar() {
             <div class="baris-butang"><button class="b" data-bunyi id="kembali">Kembali</button><button class="b utama" data-bunyi id="seterusnya">Seterusnya</button></div>
         </div>`, 'skrin-panel');
     $$('.watak').forEach((b) => (b.onclick = () => { S.d.watak = b.dataset.w; $$('.watak').forEach((x) => x.classList.toggle('aktif', x === b)); }));
+    const bacaNama = sediaPilihMurid(senarai, { muridId: S.d.murid_id });
     $('#kembali').onclick = utama;
     $('#seterusnya').onclick = () => {
-        const n = $('#nama').value.trim().replace(/\s+/g, ' ');
-        if (n.length < 2) { toast('Tulis nama kamu dahulu.', 'amaran'); $('#nama').focus(); return; }
-        S.d.nama = n;
+        const r = bacaNama();
+        if (r.ralat) return toast(r.ralat, 'amaran');
+        S.d.nama = r.nama;
+        S.d.murid_id = r.murid_id;
         simpan();
         peta();
     };
@@ -218,10 +223,11 @@ function peta() {
             </div>
         </section>`;
     tukar(`
-        <div class="atas"><button class="b kecil" data-bunyi id="ke-utama">← Menu</button><span>${esc(S.d.nama)}</span><button class="b kecil" data-bunyi id="ke-pasport">Pasport</button></div>
+        <div class="atas"><button class="b kecil" data-bunyi id="ke-utama">← Menu</button><span>${esc(S.d.nama)} <button class="b kecil" data-bunyi id="tukar-nama">Tukar nama</button></span><button class="b kecil" data-bunyi id="ke-pasport">Pasport</button></div>
         ${tokGuru(`Hai ${esc(S.d.nama)}! Pilih permainan. Mulakan dengan Tahap 1; tahap seterusnya akan terbuka selepas semua set diselesaikan.`)}
         <div class="peta">${kad('arena', 'balai')}${kad('pulih', 'singgahsana')}</div>`, 'skrin-peta');
     $('#ke-utama').onclick = utama;
+    $('#tukar-nama').onclick = daftar;
     $('#ke-pasport').onclick = pasport;
     $$('.tahap[data-g]').forEach((b) => (b.onclick = () => skrinTahap(b.dataset.g, +b.dataset.t)));
 }
@@ -749,7 +755,7 @@ function tamatTahap(sesi) {
         return;
     }
     const rekod = {
-        kid: sesi.kid, permainan: g, tahap: n, skor_pertama: k.pertama, skor_akhir: k.akhir, maks: k.maks,
+        kid: sesi.kid, murid_id: S.d.murid_id ?? null, permainan: g, tahap: n, skor_pertama: k.pertama, skor_akhir: k.akhir, maks: k.maks,
         komponen: Object.fromEntries(Object.entries(k.komp).filter(([, v]) => v[1])), lemah: k.lemah,
         masa: sesi.saat, percubaan: sesi.percubaan, bantuan: sesi.bantuan, tamat_masa: sesi.tamatMasa,
         status: k.menunggu ? 'menunggu' : 'selesai', jawapan: k.jawapan, tarikh: new Date().toISOString(), segerak: false,

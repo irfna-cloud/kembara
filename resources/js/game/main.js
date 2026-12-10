@@ -1,4 +1,5 @@
 import { World } from './world.js';
+import { muatMurid, htmlPilihMurid, sediaPilihMurid } from '../pilih-murid.js';
 import { api } from './api.js';
 import { bunyi, kemaskini as kemaskiniAudio } from './audio.js';
 import * as S from './store.js';
@@ -171,18 +172,17 @@ function modalTetapan() {
 }
 
 // ------------------------------------------------------------------ watak dan tema
-function skrinWatak() {
+async function skrinWatak() {
     const d = D();
     let jenis = idWatak(d.watak);
     world.modLatar(); // tiada model blok: watak dipapar sebagai gambar
+    const senarai = await muatMurid();
     tunjuk(`
         <div class="pentas-watak"><img id="potret-besar" alt=""></div>
         <div class="panel panel-kanan panel-watak">
             <div class="langkah">Langkah 1 / 2</div>
             <h2>Siapakah anda, wahai pengembara?</h2>
-            <label class="medan">Nama
-                <input id="nama" maxlength="40" placeholder="Tulis nama anda" value="${esc(d.nama)}" autocomplete="off">
-            </label>
+            ${htmlPilihMurid(senarai, { muridId: d.murid_id ?? null, nama: d.nama })}
             <div class="pilih-watak">
                 ${Object.entries(WATAK).map(([id, w]) => `
                     <button class="kad-watak" data-w="${id}" title="${esc(w.ket)}">
@@ -210,15 +210,17 @@ function skrinWatak() {
     };
     $$('.kad-watak').forEach((b) => (b.onclick = () => { bunyi.klik(); pilih(b.dataset.w); }));
     pilih(jenis);
-    $('#nama').focus();
+    const bacaNama = sediaPilihMurid(senarai, { muridId: d.murid_id ?? null });
+    if (!senarai.length) $('#nama').focus();
     $('[data-k=kembali]').onclick = skrinMenu;
     $('[data-k=seterusnya]').onclick = () => {
-        const nama = $('#nama').value.trim();
-        if (nama.length < 2) {
-            $('#ralat').textContent = 'Sila masukkan nama (sekurang-kurangnya 2 huruf).';
+        const r = bacaNama();
+        if (r.ralat) {
+            $('#ralat').textContent = r.ralat;
             return;
         }
-        d.nama = nama;
+        d.nama = r.nama;
+        d.murid_id = r.murid_id;
         d.watak = jenis;
         skrinTema();
     };
@@ -256,9 +258,9 @@ function skrinTema() {
             e.target.textContent = 'Mulakan Pengembaraan';
             return;
         }
-        const { nama, watak } = D();
-        const token = await api.cipta(nama, watak, pilihan);
-        S.reset({ nama, watak, tema: pilihan, token });
+        const { nama, watak, murid_id } = D();
+        const token = await api.cipta(nama, watak, pilihan, murid_id ?? null);
+        S.reset({ nama, watak, murid_id: murid_id ?? null, tema: pilihan, token });
         skrinPenjaga();
     };
 }
@@ -764,8 +766,8 @@ function butangAkhir() {
     pada('salin', salinPerenggan);
     pada('menu', skrinMenu);
     pada('baharu', () => {
-        const { nama, watak } = D();
-        S.reset({ nama, watak });
+        const { nama, watak, murid_id } = D();
+        S.reset({ nama, watak, murid_id: murid_id ?? null });
         tutupModal();
         hud(false);
         kawalan(false);

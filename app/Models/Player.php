@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Player extends Model
 {
-    protected $fillable = ['token', 'nama', 'watak', 'tema', 'syiling', 'kemajuan', 'manuskrip', 'markah_akhir', 'sijil'];
+    protected $fillable = ['murid_id', 'token', 'nama', 'watak', 'tema', 'syiling', 'kemajuan', 'manuskrip', 'markah_akhir', 'sijil'];
 
     protected $hidden = ['id'];
 

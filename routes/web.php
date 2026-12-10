@@ -15,6 +15,7 @@ Route::get('/manuskrip', [ManuskripController::class, 'index']);
 Route::prefix('api')->middleware('throttle:600,1')->group(function () {
     Route::get('/config', [GameController::class, 'config']);
     Route::get('/tema/{slug}', [GameController::class, 'bank']);
+    Route::get('/murid', [ManuskripController::class, 'senaraiMurid']);
     Route::post('/pemain', [GameController::class, 'createPlayer']);
     Route::get('/pemain/{token}', [GameController::class, 'showPlayer'])->whereUuid('token');
     Route::post('/pemain/{token}/kemajuan', [GameController::class, 'saveProgress'])->whereUuid('token');
@@ -38,4 +39,6 @@ Route::prefix('guru')->group(function () {
     Route::post('/cubaan/{cubaan}', [GuruController::class, 'semak'])->whereNumber('cubaan');
     Route::post('/manuskrip/{keputusan}', [GuruController::class, 'sahkan'])->whereNumber('keputusan');
     Route::get('/manuskrip.csv', [GuruController::class, 'eksport']);
+    Route::post('/murid', [GuruController::class, 'tambahMurid']);
+    Route::post('/murid/{murid}/padam', [GuruController::class, 'padamMurid'])->whereNumber('murid');
 });
