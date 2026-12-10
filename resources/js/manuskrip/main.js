@@ -103,8 +103,9 @@ function toast(teks, jenis = '') {
 }
 
 function tokGuru(teks, emosi = 'senyum') {
+    const gambar = ['senyum', 'gembira', 'fikir', 'semangat'].includes(emosi) ? emosi : 'senyum';
     return `<div class="tok-guru ${emosi}">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="16" fill="#e7b98a"/><path d="M14 26c4-12 32-12 36 0l-4 3H18z" fill="#781F2D"/><path d="M18 26l14-8 14 8" fill="none" stroke="#D4AF37" stroke-width="3"/><path d="M20 48c3 10 21 10 24 0z" fill="#f5f5f5"/><circle cx="26" cy="34" r="2" fill="#3b2412"/><circle cx="38" cy="34" r="2" fill="#3b2412"/><path d="M26 41q6 ${emosi === 'fikir' ? '0' : '4'} 12 0" stroke="#3b2412" stroke-width="2" fill="none"/><path d="M8 62c2-10 12-14 24-14s22 4 24 14z" fill="#426B45"/></svg>
+        <img src="/images/tok-guru/${gambar}.webp" alt="Tok Guru" width="64" height="64">
         <div class="buih"><b>Tok Guru</b><span>${teks}</span></div>
     </div>`;
 }

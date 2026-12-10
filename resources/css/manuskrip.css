@@ -99,10 +99,10 @@ h1, h2, h3 { margin: 0 0 0.5rem; }
 
 /* Tok Guru */
 .tok-guru { display: flex; gap: 0.7rem; align-items: flex-start; margin: 0.7rem 0; }
-.tok-guru svg { width: 58px; height: 58px; flex: none; background: var(--krim); border: 2px solid var(--emas); border-radius: 50%; }
-.tok-guru.gembira svg { animation: lompat 0.6s ease 2; }
-.tok-guru.fikir svg { animation: senget 2.4s ease-in-out infinite; }
-.tok-guru.semangat svg { animation: angguk 0.8s ease 2; }
+.tok-guru img { width: 64px; height: 64px; flex: none; object-fit: cover; background: #1c1220; border: 3px solid var(--emas); border-radius: 50%; box-shadow: 0 4px 10px rgb(0 0 0 / 0.3); }
+.tok-guru.gembira img { animation: lompat 0.6s ease 2; }
+.tok-guru.fikir img { animation: senget 2.4s ease-in-out infinite; }
+.tok-guru.semangat img { animation: angguk 0.8s ease 2; }
 @keyframes lompat { 40% { transform: translateY(-8px); } }
 @keyframes senget { 50% { transform: rotate(-6deg); } }
 @keyframes angguk { 50% { transform: scale(1.08); } }
