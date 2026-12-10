@@ -11,7 +11,8 @@ Route::view('/', 'pilih');
 Route::get('/pengembaraan', [GameController::class, 'index']);
 Route::get('/manuskrip', [ManuskripController::class, 'index']);
 
-Route::prefix('api')->middleware('throttle:120,1')->group(function () {
+// 600 seminit: satu kelas (30+ murid) biasanya berkongsi satu IP wifi sekolah
+Route::prefix('api')->middleware('throttle:600,1')->group(function () {
     Route::get('/config', [GameController::class, 'config']);
     Route::get('/tema/{slug}', [GameController::class, 'bank']);
     Route::post('/pemain', [GameController::class, 'createPlayer']);

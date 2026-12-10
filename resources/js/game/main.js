@@ -233,11 +233,11 @@ function skrinTema() {
                 ${cfg.tema.map((t) => `<button class="kad-tema" data-t="${t.slug}"><b>${esc(t.nama)}</b><span>${esc(t.tajuk)}</span></button>`).join('')}
             </div>
             <p class="ralat" id="ralat"></p>
-            <div class="baris-butang">
+            <div class="baris-butang lekat">
                 <button class="btn" data-bunyi data-k="kembali">Kembali</button>
                 <button class="btn utama" data-bunyi data-k="mula" disabled>Mulakan Pengembaraan</button>
             </div>
-        </div>`, 'tengah');
+        </div>`, 'tengah gulung');
     let pilihan = null;
     $$('.kad-tema').forEach((b) => (b.onclick = () => {
         bunyi.klik();
@@ -766,11 +766,12 @@ function butangAkhir() {
     pada('baharu', () => {
         const { nama, watak } = D();
         S.reset({ nama, watak });
+        tutupModal();
+        hud(false);
+        kawalan(false);
         world.modLatar();
         latar('kampung');
-        skrinTema();
-        hud(false);
-        tunjuk('');
+        skrinTema(); // dahulu skrin dikosongkan selepas ini, jadi hanya latar kampung kelihatan
     });
 }
 
