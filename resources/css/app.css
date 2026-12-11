@@ -667,3 +667,29 @@ body { font-family: 'Fredoka', var(--font-sans); }
 /* iOS Safari tidak menatal bekas yang pointer-events: none. Skrin menu (bukan eksplor/dialog)
    tidak perlu sentuhan tembus ke dunia 3D, jadi jadikan ia boleh disentuh dan ditatal. */
 .skrin:not(.eksplor):not(.bawah) { pointer-events: auto; overscroll-behavior: contain; touch-action: pan-y; }
+
+/* Satu semakan sahaja: paparan jawapan betul / salah */
+#modal { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.modal-kotak.cabaran { animation: none; }
+.cip { touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer; }
+.cip:disabled { cursor: default; opacity: 1; }
+.cip.jawapan-betul { background: #2e7d32; border-color: #1b4d1e; color: #fff; }
+.cip.silap { background: #c62828; color: #fff; }
+.kotak-jawapan.betul { border-color: #2e7d32; border-style: solid; background: #e8f5e9; }
+.kotak-jawapan.salah { border-color: #c62828; border-style: solid; background: #fdecea; }
+.maklum .hijau { color: #1b5e20; font-weight: 700; }
+.maklum .merah, .merah { color: #b71c1c; font-weight: 700; }
+.markah-komponen { font-weight: 700; padding: 0.45rem 0.9rem; border-radius: 999px; display: inline-block; margin: 0.2rem 0 0.6rem; }
+.markah-komponen.betul { background: #e8f5e9; color: #1b5e20; }
+.markah-komponen.salah { background: #fdecea; color: #b71c1c; }
+.komponen-hasil { list-style: none; padding: 0; margin: 0.8rem 0 0; display: grid; gap: 0.4rem; }
+.komponen-hasil li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.6rem; align-items: start; background: #fff; border: 2px solid #e6cf9c; border-radius: 12px; padding: 0.5rem 0.7rem; font-size: 0.95rem; }
+.komponen-hasil li span { font-weight: 700; color: var(--k-marun); white-space: nowrap; }
+.komponen-hasil li b { white-space: nowrap; }
+.komponen-hasil li.betul { border-color: #81c784; } .komponen-hasil li.betul b { color: #1b5e20; }
+.komponen-hasil li.salah { border-color: #e57373; } .komponen-hasil li.salah b { color: #b71c1c; }
+.komponen-hasil li { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label markah" "teks teks"; gap: 0.15rem 0.6rem; }
+.komponen-hasil li span { grid-area: label; }
+.komponen-hasil li b { grid-area: markah; }
+.komponen-hasil li .teks { grid-area: teks; }
+.komponen-hasil li .teks { font-style: normal; }

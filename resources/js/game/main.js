@@ -136,11 +136,12 @@ function modalCara() {
             <li>Buka peta dan masuk ke lokasi yang terbuka.</li>
             <li>Bergerak dengan <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> atau joystick. <kbd>Shift</kbd> untuk lari, <kbd>Space</kbd> untuk lompat, <kbd>E</kbd> untuk interaksi. Seret skrin untuk pusing kamera.</li>
             <li>Hampiri peti bercahaya: cari kata kunci, susun frasa, kemudian bina ayat sendiri.</li>
-            <li>Ayat yang betul membuka peti: anda dapat permata dan 100 syiling.</li>
+            <li>Setiap bahagian disemak <b>sekali sahaja</b>. Jawapan betul diberi markah, jawapan salah mendapat 0 markah dan anda terus ke soalan seterusnya.</li>
+            <li>Selepas ayat disemak, peti dibuka: anda dapat permata dan 100 syiling.</li>
             <li>Setiap lokasi ada dua peti bonus biru: +20 syiling setiap satu (sekali sahaja).</li>
             <li>Lengkapkan enam langkah <b>KE → M → B → A → R → A</b>: Kenal pasti isi, Mengapa, Bagaimana, Apa contoh, Reaksi/kesan, Akhiri dengan penegasan.</li>
-            <li>Pergi ke Istana Agung untuk membuka Peti Agung, sunting perenggan, dan buat Semakan Akhir.</li>
-            <li>Selepas lulus: salin perenggan untuk semakan bersama guru, dan cetak sijil anda.</li>
+            <li>Pergi ke Istana Agung untuk membuka Peti Agung, sunting perenggan, dan buat Semakan Akhir (sekali sahaja).</li>
+            <li>Lihat markah anda dalam laporan, salin perenggan untuk semakan bersama guru, dan cetak sijil anda.</li>
         </ol>
         <div class="baris-butang"><button class="btn utama" data-tutup>Faham</button></div>`);
     $('[data-tutup]', modal).onclick = () => { bunyi.klik(); tutupModal(); };
@@ -453,6 +454,7 @@ function bukaCabaran(i) {
     kawalan(false);
     $('#arahan').hidden = true;
     const misi = D().misi[i];
+    if (misi.cubaan >= 1 && !misi.selesai) return ganjaran(i); // ayat sudah disemak sekali: terus buka peti
     const langkah = !misi.kataKunci ? 1 : !misi.frasa ? 2 : 3;
     renderCabaran(i, langkah);
 }
@@ -486,58 +488,74 @@ function renderCabaran(i, langkah) {
             <div class="cip-grup">${semua.map((k) => `<button class="cip" data-k="${esc(k)}">${esc(k)}</button>`).join('')}</div>
             <p class="maklum" id="maklum"></p>
             <div class="baris-butang"><button class="btn utama" data-c="semak">Semak</button></div>`, 'cabaran');
-        $$('.cip', modal).forEach((c) => (c.onclick = () => { bunyi.klik(); c.classList.toggle('aktif'); }));
-        $('[data-c=semak]', modal).onclick = () => {
-            misi.cubaanLain = (misi.cubaanLain || 0) + 1;
+        $$('.cip', modal).forEach((c) => (c.onclick = () => { if (c.disabled) return; bunyi.klik(); c.classList.toggle('aktif'); }));
+        const btn = $('[data-c=semak]', modal);
+        btn.onclick = () => {
             const dipilih = $$('.cip.aktif', modal).map((c) => c.dataset.k);
-            const tepat = dipilih.filter((k) => betul.includes(k)).length;
-            const silap = dipilih.length - tepat;
-            if (tepat === 4 && silap === 0) {
-                bunyi.betul();
-                misi.kataKunci = true;
-                simpan();
-                renderCabaran(i, 2);
-            } else {
-                bunyi.salah();
-                $$('.cip.aktif', modal).forEach((c) => !betul.includes(c.dataset.k) && c.classList.add('silap'));
-                $('#maklum').innerHTML = `<span class="merah">${tepat} betul${silap ? `, ${silap} tidak berkaitan dengan tema` : ''}.</span> ${tepat < 4 ? 'Cari lagi kata kunci yang berkaitan.' : 'Buang pilihan yang tidak berkaitan.'}`;
-                simpan();
+            if (dipilih.length !== 4) {
+                $('#maklum').innerHTML = `<span class="merah">Pilih tepat empat kata kunci (dipilih: ${dipilih.length}).</span>`;
+                return;
             }
+            misi.cubaanLain = (misi.cubaanLain || 0) + 1;
+            const tepat = dipilih.filter((k) => betul.includes(k)).length;
+            const ok = tepat === 4;
+            misi.kataKunci = true;
+            misi.kataKunciBetul = ok;
+            simpan();
+            $$('.cip', modal).forEach((c) => {
+                c.disabled = true;
+                if (betul.includes(c.dataset.k)) c.classList.add('jawapan-betul');
+                else if (c.classList.contains('aktif')) c.classList.add('silap');
+            });
+            if (ok) bunyi.betul(); else bunyi.salah();
+            $('#maklum').innerHTML = ok
+                ? '<span class="hijau">Betul! Keempat-empat kata kunci tepat.</span>'
+                : `<span class="merah">${tepat}/4 betul: 0 markah.</span> Kata kunci yang betul ditanda hijau. Teruskan ke langkah seterusnya.`;
+            btn.textContent = 'Teruskan';
+            btn.onclick = () => { bunyi.klik(); renderCabaran(i, 2); };
         };
     } else if (langkah === 2) {
         const frasa = bank.misi[i].frasa;
-        let baki = kocak(frasa);
-        if (baki.join('|') === frasa.join('|')) baki = [...baki].reverse();
-        let jawapan = [];
-        const lukis = () => {
-            $('#jawapan').innerHTML = jawapan.length ? jawapan.map((f, n) => `<button class="cip aktif" data-n="${n}">${esc(f)}</button>`).join('') : '<span class="kabur">Tekan frasa di bawah mengikut urutan…</span>';
-            $('#baki').innerHTML = baki.map((f, n) => `<button class="cip" data-n="${n}">${esc(f)}</button>`).join('');
-            $$('#jawapan .cip').forEach((b) => (b.onclick = () => { bunyi.klik(); baki.push(jawapan.splice(+b.dataset.n, 1)[0]); lukis(); }));
-            $$('#baki .cip').forEach((b) => (b.onclick = () => { bunyi.klik(); jawapan.push(baki.splice(+b.dataset.n, 1)[0]); lukis(); }));
-        };
+        let urutan = kocak(frasa.map((_, n) => n));
+        if (urutan.every((x, n) => x === n)) urutan = [...urutan].reverse();
         bukaModal(`${kepalaCabaran(i, 2)}
             <p>Susun frasa supaya menjadi ayat <b>${esc(cfg.misi[i].fungsi)}</b>${bank.kandungan ? ` (komponen <b>${KOMPONEN[i]}</b>) bagi isi <b>${esc(bank.kandungan.isi.tajuk)}</b>` : ''} yang gramatis.</p>
-            <div class="kotak-jawapan" id="jawapan"></div>
-            <div class="cip-grup" id="baki"></div>
+            <div class="kotak-jawapan" id="jawapan"><span class="kabur">Tekan frasa di bawah mengikut urutan…</span></div>
+            <div class="cip-grup" id="baki">${urutan.map((n) => `<button type="button" class="cip" data-f="${n}">${esc(frasa[n])}</button>`).join('')}</div>
             <p class="maklum" id="maklum"></p>
-            <div class="baris-butang"><button class="btn utama" data-c="semak">Semak</button></div>`, 'cabaran');
-        lukis();
-        $('[data-c=semak]', modal).onclick = () => {
+            <div class="baris-butang"><button type="button" class="btn utama" data-c="semak">Semak</button></div>`, 'cabaran');
+        const kotakJ = $('#jawapan', modal), kotakB = $('#baki', modal), kabur = $('#jawapan .kabur', modal);
+        let dikunci = false;
+        // satu pendengar untuk semua frasa: lebih stabil pada iPhone/iPad berbanding lukis semula butang
+        modal.querySelector('.modal-kotak').addEventListener('click', (e) => {
+            const c = e.target.closest('.cip[data-f]');
+            if (!c || dikunci) return;
+            try { bunyi.klik(); } catch { /* bunyi tidak wajib */ }
+            (c.parentElement === kotakB ? kotakJ : kotakB).appendChild(c);
+            c.classList.toggle('aktif', c.parentElement === kotakJ);
+            kabur.hidden = kotakJ.querySelector('.cip') !== null;
+        });
+        const btn = $('[data-c=semak]', modal);
+        btn.onclick = () => {
+            const jawapan = [...kotakJ.querySelectorAll('.cip')].map((c) => +c.dataset.f);
             if (jawapan.length < frasa.length) {
                 $('#maklum').innerHTML = '<span class="merah">Gunakan semua frasa.</span>';
                 return;
             }
             misi.cubaanLain = (misi.cubaanLain || 0) + 1;
-            if (jawapan.join('|') === frasa.join('|')) {
-                bunyi.betul();
-                misi.frasa = true;
-                simpan();
-                renderCabaran(i, 3);
-            } else {
-                bunyi.salah();
-                $('#maklum').innerHTML = '<span class="merah">Urutan belum tepat.</span> Ingat: ayat bermula dengan penanda wacana, diikuti subjek dan predikat.';
-                simpan();
-            }
+            const ok = jawapan.every((x, n) => frasa[x] === frasa[n]);
+            misi.frasa = true;
+            misi.frasaBetul = ok;
+            simpan();
+            dikunci = true;
+            $$('.cip', modal).forEach((c) => (c.disabled = true));
+            kotakJ.classList.add(ok ? 'betul' : 'salah');
+            if (ok) bunyi.betul(); else bunyi.salah();
+            $('#maklum').innerHTML = ok
+                ? '<span class="hijau">Betul! Urutan frasa tepat.</span>'
+                : `<span class="merah">Urutan belum tepat: 0 markah.</span> Ayat yang betul: <b>${esc(frasa.join(' '))}</b>`;
+            btn.textContent = 'Teruskan';
+            btn.onclick = () => { bunyi.klik(); renderCabaran(i, 3); };
         };
     } else {
         const m = cfg.misi[i];
@@ -555,17 +573,22 @@ function renderCabaran(i, langkah) {
 
 const LABEL_RUBRIK = { fungsi: 'Fungsi ayat', tema: 'Tema', tatabahasa: 'Tatabahasa', kejelasan: 'Kejelasan', ejaan: 'Ejaan & tanda baca' };
 const LABEL_STATUS = {
-    betul: ['Betul', 'Tahniah! Ayat anda tepat. Peti boleh dibuka.'],
-    hampir: ['Hampir betul', 'Baiki kesalahan di bawah, kemudian semak semula.'],
-    salah: ['Belum tepat', 'Peti masih terkunci. Gunakan petunjuk di bawah.'],
-    tidak_pasti: ['Tidak pasti', 'Sistem tidak memberi markah rekaan untuk ayat ini.'],
+    betul: ['Betul', 'Tahniah! Ayat anda tepat: +1 markah.'],
+    hampir: ['Hampir betul', 'Ayat belum tepat sepenuhnya: 0 markah. Baca catatan di bawah untuk soalan seterusnya.'],
+    salah: ['Belum tepat', 'Ayat belum tepat: 0 markah. Baca catatan di bawah untuk soalan seterusnya.'],
+    tidak_pasti: ['Tidak pasti', 'Sistem tidak pasti tentang ayat ini. Guru akan menyemaknya.'],
 };
 
 async function semakAyat(i) {
     const misi = D().misi[i];
     const ayat = $('#ayat').value;
     const btn = $('[data-c=semak]', modal);
+    if (!ayat.trim()) {
+        $('#hasil').innerHTML = '<p class="maklum"><span class="merah">Tulis ayat anda dahulu.</span></p>';
+        return;
+    }
     btn.disabled = true;
+    $('#ayat').readOnly = true;
     btn.textContent = 'Menyemak…';
     misi.cubaan += 1;
     misi.ayat = ayat;
@@ -574,7 +597,7 @@ async function semakAyat(i) {
     btn.disabled = false;
     btn.textContent = 'Semak Jawapan';
     misi.markah = r.markah;
-    if (misi.cubaan === 1) misi.pertama = r.status === 'betul'; // 1 markah jika betul pada semakan pertama
+    misi.pertama = r.status === 'betul'; // satu semakan sahaja: 1 markah jika betul, 0 jika salah
     simpan();
 
     const [tajuk, ket] = LABEL_STATUS[r.status];
@@ -593,14 +616,11 @@ async function semakAyat(i) {
             ${r.offline ? '<p class="kabur">Disemak secara offline.</p>' : ''}
         </div>`;
 
-    if (r.status === 'betul') {
-        bunyi.betul();
-        btn.textContent = 'Buka Peti';
-        btn.classList.add('berkilau');
-        btn.onclick = () => ganjaran(i);
-    } else {
-        bunyi.salah();
-    }
+    if (r.status === 'betul') bunyi.betul(); else bunyi.salah();
+    // betul atau salah, murid terus membuka peti dan ke soalan seterusnya
+    btn.textContent = 'Buka Peti';
+    btn.classList.add('berkilau');
+    btn.onclick = () => ganjaran(i);
 }
 
 async function ganjaran(i) {
@@ -623,6 +643,7 @@ async function ganjaran(i) {
             <div class="permata-besar" style="--w:${hex(WARNA_PERMATA[i])}"></div>
             <h2>Khazanah ${esc(m.permata)} diperoleh!</h2>
             <p>${pertama ? `+${cfg.syiling_per_misi} syiling` : 'Syiling hanya diberikan sekali.'} · Ayat ${m.huruf} telah disimpan.</p>
+            <p class="markah-komponen ${d.misi[i].pertama ? 'betul' : 'salah'}">${d.misi[i].pertama ? '✓ Ayat betul: +1 markah' : '✗ Ayat belum tepat: 0 markah'}</p>
             <blockquote>${esc(d.misi[i].ayat)}</blockquote>
             ${S.bilSelesai() === cfg.misi.length ? '<p class="seterusnya-nota"><b>Semua khazanah dikumpul!</b> Tekan Seterusnya, kemudian pilih <b>Istana Agung</b> pada peta untuk membuka Peti Agung.</p>' : ''}
             <div class="baris-butang">
@@ -654,7 +675,7 @@ function skrinManuskrip(hasil = null) {
             <div class="manu-kepala">
                 <div class="logo-kecil">Manuskrip Agung KEMBARA</div>
                 <h2>${esc(bank.tajuk)}</h2>
-                <p>Baca dan sunting keenam-enam ayat anda. Pastikan idea bersambung dan tema konsisten, kemudian tekan <b>Semakan Akhir</b>.</p>
+                <p>Baca dan sunting keenam-enam ayat anda. Pastikan idea bersambung dan tema konsisten, kemudian tekan <b>Semakan Akhir</b>. Semakan akhir dibuat <b>sekali sahaja</b>: ayat betul 1 markah, ayat salah 0 markah.</p>
             </div>
             <div class="manu-isi">
                 ${cfg.misi.map((m, i) => {
@@ -669,7 +690,6 @@ function skrinManuskrip(hasil = null) {
                 }).join('')}
             </div>
             <div class="manu-pratonton"><b>Pratonton perenggan</b><p id="perenggan"></p></div>
-            ${hasil ? `<div class="hasil ${hasil.lulus ? 'betul' : 'hampir'}"><b>Belum lulus: ${hasil.ayat.filter((a) => a.status === 'betul').length}/6 komponen betul.</b> Komponen bertanda ✓ telah dikunci. Betulkan komponen bertanda ✗ sahaja, kemudian tekan Semakan Akhir sekali lagi.<ul class="isu">${hasil.isu.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
             <div class="baris-butang manu-tindakan">
                 <button class="btn" data-bunyi data-x="peta">Kembali ke Peta</button>
                 <button class="btn" data-bunyi data-x="salin">Salin Perenggan</button>
@@ -685,24 +705,26 @@ function skrinManuskrip(hasil = null) {
     const besar = (t) => { t.style.height = 'auto'; t.style.height = `${t.scrollHeight + 2}px`; };
     $$('.manu-isi textarea').forEach((t) => { besar(t); t.addEventListener('input', () => besar(t)); });
     // selepas semakan gagal: bawa murid ke ayat pertama yang perlu dibaiki
-    if (hasil && !hasil.lulus) $('.manu-ayat.salah, .manu-ayat.hampir, .manu-ayat.tidak_pasti')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
-    $('[data-x=semak]').onclick = async (e) => {
-        e.target.disabled = true;
-        e.target.textContent = 'Menyemak…';
+    const jalankanSemakan = async (btn) => {
+        btn.disabled = true;
+        btn.textContent = 'Menyemak…';
         const ayat = d.manuskrip.map((s) => s.trim());
         const r = (await api.semakanAkhir({ tema: d.tema, isi: d.isiId ?? null, ayat, token: d.token })) || semakanAkhirOffline(cfg, bank, ayat);
-        d.akhir = { markah: r.markah, lulus: r.lulus, tarikh: new Date().toISOString() };
-        if (r.lulus && d.isiId) {
-            d.rekodIsi = { ...(d.rekodIsi || {}), [d.isiId]: { pertama: markahPertama(), akhir: r.ayat.filter((a) => a.status === 'betul').length } };
-        }
+        const betul = r.ayat.filter((a) => a.status === 'betul').length;
+        d.akhir = { markah: r.markah, lulus: r.lulus, betul, status: r.ayat.map((a) => a.status), tarikh: new Date().toISOString() };
+        if (d.isiId) d.rekodIsi = { ...(d.rekodIsi || {}), [d.isiId]: { pertama: markahPertama(), akhir: betul } };
         simpan();
-        if (r.lulus) {
-            bunyi.betul();
-            skrinLaporan();
-        } else {
-            bunyi.salah();
-            skrinManuskrip(r);
-        }
+        if (r.lulus) bunyi.betul(); else bunyi.salah();
+        skrinLaporan();
+    };
+    $('[data-x=semak]').onclick = (e) => {
+        const btn = e.currentTarget;
+        const kosong = d.manuskrip.filter((x) => !x.trim()).length;
+        bukaModal(`<h2>Hantar Semakan Akhir?</h2>
+            <p>Semakan akhir dibuat <b>sekali sahaja</b>. Selepas ini markah direkodkan dan anda terus ke laporan.${kosong ? ` <b class="merah">${kosong} ayat masih kosong (0 markah).</b>` : ''}</p>
+            <div class="baris-butang"><button class="btn" data-j="batal">Semak Lagi</button><button class="btn utama" data-j="ya">Hantar</button></div>`);
+        $('[data-j=batal]', modal).onclick = () => { bunyi.klik(); tutupModal(); };
+        $('[data-j=ya]', modal).onclick = () => { tutupModal(); jalankanSemakan(btn); };
     };
 }
 
@@ -789,7 +811,7 @@ function skrinLaporan() {
     const d = D();
     const cubaan = d.misi.reduce((s, m) => s + m.cubaan + (m.cubaanLain || 0), 0);
     const cubaanAyat = d.misi.reduce((s, m) => s + m.cubaan, 0);
-    const layak = d.akhir?.lulus && S.bilSelesai() === cfg.misi.length;
+    const layak = !!d.akhir && S.bilSelesai() === cfg.misi.length;
     const k = bank.kandungan;
     const sub = markahSubtopik();
     const rekod = k ? d.rekodIsi?.[k.id] : null;
@@ -807,7 +829,8 @@ function skrinLaporan() {
                 <div><b>${d.syiling}</b><span>Syiling</span></div>
             </div>
             <div class="laporan-permata">${cfg.misi.map((m, i) => `<div class="slot ada" style="--w:${hex(WARNA_PERMATA[i])}"><span>${m.huruf}</span></div>`).join('')}</div>
-            <div class="manu-pratonton"><b>Hasil penulisan — ${esc(bank.tajuk)}</b><p>${esc(d.manuskrip.join(' '))}</p></div>
+            <div class="manu-pratonton"><b>Hasil penulisan — ${esc(bank.tajuk)}</b><p>${esc(d.manuskrip.join(' '))}</p>
+                ${d.akhir?.status ? `<ol class="komponen-hasil">${cfg.misi.map((m, i) => { const ok = d.akhir.status[i] === 'betul'; return `<li class="${ok ? 'betul' : 'salah'}"><span>${KOMPONEN[i] ?? m.huruf}</span><em class="teks">${esc((d.manuskrip[i] || '').trim() || '(kosong)')}</em><b>${ok ? '✓ 1' : '✗ 0'}</b></li>`; }).join('')}</ol>` : ''}</div>
             ${k ? `<div class="manu-pratonton perenggan-model"><b>Perenggan lengkap (contoh model) — ${esc(k.isi.tajuk)}</b>
                 <ol class="komponen-model">${k.isi.ayat.map((a, i) => `<li><span>${KOMPONEN[i]}</span> ${esc(a)}</li>`).join('')}</ol>
                 <p>${esc(k.isi.ayat.join(' '))}</p>
@@ -907,7 +930,7 @@ async function sambung() {
         toast('Bank soalan tidak dapat dimuatkan.');
         return;
     }
-    if (d.akhir?.lulus) return skrinLaporan();
+    if (d.akhir) return skrinLaporan();
     world.lokasiSemasa = null;
     skrinPeta();
 }

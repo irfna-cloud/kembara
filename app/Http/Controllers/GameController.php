@@ -133,7 +133,8 @@ class GameController extends Controller
             $player->update([
                 'manuskrip' => implode(' ', array_map('trim', $data['ayat'])),
                 'markah_akhir' => $result['markah'],
-                'sijil' => $result['lulus'],
+                // semakan akhir dibuat sekali sahaja: sijil apabila keenam-enam ayat dihantar
+                'sijil' => count(array_filter(array_map('trim', $data['ayat']))) === count(config('kembara.missions')),
             ]);
         }
 
