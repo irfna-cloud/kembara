@@ -1,0 +1,5973 @@
+{
+ "T1": [
+  {
+   "id": "T1-01",
+   "topik": "Membaca",
+   "tema": "membaca",
+   "subtopik": "Faedah membaca",
+   "isi": [
+    {
+     "id": "T1-01-I1",
+     "tajuk": "Menambah ilmu pengetahuan",
+     "ayat": [
+      "Antara manfaatnya termasuklah menambah ilmu pengetahuan.",
+      "Hal ini demikian kerana buku mengandungi pelbagai maklumat.",
+      "Hal ini dapat dilakukan dengan membaca bahan ilmiah setiap hari.",
+      "Contoh yang berkaitan ialah buku sains tentang sistem suria.",
+      "Kesannya, pengetahuan murid semakin luas.",
+      "Jelaslah bahawa menambah ilmu pengetahuan merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara manfaatnya termasuklah",
+       "menambah ilmu",
+       "pengetahuan."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "buku mengandungi",
+       "pelbagai maklumat."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "membaca bahan",
+       "ilmiah",
+       "setiap hari."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "buku sains",
+       "tentang",
+       "sistem suria."
+      ],
+      [
+       "Kesannya,",
+       "pengetahuan murid",
+       "semakin luas."
+      ],
+      [
+       "Jelaslah bahawa",
+       "menambah ilmu pengetahuan",
+       "merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "bahan",
+      "ilmiah",
+      "maklumat",
+      "membaca",
+      "menambah",
+      "mengandungi",
+      "pengetahuan",
+      "sains",
+      "sistem",
+      "suria"
+     ]
+    },
+    {
+     "id": "T1-01-I2",
+     "tajuk": "Meluaskan kosa kata",
+     "ayat": [
+      "Antara manfaatnya termasuklah meluaskan kosa kata.",
+      "Hal ini demikian kerana bahan bacaan memperkenalkan perkataan baharu.",
+      "Hal ini dapat dilakukan dengan mencatat perkataan yang belum difahami.",
+      "Contoh yang berkaitan ialah mencatat maksud perkataan daripada cerpen.",
+      "Kesannya, murid dapat menulis dengan lebih baik.",
+      "Jelaslah bahawa meluaskan kosa kata merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara manfaatnya termasuklah",
+       "meluaskan kosa",
+       "kata."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "bahan bacaan",
+       "memperkenalkan",
+       "perkataan baharu."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "mencatat perkataan",
+       "yang",
+       "belum difahami."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "mencatat maksud",
+       "perkataan",
+       "daripada cerpen."
+      ],
+      [
+       "Kesannya,",
+       "murid dapat",
+       "menulis dengan",
+       "lebih baik."
+      ],
+      [
+       "Jelaslah bahawa",
+       "meluaskan kosa kata",
+       "merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "bacaan",
+      "bahan",
+      "baharu",
+      "belum",
+      "cerpen",
+      "difahami",
+      "maksud",
+      "meluaskan",
+      "memperkenalkan",
+      "mencatat",
+      "menulis",
+      "perkataan"
+     ]
+    },
+    {
+     "id": "T1-01-I3",
+     "tajuk": "Mengisi masa lapang",
+     "ayat": [
+      "Antara manfaatnya termasuklah mengisi masa lapang.",
+      "Hal ini demikian kerana membaca merupakan aktiviti yang berfaedah.",
+      "Hal ini dapat dilakukan dengan membaca buku ketika waktu senggang.",
+      "Contoh yang berkaitan ialah membaca novel selepas menyiapkan kerja sekolah.",
+      "Kesannya, masa tidak dibazirkan.",
+      "Jelaslah bahawa mengisi masa lapang merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara manfaatnya termasuklah",
+       "mengisi masa",
+       "lapang."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "membaca merupakan",
+       "aktiviti",
+       "yang berfaedah."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "membaca buku",
+       "ketika",
+       "waktu senggang."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "membaca novel",
+       "selepas menyiapkan",
+       "kerja sekolah."
+      ],
+      [
+       "Kesannya,",
+       "masa tidak",
+       "dibazirkan."
+      ],
+      [
+       "Jelaslah bahawa",
+       "mengisi masa lapang",
+       "merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "aktiviti",
+      "berfaedah",
+      "dibazirkan",
+      "kerja",
+      "lapang",
+      "membaca",
+      "mengisi",
+      "menyiapkan",
+      "novel",
+      "sekolah",
+      "senggang",
+      "tidak",
+      "waktu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T1-02",
+   "topik": "Kesihatan",
+   "tema": "kesihatan",
+   "subtopik": "Cara menjaga kesihatan diri",
+   "isi": [
+    {
+     "id": "T1-02-I1",
+     "tajuk": "Bersenam secara berkala",
+     "ayat": [
+      "Antara langkah yang boleh diambil adalah dengan bersenam secara berkala.",
+      "Hal ini demikian kerana senaman membantu meningkatkan kecergasan.",
+      "Hal ini dapat dilakukan dengan melakukan aktiviti fizikal mengikut kemampuan.",
+      "Contoh yang berkaitan ialah berjalan pantas di taman.",
+      "Kesannya, badan menjadi lebih cergas.",
+      "Jelaslah bahawa bersenam secara berkala merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara langkah yang boleh diambil adalah dengan",
+       "bersenam secara",
+       "berkala."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "senaman membantu",
+       "meningkatkan kecergasan."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "melakukan aktiviti",
+       "fizikal",
+       "mengikut kemampuan."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "berjalan pantas",
+       "di taman."
+      ],
+      [
+       "Kesannya,",
+       "badan menjadi",
+       "lebih cergas."
+      ],
+      [
+       "Jelaslah bahawa",
+       "bersenam secara berkala",
+       "merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "aktiviti",
+      "badan",
+      "berjalan",
+      "berkala",
+      "bersenam",
+      "cergas",
+      "fizikal",
+      "kecergasan",
+      "kemampuan",
+      "melakukan",
+      "membantu",
+      "meningkatkan",
+      "pantas",
+      "senaman",
+      "taman"
+     ]
+    },
+    {
+     "id": "T1-02-I2",
+     "tajuk": "Menjaga kebersihan diri",
+     "ayat": [
+      "Antara langkah yang boleh diambil adalah dengan menjaga kebersihan diri.",
+      "Hal ini demikian kerana kebersihan mengurangkan risiko jangkitan.",
+      "Hal ini dapat dilakukan dengan mencuci tangan dan mandi secara berkala.",
+      "Contoh yang berkaitan ialah mencuci tangan sebelum makan.",
+      "Kesannya, risiko penyakit dapat dikurangkan.",
+      "Jelaslah bahawa menjaga kebersihan diri merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara langkah yang boleh diambil adalah dengan",
+       "menjaga kebersihan",
+       "diri."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "kebersihan mengurangkan",
+       "risiko jangkitan."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "mencuci tangan",
+       "dan mandi",
+       "secara berkala."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "mencuci tangan",
+       "sebelum makan."
+      ],
+      [
+       "Kesannya,",
+       "risiko penyakit",
+       "dapat dikurangkan."
+      ],
+      [
+       "Jelaslah bahawa",
+       "menjaga kebersihan diri",
+       "merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "berkala",
+      "dikurangkan",
+      "jangkitan",
+      "kebersihan",
+      "makan",
+      "mandi",
+      "mencuci",
+      "mengurangkan",
+      "menjaga",
+      "penyakit",
+      "tangan"
+     ]
+    },
+    {
+     "id": "T1-02-I3",
+     "tajuk": "Mendapatkan tidur yang mencukupi",
+     "ayat": [
+      "Antara langkah yang boleh diambil adalah dengan mendapatkan tidur yang mencukupi.",
+      "Hal ini demikian kerana tubuh memerlukan masa untuk berehat.",
+      "Hal ini dapat dilakukan dengan menetapkan waktu tidur yang tetap.",
+      "Contoh yang berkaitan ialah tidur awal sebelum hari persekolahan.",
+      "Kesannya, murid lebih bertenaga.",
+      "Jelaslah bahawa mendapatkan tidur yang mencukupi merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara langkah yang boleh diambil adalah dengan",
+       "mendapatkan tidur",
+       "yang mencukupi."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "tubuh memerlukan",
+       "masa",
+       "untuk berehat."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menetapkan waktu",
+       "tidur",
+       "yang tetap."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "tidur awal",
+       "sebelum",
+       "hari persekolahan."
+      ],
+      [
+       "Kesannya,",
+       "murid lebih",
+       "bertenaga."
+      ],
+      [
+       "Jelaslah bahawa",
+       "mendapatkan tidur yang",
+       "mencukupi merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "berehat",
+      "bertenaga",
+      "memerlukan",
+      "mencukupi",
+      "mendapatkan",
+      "menetapkan",
+      "persekolahan",
+      "tetap",
+      "tidur",
+      "tubuh",
+      "waktu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T1-03",
+   "topik": "Pemakanan",
+   "tema": "pemakanan-sihat",
+   "subtopik": "Faedah pemakanan seimbang",
+   "isi": [
+    {
+     "id": "T1-03-I1",
+     "tajuk": "Membekalkan tenaga",
+     "ayat": [
+      "Antara manfaatnya termasuklah membekalkan tenaga.",
+      "Hal ini demikian kerana tubuh memerlukan nutrien untuk bergerak.",
+      "Hal ini dapat dilakukan dengan mengambil makanan daripada pelbagai kumpulan.",
+      "Contoh yang berkaitan ialah nasi bersama ikan dan sayur.",
+      "Kesannya, aktiviti harian dapat dilakukan dengan baik.",
+      "Jelaslah bahawa membekalkan tenaga merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara manfaatnya termasuklah",
+       "membekalkan",
+       "tenaga."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "tubuh memerlukan",
+       "nutrien",
+       "untuk bergerak."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "mengambil makanan",
+       "daripada",
+       "pelbagai kumpulan."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "nasi bersama",
+       "ikan",
+       "dan sayur."
+      ],
+      [
+       "Kesannya,",
+       "aktiviti harian",
+       "dapat dilakukan",
+       "dengan baik."
+      ],
+      [
+       "Jelaslah bahawa",
+       "membekalkan tenaga merupakan",
+       "aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "aktiviti",
+      "bergerak",
+      "harian",
+      "kumpulan",
+      "makanan",
+      "membekalkan",
+      "memerlukan",
+      "mengambil",
+      "nutrien",
+      "sayur",
+      "tenaga",
+      "tubuh"
+     ]
+    },
+    {
+     "id": "T1-03-I2",
+     "tajuk": "Menyokong tumbesaran",
+     "ayat": [
+      "Antara manfaatnya termasuklah menyokong tumbesaran.",
+      "Hal ini demikian kerana protein dan nutrien lain diperlukan untuk perkembangan tubuh.",
+      "Hal ini dapat dilakukan dengan mempelbagaikan sumber makanan.",
+      "Contoh yang berkaitan ialah telur dan kekacang.",
+      "Kesannya, tumbesaran dapat disokong.",
+      "Jelaslah bahawa menyokong tumbesaran merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara manfaatnya termasuklah",
+       "menyokong",
+       "tumbesaran."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "protein dan nutrien",
+       "lain diperlukan",
+       "untuk perkembangan tubuh."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "mempelbagaikan sumber",
+       "makanan."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "telur dan",
+       "kekacang."
+      ],
+      [
+       "Kesannya,",
+       "tumbesaran dapat",
+       "disokong."
+      ],
+      [
+       "Jelaslah bahawa",
+       "menyokong tumbesaran merupakan",
+       "aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "diperlukan",
+      "disokong",
+      "kekacang",
+      "makanan",
+      "mempelbagaikan",
+      "menyokong",
+      "nutrien",
+      "perkembangan",
+      "protein",
+      "sumber",
+      "telur",
+      "tubuh",
+      "tumbesaran"
+     ]
+    },
+    {
+     "id": "T1-03-I3",
+     "tajuk": "Menjaga kesihatan",
+     "ayat": [
+      "Antara manfaatnya termasuklah menjaga kesihatan.",
+      "Hal ini demikian kerana pemakanan yang baik membantu mengurangkan risiko penyakit.",
+      "Hal ini dapat dilakukan dengan menghadkan makanan tinggi gula.",
+      "Contoh yang berkaitan ialah memilih air kosong berbanding minuman manis.",
+      "Kesannya, kesihatan lebih terpelihara.",
+      "Jelaslah bahawa menjaga kesihatan merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara manfaatnya termasuklah",
+       "menjaga",
+       "kesihatan."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "pemakanan yang",
+       "baik membantu mengurangkan",
+       "risiko penyakit."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menghadkan makanan",
+       "tinggi gula."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "memilih air",
+       "kosong berbanding",
+       "minuman manis."
+      ],
+      [
+       "Kesannya,",
+       "kesihatan lebih",
+       "terpelihara."
+      ],
+      [
+       "Jelaslah bahawa",
+       "menjaga kesihatan merupakan",
+       "aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "kesihatan",
+      "kosong",
+      "makanan",
+      "manis",
+      "membantu",
+      "memilih",
+      "menghadkan",
+      "mengurangkan",
+      "menjaga",
+      "minuman",
+      "pemakanan",
+      "penyakit",
+      "terpelihara",
+      "tinggi"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T1-04",
+   "topik": "Alam sekitar",
+   "tema": "alam-sekitar",
+   "subtopik": "Cara menjaga kebersihan",
+   "isi": [
+    {
+     "id": "T1-04-I1",
+     "tajuk": "Membuang sampah dengan betul",
+     "ayat": [
+      "Antara langkah yang boleh diambil adalah dengan membuang sampah dengan betul.",
+      "Hal ini demikian kerana sampah yang berselerak mencemarkan kawasan.",
+      "Hal ini dapat dilakukan dengan menggunakan tong sampah yang disediakan.",
+      "Contoh yang berkaitan ialah membuang pembungkus makanan ke dalam tong.",
+      "Kesannya, persekitaran menjadi bersih.",
+      "Jelaslah bahawa membuang sampah dengan betul merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara langkah yang boleh diambil adalah dengan",
+       "membuang sampah",
+       "dengan betul."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "sampah yang",
+       "berselerak",
+       "mencemarkan kawasan."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menggunakan tong",
+       "sampah",
+       "yang disediakan."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "membuang pembungkus",
+       "makanan ke",
+       "dalam tong."
+      ],
+      [
+       "Kesannya,",
+       "persekitaran menjadi",
+       "bersih."
+      ],
+      [
+       "Jelaslah bahawa",
+       "membuang sampah dengan",
+       "betul merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "berselerak",
+      "bersih",
+      "betul",
+      "disediakan",
+      "kawasan",
+      "makanan",
+      "membuang",
+      "mencemarkan",
+      "menggunakan",
+      "pembungkus",
+      "persekitaran",
+      "sampah"
+     ]
+    },
+    {
+     "id": "T1-04-I2",
+     "tajuk": "Mengadakan gotong-royong",
+     "ayat": [
+      "Antara langkah yang boleh diambil adalah dengan mengadakan gotong-royong.",
+      "Hal ini demikian kerana kerjasama memudahkan kerja pembersihan.",
+      "Hal ini dapat dilakukan dengan membersihkan kawasan secara berkumpulan.",
+      "Contoh yang berkaitan ialah menyapu halaman sekolah.",
+      "Kesannya, kawasan lebih selesa.",
+      "Jelaslah bahawa mengadakan gotong-royong merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara langkah yang boleh diambil adalah dengan",
+       "mengadakan",
+       "gotong-royong."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "kerjasama memudahkan",
+       "kerja pembersihan."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "membersihkan kawasan",
+       "secara berkumpulan."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "menyapu halaman",
+       "sekolah."
+      ],
+      [
+       "Kesannya,",
+       "kawasan lebih",
+       "selesa."
+      ],
+      [
+       "Jelaslah bahawa",
+       "mengadakan gotong-royong merupakan",
+       "aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "berkumpulan",
+      "gotong-royong",
+      "halaman",
+      "kawasan",
+      "kerja",
+      "kerjasama",
+      "membersihkan",
+      "memudahkan",
+      "mengadakan",
+      "menyapu",
+      "pembersihan",
+      "sekolah",
+      "selesa"
+     ]
+    },
+    {
+     "id": "T1-04-I3",
+     "tajuk": "Mengamalkan kitar semula",
+     "ayat": [
+      "Antara langkah yang boleh diambil adalah dengan mengamalkan kitar semula.",
+      "Hal ini demikian kerana bahan terpakai boleh dimanfaatkan semula.",
+      "Hal ini dapat dilakukan dengan mengasingkan sisa mengikut jenis.",
+      "Contoh yang berkaitan ialah mengumpulkan kertas dan botol plastik.",
+      "Kesannya, jumlah sisa dapat dikurangkan.",
+      "Jelaslah bahawa mengamalkan kitar semula merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara langkah yang boleh diambil adalah dengan",
+       "mengamalkan kitar",
+       "semula."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "bahan terpakai",
+       "boleh",
+       "dimanfaatkan semula."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "mengasingkan sisa",
+       "mengikut jenis."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "mengumpulkan kertas",
+       "dan",
+       "botol plastik."
+      ],
+      [
+       "Kesannya,",
+       "jumlah sisa",
+       "dapat dikurangkan."
+      ],
+      [
+       "Jelaslah bahawa",
+       "mengamalkan kitar semula",
+       "merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "bahan",
+      "botol",
+      "dikurangkan",
+      "dimanfaatkan",
+      "jenis",
+      "jumlah",
+      "kertas",
+      "kitar",
+      "mengamalkan",
+      "mengasingkan",
+      "mengumpulkan",
+      "plastik",
+      "semula",
+      "terpakai"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T1-05",
+   "topik": "Sukan",
+   "tema": "bersukan",
+   "subtopik": "Faedah bersukan",
+   "isi": [
+    {
+     "id": "T1-05-I1",
+     "tajuk": "Meningkatkan kecergasan",
+     "ayat": [
+      "Antara manfaatnya termasuklah meningkatkan kecergasan.",
+      "Hal ini demikian kerana pergerakan fizikal melatih tubuh.",
+      "Hal ini dapat dilakukan dengan bersukan secara berkala.",
+      "Contoh yang berkaitan ialah bermain badminton pada waktu petang.",
+      "Kesannya, stamina semakin baik.",
+      "Jelaslah bahawa meningkatkan kecergasan merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara manfaatnya termasuklah",
+       "meningkatkan",
+       "kecergasan."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "pergerakan fizikal",
+       "melatih tubuh."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "bersukan secara",
+       "berkala."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "bermain badminton",
+       "pada",
+       "waktu petang."
+      ],
+      [
+       "Kesannya,",
+       "stamina semakin",
+       "baik."
+      ],
+      [
+       "Jelaslah bahawa",
+       "meningkatkan kecergasan merupakan",
+       "aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "badminton",
+      "berkala",
+      "bermain",
+      "bersukan",
+      "fizikal",
+      "kecergasan",
+      "melatih",
+      "meningkatkan",
+      "pergerakan",
+      "petang",
+      "stamina",
+      "tubuh",
+      "waktu"
+     ]
+    },
+    {
+     "id": "T1-05-I2",
+     "tajuk": "Mengeratkan persahabatan",
+     "ayat": [
+      "Antara manfaatnya termasuklah mengeratkan persahabatan.",
+      "Hal ini demikian kerana sukan memberi peluang untuk bekerjasama.",
+      "Hal ini dapat dilakukan dengan menyertai permainan berpasukan.",
+      "Contoh yang berkaitan ialah bermain bola jaring bersama rakan.",
+      "Kesannya, hubungan menjadi lebih erat.",
+      "Jelaslah bahawa mengeratkan persahabatan merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara manfaatnya termasuklah",
+       "mengeratkan",
+       "persahabatan."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "sukan memberi",
+       "peluang",
+       "untuk bekerjasama."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menyertai permainan",
+       "berpasukan."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "bermain bola",
+       "jaring",
+       "bersama rakan."
+      ],
+      [
+       "Kesannya,",
+       "hubungan menjadi",
+       "lebih erat."
+      ],
+      [
+       "Jelaslah bahawa",
+       "mengeratkan persahabatan merupakan",
+       "aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "bekerjasama",
+      "bermain",
+      "berpasukan",
+      "hubungan",
+      "jaring",
+      "memberi",
+      "mengeratkan",
+      "menyertai",
+      "peluang",
+      "permainan",
+      "persahabatan",
+      "rakan",
+      "sukan"
+     ]
+    },
+    {
+     "id": "T1-05-I3",
+     "tajuk": "Mengurangkan tekanan",
+     "ayat": [
+      "Antara manfaatnya termasuklah mengurangkan tekanan.",
+      "Hal ini demikian kerana aktiviti fizikal membantu seseorang berehat daripada rutin belajar.",
+      "Hal ini dapat dilakukan dengan memilih sukan yang diminati.",
+      "Contoh yang berkaitan ialah berbasikal di taman.",
+      "Kesannya, fikiran menjadi lebih tenang.",
+      "Jelaslah bahawa mengurangkan tekanan merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara manfaatnya termasuklah",
+       "mengurangkan",
+       "tekanan."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "aktiviti fizikal membantu",
+       "seseorang berehat",
+       "daripada rutin belajar."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "memilih sukan",
+       "yang diminati."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "berbasikal di",
+       "taman."
+      ],
+      [
+       "Kesannya,",
+       "fikiran menjadi",
+       "lebih tenang."
+      ],
+      [
+       "Jelaslah bahawa",
+       "mengurangkan tekanan merupakan",
+       "aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "aktiviti",
+      "belajar",
+      "berbasikal",
+      "berehat",
+      "diminati",
+      "fikiran",
+      "fizikal",
+      "membantu",
+      "memilih",
+      "mengurangkan",
+      "rutin",
+      "seseorang",
+      "sukan",
+      "taman",
+      "tekanan",
+      "tenang"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T1-06",
+   "topik": "Kejiranan",
+   "tema": "kejiranan",
+   "subtopik": "Kebaikan berjiran",
+   "isi": [
+    {
+     "id": "T1-06-I1",
+     "tajuk": "Memudahkan bantuan",
+     "ayat": [
+      "Antara manfaatnya termasuklah memudahkan bantuan.",
+      "Hal ini demikian kerana jiran tinggal berhampiran antara satu sama lain.",
+      "Hal ini dapat dilakukan dengan saling membantu apabila diperlukan.",
+      "Contoh yang berkaitan ialah membantu jiran ketika sakit.",
+      "Kesannya, kesukaran dapat diringankan.",
+      "Jelaslah bahawa memudahkan bantuan merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara manfaatnya termasuklah",
+       "memudahkan",
+       "bantuan."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "jiran tinggal",
+       "berhampiran antara satu",
+       "sama lain."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "saling membantu",
+       "apabila diperlukan."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "membantu jiran",
+       "ketika sakit."
+      ],
+      [
+       "Kesannya,",
+       "kesukaran dapat",
+       "diringankan."
+      ],
+      [
+       "Jelaslah bahawa",
+       "memudahkan bantuan merupakan",
+       "aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "bantuan",
+      "berhampiran",
+      "diperlukan",
+      "diringankan",
+      "jiran",
+      "kesukaran",
+      "membantu",
+      "memudahkan",
+      "sakit",
+      "saling",
+      "tinggal"
+     ]
+    },
+    {
+     "id": "T1-06-I2",
+     "tajuk": "Meningkatkan keselamatan",
+     "ayat": [
+      "Antara manfaatnya termasuklah meningkatkan keselamatan.",
+      "Hal ini demikian kerana jiran boleh peka terhadap keadaan sekitar.",
+      "Hal ini dapat dilakukan dengan berkongsi maklumat tentang kejadian mencurigakan.",
+      "Contoh yang berkaitan ialah memaklumkan kejadian kepada pihak berkuasa.",
+      "Kesannya, kawasan lebih selamat.",
+      "Jelaslah bahawa meningkatkan keselamatan merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara manfaatnya termasuklah",
+       "meningkatkan",
+       "keselamatan."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "jiran boleh",
+       "peka terhadap",
+       "keadaan sekitar."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "berkongsi maklumat",
+       "tentang",
+       "kejadian mencurigakan."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "memaklumkan kejadian",
+       "kepada",
+       "pihak berkuasa."
+      ],
+      [
+       "Kesannya,",
+       "kawasan lebih",
+       "selamat."
+      ],
+      [
+       "Jelaslah bahawa",
+       "meningkatkan keselamatan merupakan",
+       "aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "berkongsi",
+      "berkuasa",
+      "jiran",
+      "kawasan",
+      "kejadian",
+      "keselamatan",
+      "maklumat",
+      "memaklumkan",
+      "mencurigakan",
+      "meningkatkan",
+      "pihak",
+      "sekitar",
+      "selamat"
+     ]
+    },
+    {
+     "id": "T1-06-I3",
+     "tajuk": "Mengeratkan hubungan",
+     "ayat": [
+      "Antara manfaatnya termasuklah mengeratkan hubungan.",
+      "Hal ini demikian kerana pergaulan membina persefahaman.",
+      "Hal ini dapat dilakukan dengan menyertai aktiviti bersama.",
+      "Contoh yang berkaitan ialah menghadiri jamuan kejiranan.",
+      "Kesannya, masyarakat menjadi harmoni.",
+      "Jelaslah bahawa mengeratkan hubungan merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara manfaatnya termasuklah",
+       "mengeratkan",
+       "hubungan."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "pergaulan membina",
+       "persefahaman."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menyertai aktiviti",
+       "bersama."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "menghadiri jamuan",
+       "kejiranan."
+      ],
+      [
+       "Kesannya,",
+       "masyarakat menjadi",
+       "harmoni."
+      ],
+      [
+       "Jelaslah bahawa",
+       "mengeratkan hubungan merupakan",
+       "aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "aktiviti",
+      "harmoni",
+      "hubungan",
+      "jamuan",
+      "kejiranan",
+      "masyarakat",
+      "membina",
+      "mengeratkan",
+      "menghadiri",
+      "menyertai",
+      "pergaulan",
+      "persefahaman"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T1-07",
+   "topik": "Teknologi",
+   "tema": "teknologi",
+   "subtopik": "Kebaikan Internet",
+   "isi": [
+    {
+     "id": "T1-07-I1",
+     "tajuk": "Memudahkan pencarian maklumat",
+     "ayat": [
+      "Antara manfaatnya termasuklah memudahkan pencarian maklumat.",
+      "Hal ini demikian kerana internet menyediakan pelbagai sumber.",
+      "Hal ini dapat dilakukan dengan merujuk laman yang dipercayai.",
+      "Contoh yang berkaitan ialah mencari maklumat di portal pendidikan.",
+      "Kesannya, tugasan dapat disiapkan dengan lebih baik.",
+      "Jelaslah bahawa memudahkan pencarian maklumat merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara manfaatnya termasuklah",
+       "memudahkan pencarian",
+       "maklumat."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "internet menyediakan",
+       "pelbagai sumber."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "merujuk laman",
+       "yang dipercayai."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "mencari maklumat",
+       "di",
+       "portal pendidikan."
+      ],
+      [
+       "Kesannya,",
+       "tugasan dapat",
+       "disiapkan dengan",
+       "lebih baik."
+      ],
+      [
+       "Jelaslah bahawa",
+       "memudahkan pencarian maklumat",
+       "merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "dipercayai",
+      "disiapkan",
+      "internet",
+      "laman",
+      "maklumat",
+      "memudahkan",
+      "mencari",
+      "menyediakan",
+      "merujuk",
+      "pencarian",
+      "pendidikan",
+      "portal",
+      "sumber",
+      "tugasan"
+     ]
+    },
+    {
+     "id": "T1-07-I2",
+     "tajuk": "Memudahkan komunikasi",
+     "ayat": [
+      "Antara manfaatnya termasuklah memudahkan komunikasi.",
+      "Hal ini demikian kerana internet menghubungkan pengguna dari jauh.",
+      "Hal ini dapat dilakukan dengan menggunakan aplikasi komunikasi dengan berhemah.",
+      "Contoh yang berkaitan ialah menghubungi ahli keluarga melalui panggilan video.",
+      "Kesannya, hubungan dapat dikekalkan.",
+      "Jelaslah bahawa memudahkan komunikasi merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara manfaatnya termasuklah",
+       "memudahkan",
+       "komunikasi."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "internet menghubungkan",
+       "pengguna",
+       "dari jauh."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menggunakan aplikasi",
+       "komunikasi",
+       "dengan berhemah."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "menghubungi ahli",
+       "keluarga melalui",
+       "panggilan video."
+      ],
+      [
+       "Kesannya,",
+       "hubungan dapat",
+       "dikekalkan."
+      ],
+      [
+       "Jelaslah bahawa",
+       "memudahkan komunikasi merupakan",
+       "aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "aplikasi",
+      "berhemah",
+      "dikekalkan",
+      "hubungan",
+      "internet",
+      "keluarga",
+      "komunikasi",
+      "memudahkan",
+      "menggunakan",
+      "menghubungi",
+      "menghubungkan",
+      "panggilan",
+      "pengguna",
+      "video"
+     ]
+    },
+    {
+     "id": "T1-07-I3",
+     "tajuk": "Membantu pembelajaran",
+     "ayat": [
+      "Antara manfaatnya termasuklah membantu pembelajaran.",
+      "Hal ini demikian kerana bahan digital boleh diakses mengikut keperluan.",
+      "Hal ini dapat dilakukan dengan menonton video pendidikan.",
+      "Contoh yang berkaitan ialah menonton penerangan matematik.",
+      "Kesannya, murid lebih memahami pelajaran.",
+      "Jelaslah bahawa membantu pembelajaran merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara manfaatnya termasuklah",
+       "membantu",
+       "pembelajaran."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "bahan digital",
+       "boleh diakses",
+       "mengikut keperluan."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menonton video",
+       "pendidikan."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "menonton penerangan",
+       "matematik."
+      ],
+      [
+       "Kesannya,",
+       "murid lebih",
+       "memahami pelajaran."
+      ],
+      [
+       "Jelaslah bahawa",
+       "membantu pembelajaran merupakan",
+       "aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "bahan",
+      "diakses",
+      "digital",
+      "matematik",
+      "memahami",
+      "membantu",
+      "menonton",
+      "pelajaran",
+      "pembelajaran",
+      "pendidikan",
+      "penerangan",
+      "video"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T1-08",
+   "topik": "Buli",
+   "tema": "anti-buli",
+   "subtopik": "Cara mengelakkan buli",
+   "isi": [
+    {
+     "id": "T1-08-I1",
+     "tajuk": "Melaporkan kejadian buli",
+     "ayat": [
+      "Antara langkah yang boleh diambil adalah dengan melaporkan kejadian buli.",
+      "Hal ini demikian kerana bantuan orang dewasa penting untuk keselamatan.",
+      "Hal ini dapat dilakukan dengan memaklumkan kejadian kepada guru.",
+      "Contoh yang berkaitan ialah berjumpa guru kaunseling.",
+      "Kesannya, tindakan perlindungan dapat diambil.",
+      "Jelaslah bahawa melaporkan kejadian buli merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara langkah yang boleh diambil adalah dengan",
+       "melaporkan kejadian",
+       "buli."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "bantuan orang",
+       "dewasa penting",
+       "untuk keselamatan."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "memaklumkan kejadian",
+       "kepada guru."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "berjumpa guru",
+       "kaunseling."
+      ],
+      [
+       "Kesannya,",
+       "tindakan perlindungan",
+       "dapat diambil."
+      ],
+      [
+       "Jelaslah bahawa",
+       "melaporkan kejadian buli",
+       "merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "bantuan",
+      "berjumpa",
+      "dewasa",
+      "kaunseling",
+      "kejadian",
+      "keselamatan",
+      "melaporkan",
+      "memaklumkan",
+      "perlindungan",
+      "tindakan"
+     ]
+    },
+    {
+     "id": "T1-08-I2",
+     "tajuk": "Mengamalkan sikap hormat",
+     "ayat": [
+      "Antara langkah yang boleh diambil adalah dengan mengamalkan sikap hormat.",
+      "Hal ini demikian kerana sikap menghormati mengurangkan konflik.",
+      "Hal ini dapat dilakukan dengan menjaga tutur kata terhadap rakan.",
+      "Contoh yang berkaitan ialah mengelakkan ejekan terhadap rupa fizikal.",
+      "Kesannya, suasana sekolah lebih selamat.",
+      "Jelaslah bahawa mengamalkan sikap hormat merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara langkah yang boleh diambil adalah dengan",
+       "mengamalkan sikap",
+       "hormat."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "sikap menghormati",
+       "mengurangkan konflik."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menjaga tutur",
+       "kata",
+       "terhadap rakan."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "mengelakkan ejekan",
+       "terhadap",
+       "rupa fizikal."
+      ],
+      [
+       "Kesannya,",
+       "suasana sekolah",
+       "lebih selamat."
+      ],
+      [
+       "Jelaslah bahawa",
+       "mengamalkan sikap hormat",
+       "merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "ejekan",
+      "fizikal",
+      "hormat",
+      "konflik",
+      "mengamalkan",
+      "mengelakkan",
+      "menghormati",
+      "mengurangkan",
+      "menjaga",
+      "rakan",
+      "sekolah",
+      "selamat",
+      "sikap",
+      "suasana",
+      "tutur"
+     ]
+    },
+    {
+     "id": "T1-08-I3",
+     "tajuk": "Menyokong rakan yang dibuli",
+     "ayat": [
+      "Antara langkah yang boleh diambil adalah dengan menyokong rakan yang dibuli.",
+      "Hal ini demikian kerana mangsa memerlukan sokongan.",
+      "Hal ini dapat dilakukan dengan menemani mangsa mendapatkan bantuan.",
+      "Contoh yang berkaitan ialah mengiringi rakan berjumpa guru.",
+      "Kesannya, mangsa tidak berasa keseorangan.",
+      "Jelaslah bahawa menyokong rakan yang dibuli merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara langkah yang boleh diambil adalah dengan",
+       "menyokong rakan",
+       "yang dibuli."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "mangsa memerlukan",
+       "sokongan."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menemani mangsa",
+       "mendapatkan bantuan."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "mengiringi rakan",
+       "berjumpa guru."
+      ],
+      [
+       "Kesannya,",
+       "mangsa tidak",
+       "berasa keseorangan."
+      ],
+      [
+       "Jelaslah bahawa",
+       "menyokong rakan yang",
+       "dibuli merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "bantuan",
+      "berasa",
+      "berjumpa",
+      "dibuli",
+      "keseorangan",
+      "mangsa",
+      "memerlukan",
+      "mendapatkan",
+      "menemani",
+      "mengiringi",
+      "menyokong",
+      "rakan",
+      "sokongan",
+      "tidak"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T1-09",
+   "topik": "Kewangan",
+   "tema": "menabung",
+   "subtopik": "Faedah menabung",
+   "isi": [
+    {
+     "id": "T1-09-I1",
+     "tajuk": "Menyediakan wang kecemasan",
+     "ayat": [
+      "Antara manfaatnya termasuklah menyediakan wang kecemasan.",
+      "Hal ini demikian kerana keperluan tidak dijangka boleh berlaku.",
+      "Hal ini dapat dilakukan dengan menyimpan sebahagian wang saku.",
+      "Contoh yang berkaitan ialah menabung satu ringgit apabila mampu.",
+      "Kesannya, wang tersedia ketika diperlukan.",
+      "Jelaslah bahawa menyediakan wang kecemasan merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara manfaatnya termasuklah",
+       "menyediakan wang",
+       "kecemasan."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "keperluan tidak",
+       "dijangka",
+       "boleh berlaku."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menyimpan sebahagian",
+       "wang saku."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "menabung satu",
+       "ringgit",
+       "apabila mampu."
+      ],
+      [
+       "Kesannya,",
+       "wang tersedia",
+       "ketika diperlukan."
+      ],
+      [
+       "Jelaslah bahawa",
+       "menyediakan wang kecemasan",
+       "merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "dijangka",
+      "diperlukan",
+      "kecemasan",
+      "mampu",
+      "menabung",
+      "menyediakan",
+      "menyimpan",
+      "ringgit",
+      "sebahagian",
+      "tersedia",
+      "tidak"
+     ]
+    },
+    {
+     "id": "T1-09-I2",
+     "tajuk": "Melatih disiplin",
+     "ayat": [
+      "Antara manfaatnya termasuklah melatih disiplin.",
+      "Hal ini demikian kerana menabung memerlukan kawalan perbelanjaan.",
+      "Hal ini dapat dilakukan dengan menetapkan sasaran simpanan.",
+      "Contoh yang berkaitan ialah mencatat jumlah simpanan mingguan.",
+      "Kesannya, murid lebih berdisiplin.",
+      "Jelaslah bahawa melatih disiplin merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara manfaatnya termasuklah",
+       "melatih",
+       "disiplin."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "menabung memerlukan",
+       "kawalan perbelanjaan."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menetapkan sasaran",
+       "simpanan."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "mencatat jumlah",
+       "simpanan mingguan."
+      ],
+      [
+       "Kesannya,",
+       "murid lebih",
+       "berdisiplin."
+      ],
+      [
+       "Jelaslah bahawa",
+       "melatih disiplin merupakan",
+       "aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "berdisiplin",
+      "disiplin",
+      "jumlah",
+      "kawalan",
+      "melatih",
+      "memerlukan",
+      "menabung",
+      "mencatat",
+      "menetapkan",
+      "mingguan",
+      "perbelanjaan",
+      "sasaran",
+      "simpanan"
+     ]
+    },
+    {
+     "id": "T1-09-I3",
+     "tajuk": "Mencapai matlamat kewangan",
+     "ayat": [
+      "Antara manfaatnya termasuklah mencapai matlamat kewangan.",
+      "Hal ini demikian kerana simpanan terkumpul membantu membiayai keperluan.",
+      "Hal ini dapat dilakukan dengan menyimpan secara konsisten.",
+      "Contoh yang berkaitan ialah menabung untuk membeli buku.",
+      "Kesannya, keperluan dapat dipenuhi tanpa pembaziran.",
+      "Jelaslah bahawa mencapai matlamat kewangan merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara manfaatnya termasuklah",
+       "mencapai matlamat",
+       "kewangan."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "simpanan terkumpul",
+       "membantu",
+       "membiayai keperluan."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menyimpan secara",
+       "konsisten."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "menabung untuk",
+       "membeli buku."
+      ],
+      [
+       "Kesannya,",
+       "keperluan dapat",
+       "dipenuhi",
+       "tanpa pembaziran."
+      ],
+      [
+       "Jelaslah bahawa",
+       "mencapai matlamat kewangan",
+       "merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "dipenuhi",
+      "kewangan",
+      "konsisten",
+      "membantu",
+      "membeli",
+      "membiayai",
+      "menabung",
+      "menyimpan",
+      "pembaziran",
+      "simpanan",
+      "terkumpul"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T1-10",
+   "topik": "Keluarga",
+   "tema": "menghormati-ibu-bapa",
+   "subtopik": "Cara menghormati ibu bapa",
+   "isi": [
+    {
+     "id": "T1-10-I1",
+     "tajuk": "Bertutur dengan sopan",
+     "ayat": [
+      "Antara langkah yang boleh diambil adalah dengan bertutur dengan sopan.",
+      "Hal ini demikian kerana kata-kata yang baik menunjukkan penghargaan.",
+      "Hal ini dapat dilakukan dengan menggunakan nada suara yang lembut.",
+      "Contoh yang berkaitan ialah meminta izin sebelum keluar.",
+      "Kesannya, hubungan keluarga menjadi mesra.",
+      "Jelaslah bahawa bertutur dengan sopan merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara langkah yang boleh diambil adalah dengan",
+       "bertutur dengan",
+       "sopan."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "kata-kata yang",
+       "baik",
+       "menunjukkan penghargaan."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menggunakan nada",
+       "suara",
+       "yang lembut."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "meminta izin",
+       "sebelum keluar."
+      ],
+      [
+       "Kesannya,",
+       "hubungan keluarga",
+       "menjadi mesra."
+      ],
+      [
+       "Jelaslah bahawa",
+       "bertutur dengan sopan",
+       "merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "bertutur",
+      "hubungan",
+      "kata-kata",
+      "keluar",
+      "keluarga",
+      "lembut",
+      "meminta",
+      "menggunakan",
+      "menunjukkan",
+      "mesra",
+      "penghargaan",
+      "sopan",
+      "suara"
+     ]
+    },
+    {
+     "id": "T1-10-I2",
+     "tajuk": "Membantu kerja rumah",
+     "ayat": [
+      "Antara langkah yang boleh diambil adalah dengan membantu kerja rumah.",
+      "Hal ini demikian kerana ibu bapa mempunyai pelbagai tanggungjawab.",
+      "Hal ini dapat dilakukan dengan berkongsi tugas mengikut kemampuan.",
+      "Contoh yang berkaitan ialah mengemas ruang tamu.",
+      "Kesannya, beban ibu bapa dapat diringankan.",
+      "Jelaslah bahawa membantu kerja rumah merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara langkah yang boleh diambil adalah dengan",
+       "membantu kerja",
+       "rumah."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "ibu bapa",
+       "mempunyai",
+       "pelbagai tanggungjawab."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "berkongsi tugas",
+       "mengikut kemampuan."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "mengemas ruang",
+       "tamu."
+      ],
+      [
+       "Kesannya,",
+       "beban ibu",
+       "bapa",
+       "dapat diringankan."
+      ],
+      [
+       "Jelaslah bahawa",
+       "membantu kerja rumah",
+       "merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "beban",
+      "berkongsi",
+      "diringankan",
+      "kemampuan",
+      "kerja",
+      "membantu",
+      "mempunyai",
+      "mengemas",
+      "ruang",
+      "rumah",
+      "tanggungjawab",
+      "tugas"
+     ]
+    },
+    {
+     "id": "T1-10-I3",
+     "tajuk": "Menghargai jasa ibu bapa",
+     "ayat": [
+      "Antara langkah yang boleh diambil adalah dengan menghargai jasa ibu bapa.",
+      "Hal ini demikian kerana pengorbanan mereka wajar dihargai.",
+      "Hal ini dapat dilakukan dengan menunjukkan penghargaan melalui tindakan.",
+      "Contoh yang berkaitan ialah mengucapkan terima kasih selepas dibantu.",
+      "Kesannya, kasih sayang semakin erat.",
+      "Jelaslah bahawa menghargai jasa ibu bapa merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara langkah yang boleh diambil adalah dengan",
+       "menghargai jasa",
+       "ibu bapa."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "pengorbanan mereka",
+       "wajar dihargai."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menunjukkan penghargaan",
+       "melalui tindakan."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "mengucapkan terima",
+       "kasih",
+       "selepas dibantu."
+      ],
+      [
+       "Kesannya,",
+       "kasih sayang",
+       "semakin erat."
+      ],
+      [
+       "Jelaslah bahawa",
+       "menghargai jasa ibu",
+       "bapa merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "dibantu",
+      "dihargai",
+      "kasih",
+      "menghargai",
+      "mengucapkan",
+      "menunjukkan",
+      "mereka",
+      "penghargaan",
+      "pengorbanan",
+      "sayang",
+      "terima",
+      "tindakan",
+      "wajar"
+     ]
+    }
+   ]
+  }
+ ],
+ "T2": [
+  {
+   "id": "T2-01",
+   "topik": "Membaca",
+   "tema": "membaca",
+   "subtopik": "Cara memupuk minat membaca",
+   "isi": [
+    {
+     "id": "T2-01-I1",
+     "tajuk": "Menyediakan bahan bacaan menarik",
+     "ayat": [
+      "Antara langkah yang boleh diambil adalah dengan menyediakan bahan bacaan menarik.",
+      "Hal ini demikian kerana bahan yang sesuai menarik perhatian murid.",
+      "Hal ini dapat dilakukan dengan memilih buku berdasarkan minat.",
+      "Contoh yang berkaitan ialah novel pengembaraan dan komik pendidikan.",
+      "Kesannya, murid terdorong untuk membaca.",
+      "Jelaslah bahawa menyediakan bahan bacaan menarik merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara langkah yang boleh diambil adalah dengan",
+       "menyediakan bahan",
+       "bacaan menarik."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "bahan yang",
+       "sesuai menarik",
+       "perhatian murid."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "memilih buku",
+       "berdasarkan minat."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "novel pengembaraan",
+       "dan",
+       "komik pendidikan."
+      ],
+      [
+       "Kesannya,",
+       "murid terdorong",
+       "untuk membaca."
+      ],
+      [
+       "Jelaslah bahawa",
+       "menyediakan bahan bacaan",
+       "menarik merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "bacaan",
+      "bahan",
+      "berdasarkan",
+      "komik",
+      "membaca",
+      "memilih",
+      "menarik",
+      "menyediakan",
+      "minat",
+      "novel",
+      "pendidikan",
+      "pengembaraan",
+      "terdorong"
+     ]
+    },
+    {
+     "id": "T2-01-I2",
+     "tajuk": "Mewujudkan rutin membaca",
+     "ayat": [
+      "Antara langkah yang boleh diambil adalah dengan mewujudkan rutin membaca.",
+      "Hal ini demikian kerana amalan berulang membentuk kebiasaan.",
+      "Hal ini dapat dilakukan dengan menetapkan waktu membaca harian.",
+      "Contoh yang berkaitan ialah membaca selama lima belas minit sebelum tidur.",
+      "Kesannya, minat membaca berkembang.",
+      "Jelaslah bahawa mewujudkan rutin membaca merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara langkah yang boleh diambil adalah dengan",
+       "mewujudkan rutin",
+       "membaca."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "amalan berulang",
+       "membentuk kebiasaan."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menetapkan waktu",
+       "membaca harian."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "membaca selama",
+       "lima belas minit",
+       "sebelum tidur."
+      ],
+      [
+       "Kesannya,",
+       "minat membaca",
+       "berkembang."
+      ],
+      [
+       "Jelaslah bahawa",
+       "mewujudkan rutin membaca",
+       "merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "amalan",
+      "belas",
+      "berkembang",
+      "berulang",
+      "harian",
+      "kebiasaan",
+      "membaca",
+      "membentuk",
+      "menetapkan",
+      "mewujudkan",
+      "minat",
+      "minit",
+      "rutin",
+      "selama",
+      "tidur",
+      "waktu"
+     ]
+    },
+    {
+     "id": "T2-01-I3",
+     "tajuk": "Mengadakan aktiviti galakan membaca",
+     "ayat": [
+      "Antara langkah yang boleh diambil adalah dengan mengadakan aktiviti galakan membaca.",
+      "Hal ini demikian kerana aktiviti bersama menjadikan bacaan lebih menyeronokkan.",
+      "Hal ini dapat dilakukan dengan menyertai program perkongsian buku.",
+      "Contoh yang berkaitan ialah ulasan buku di dalam kelas.",
+      "Kesannya, murid saling memberi motivasi.",
+      "Jelaslah bahawa mengadakan aktiviti galakan membaca merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara langkah yang boleh diambil adalah dengan",
+       "mengadakan aktiviti",
+       "galakan membaca."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "aktiviti bersama",
+       "menjadikan bacaan",
+       "lebih menyeronokkan."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menyertai program",
+       "perkongsian buku."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "ulasan buku",
+       "di",
+       "dalam kelas."
+      ],
+      [
+       "Kesannya,",
+       "murid saling",
+       "memberi motivasi."
+      ],
+      [
+       "Jelaslah bahawa",
+       "mengadakan aktiviti galakan",
+       "membaca merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "aktiviti",
+      "bacaan",
+      "galakan",
+      "kelas",
+      "membaca",
+      "memberi",
+      "mengadakan",
+      "menjadikan",
+      "menyeronokkan",
+      "menyertai",
+      "motivasi",
+      "perkongsian",
+      "program",
+      "saling",
+      "ulasan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T2-02",
+   "topik": "Kesihatan",
+   "tema": "kesihatan",
+   "subtopik": "Kepentingan gaya hidup sihat",
+   "isi": [
+    {
+     "id": "T2-02-I1",
+     "tajuk": "Mengurangkan risiko penyakit",
+     "ayat": [
+      "Antara manfaatnya termasuklah mengurangkan risiko penyakit.",
+      "Hal ini demikian kerana tabiat sihat menyokong fungsi tubuh.",
+      "Hal ini dapat dilakukan dengan menggabungkan pemakanan seimbang dengan aktiviti fizikal.",
+      "Contoh yang berkaitan ialah berjalan pantas dan mengambil sayur.",
+      "Kesannya, risiko penyakit tertentu dapat dikurangkan.",
+      "Jelaslah bahawa mengurangkan risiko penyakit merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara manfaatnya termasuklah",
+       "mengurangkan risiko",
+       "penyakit."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "tabiat sihat",
+       "menyokong",
+       "fungsi tubuh."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menggabungkan pemakanan",
+       "seimbang dengan",
+       "aktiviti fizikal."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "berjalan pantas",
+       "dan",
+       "mengambil sayur."
+      ],
+      [
+       "Kesannya,",
+       "risiko penyakit",
+       "tertentu",
+       "dapat dikurangkan."
+      ],
+      [
+       "Jelaslah bahawa",
+       "mengurangkan risiko penyakit",
+       "merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "aktiviti",
+      "berjalan",
+      "dikurangkan",
+      "fizikal",
+      "fungsi",
+      "mengambil",
+      "menggabungkan",
+      "mengurangkan",
+      "menyokong",
+      "pantas",
+      "pemakanan",
+      "penyakit",
+      "sayur",
+      "seimbang",
+      "sihat",
+      "tabiat",
+      "tubuh"
+     ]
+    },
+    {
+     "id": "T2-02-I2",
+     "tajuk": "Meningkatkan tumpuan",
+     "ayat": [
+      "Antara manfaatnya termasuklah meningkatkan tumpuan.",
+      "Hal ini demikian kerana rehat dan pemakanan yang baik menyokong fungsi otak.",
+      "Hal ini dapat dilakukan dengan mengurus waktu tidur dan makan.",
+      "Contoh yang berkaitan ialah bersarapan sebelum ke sekolah.",
+      "Kesannya, murid lebih bersedia untuk belajar.",
+      "Jelaslah bahawa meningkatkan tumpuan merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara manfaatnya termasuklah",
+       "meningkatkan",
+       "tumpuan."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "rehat dan pemakanan",
+       "yang baik",
+       "menyokong fungsi otak."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "mengurus waktu",
+       "tidur",
+       "dan makan."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "bersarapan sebelum",
+       "ke sekolah."
+      ],
+      [
+       "Kesannya,",
+       "murid lebih",
+       "bersedia",
+       "untuk belajar."
+      ],
+      [
+       "Jelaslah bahawa",
+       "meningkatkan tumpuan merupakan",
+       "aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "belajar",
+      "bersarapan",
+      "bersedia",
+      "fungsi",
+      "makan",
+      "mengurus",
+      "meningkatkan",
+      "menyokong",
+      "pemakanan",
+      "rehat",
+      "sekolah",
+      "tidur",
+      "tumpuan",
+      "waktu"
+     ]
+    },
+    {
+     "id": "T2-02-I3",
+     "tajuk": "Menjaga kesejahteraan emosi",
+     "ayat": [
+      "Antara manfaatnya termasuklah menjaga kesejahteraan emosi.",
+      "Hal ini demikian kerana aktiviti sihat membantu mengurus tekanan.",
+      "Hal ini dapat dilakukan dengan memperuntukkan masa untuk rehat dan riadah.",
+      "Contoh yang berkaitan ialah berjalan bersama keluarga.",
+      "Kesannya, emosi lebih terkawal.",
+      "Jelaslah bahawa menjaga kesejahteraan emosi merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara manfaatnya termasuklah",
+       "menjaga kesejahteraan",
+       "emosi."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "aktiviti sihat",
+       "membantu",
+       "mengurus tekanan."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "memperuntukkan masa",
+       "untuk rehat",
+       "dan riadah."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "berjalan bersama",
+       "keluarga."
+      ],
+      [
+       "Kesannya,",
+       "emosi lebih",
+       "terkawal."
+      ],
+      [
+       "Jelaslah bahawa",
+       "menjaga kesejahteraan emosi",
+       "merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "aktiviti",
+      "berjalan",
+      "emosi",
+      "keluarga",
+      "kesejahteraan",
+      "membantu",
+      "memperuntukkan",
+      "mengurus",
+      "menjaga",
+      "rehat",
+      "riadah",
+      "sihat",
+      "tekanan",
+      "terkawal"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T2-03",
+   "topik": "Pemakanan",
+   "tema": "pemakanan-sihat",
+   "subtopik": "Cara mengamalkan pemakanan seimbang",
+   "isi": [
+    {
+     "id": "T2-03-I1",
+     "tajuk": "Mempelbagaikan makanan",
+     "ayat": [
+      "Antara langkah yang boleh diambil adalah dengan mempelbagaikan makanan.",
+      "Hal ini demikian kerana setiap kumpulan makanan membekalkan nutrien berlainan.",
+      "Hal ini dapat dilakukan dengan menggunakan panduan suku suku separuh.",
+      "Contoh yang berkaitan ialah mengisi separuh pinggan dengan sayur dan buah.",
+      "Kesannya, keperluan nutrien lebih mudah dipenuhi.",
+      "Jelaslah bahawa mempelbagaikan makanan merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara langkah yang boleh diambil adalah dengan",
+       "mempelbagaikan",
+       "makanan."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "setiap kumpulan",
+       "makanan membekalkan",
+       "nutrien berlainan."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menggunakan panduan",
+       "suku",
+       "suku separuh."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "mengisi separuh",
+       "pinggan dengan sayur",
+       "dan buah."
+      ],
+      [
+       "Kesannya,",
+       "keperluan nutrien",
+       "lebih",
+       "mudah dipenuhi."
+      ],
+      [
+       "Jelaslah bahawa",
+       "mempelbagaikan makanan merupakan",
+       "aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "berlainan",
+      "dipenuhi",
+      "kumpulan",
+      "makanan",
+      "membekalkan",
+      "mempelbagaikan",
+      "menggunakan",
+      "mengisi",
+      "mudah",
+      "nutrien",
+      "panduan",
+      "pinggan",
+      "sayur",
+      "separuh"
+     ]
+    },
+    {
+     "id": "T2-03-I2",
+     "tajuk": "Mengawal pengambilan gula",
+     "ayat": [
+      "Antara langkah yang boleh diambil adalah dengan mengawal pengambilan gula.",
+      "Hal ini demikian kerana gula berlebihan boleh menjejaskan kesihatan.",
+      "Hal ini dapat dilakukan dengan membaca label dan memilih minuman tanpa gula.",
+      "Contoh yang berkaitan ialah memilih air kosong ketika makan.",
+      "Kesannya, pengambilan gula dapat dikurangkan.",
+      "Jelaslah bahawa mengawal pengambilan gula merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara langkah yang boleh diambil adalah dengan",
+       "mengawal pengambilan",
+       "gula."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "gula berlebihan",
+       "boleh",
+       "menjejaskan kesihatan."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "membaca label",
+       "dan memilih minuman",
+       "tanpa gula."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "memilih air",
+       "kosong",
+       "ketika makan."
+      ],
+      [
+       "Kesannya,",
+       "pengambilan gula",
+       "dapat dikurangkan."
+      ],
+      [
+       "Jelaslah bahawa",
+       "mengawal pengambilan gula",
+       "merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "berlebihan",
+      "dikurangkan",
+      "kesihatan",
+      "kosong",
+      "label",
+      "makan",
+      "membaca",
+      "memilih",
+      "mengawal",
+      "menjejaskan",
+      "minuman",
+      "pengambilan"
+     ]
+    },
+    {
+     "id": "T2-03-I3",
+     "tajuk": "Merancang waktu makan",
+     "ayat": [
+      "Antara langkah yang boleh diambil adalah dengan merancang waktu makan.",
+      "Hal ini demikian kerana perancangan membantu mengelakkan pilihan terburu-buru.",
+      "Hal ini dapat dilakukan dengan menyediakan bekal yang berkhasiat.",
+      "Contoh yang berkaitan ialah sandwic telur dan buah.",
+      "Kesannya, tabiat makan lebih teratur.",
+      "Jelaslah bahawa merancang waktu makan merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara langkah yang boleh diambil adalah dengan",
+       "merancang waktu",
+       "makan."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "perancangan membantu",
+       "mengelakkan",
+       "pilihan terburu-buru."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menyediakan bekal",
+       "yang berkhasiat."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "sandwic telur",
+       "dan buah."
+      ],
+      [
+       "Kesannya,",
+       "tabiat makan",
+       "lebih teratur."
+      ],
+      [
+       "Jelaslah bahawa",
+       "merancang waktu makan",
+       "merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "bekal",
+      "berkhasiat",
+      "makan",
+      "membantu",
+      "mengelakkan",
+      "menyediakan",
+      "merancang",
+      "perancangan",
+      "pilihan",
+      "sandwic",
+      "tabiat",
+      "telur",
+      "teratur",
+      "terburu-buru",
+      "waktu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T2-04",
+   "topik": "Alam sekitar",
+   "tema": "alam-sekitar",
+   "subtopik": "Kepentingan menjaga alam sekitar",
+   "isi": [
+    {
+     "id": "T2-04-I1",
+     "tajuk": "Memelihara kesihatan masyarakat",
+     "ayat": [
+      "Antara manfaatnya termasuklah memelihara kesihatan masyarakat.",
+      "Hal ini demikian kerana pencemaran boleh menjejaskan udara dan air.",
+      "Hal ini dapat dilakukan dengan mengurus sisa secara bertanggungjawab.",
+      "Contoh yang berkaitan ialah mengelakkan pembakaran terbuka.",
+      "Kesannya, risiko gangguan kesihatan berkurang.",
+      "Jelaslah bahawa memelihara kesihatan masyarakat merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara manfaatnya termasuklah",
+       "memelihara kesihatan",
+       "masyarakat."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "pencemaran boleh",
+       "menjejaskan udara",
+       "dan air."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "mengurus sisa",
+       "secara bertanggungjawab."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "mengelakkan pembakaran",
+       "terbuka."
+      ],
+      [
+       "Kesannya,",
+       "risiko gangguan",
+       "kesihatan berkurang."
+      ],
+      [
+       "Jelaslah bahawa",
+       "memelihara kesihatan masyarakat",
+       "merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "berkurang",
+      "bertanggungjawab",
+      "kesihatan",
+      "masyarakat",
+      "memelihara",
+      "mengelakkan",
+      "mengurus",
+      "menjejaskan",
+      "pembakaran",
+      "pencemaran",
+      "terbuka",
+      "udara"
+     ]
+    },
+    {
+     "id": "T2-04-I2",
+     "tajuk": "Melindungi biodiversiti",
+     "ayat": [
+      "Antara manfaatnya termasuklah melindungi biodiversiti.",
+      "Hal ini demikian kerana hidupan memerlukan habitat yang sesuai.",
+      "Hal ini dapat dilakukan dengan memelihara kawasan hijau.",
+      "Contoh yang berkaitan ialah menanam pokok tempatan.",
+      "Kesannya, habitat dapat dikekalkan.",
+      "Jelaslah bahawa melindungi biodiversiti merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara manfaatnya termasuklah",
+       "melindungi",
+       "biodiversiti."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "hidupan memerlukan",
+       "habitat",
+       "yang sesuai."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "memelihara kawasan",
+       "hijau."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "menanam pokok",
+       "tempatan."
+      ],
+      [
+       "Kesannya,",
+       "habitat dapat",
+       "dikekalkan."
+      ],
+      [
+       "Jelaslah bahawa",
+       "melindungi biodiversiti merupakan",
+       "aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "biodiversiti",
+      "dikekalkan",
+      "habitat",
+      "hidupan",
+      "hijau",
+      "kawasan",
+      "melindungi",
+      "memelihara",
+      "memerlukan",
+      "menanam",
+      "pokok",
+      "tempatan"
+     ]
+    },
+    {
+     "id": "T2-04-I3",
+     "tajuk": "Menjamin sumber untuk masa hadapan",
+     "ayat": [
+      "Antara manfaatnya termasuklah menjamin sumber untuk masa hadapan.",
+      "Hal ini demikian kerana sumber semula jadi tidak semuanya mudah diganti.",
+      "Hal ini dapat dilakukan dengan menggunakan air dan tenaga secara berhemah.",
+      "Contoh yang berkaitan ialah menutup paip selepas digunakan.",
+      "Kesannya, pembaziran sumber dapat dikurangkan.",
+      "Jelaslah bahawa menjamin sumber untuk masa hadapan merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara manfaatnya termasuklah",
+       "menjamin sumber",
+       "untuk",
+       "masa hadapan."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "sumber semula",
+       "jadi tidak semuanya",
+       "mudah diganti."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menggunakan air",
+       "dan tenaga",
+       "secara berhemah."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "menutup paip",
+       "selepas digunakan."
+      ],
+      [
+       "Kesannya,",
+       "pembaziran sumber",
+       "dapat dikurangkan."
+      ],
+      [
+       "Jelaslah bahawa",
+       "menjamin sumber untuk masa",
+       "hadapan merupakan aspek",
+       "penting dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "berhemah",
+      "diganti",
+      "digunakan",
+      "dikurangkan",
+      "hadapan",
+      "menggunakan",
+      "menjamin",
+      "menutup",
+      "mudah",
+      "pembaziran",
+      "semuanya",
+      "semula",
+      "sumber",
+      "tenaga",
+      "tidak"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T2-05",
+   "topik": "Sukan",
+   "tema": "bersukan",
+   "subtopik": "Cara menggalakkan murid bersukan",
+   "isi": [
+    {
+     "id": "T2-05-I1",
+     "tajuk": "Menyediakan kemudahan yang sesuai",
+     "ayat": [
+      "Antara langkah yang boleh diambil adalah dengan menyediakan kemudahan yang sesuai.",
+      "Hal ini demikian kerana kemudahan yang selamat memudahkan penyertaan.",
+      "Hal ini dapat dilakukan dengan menyelenggara peralatan sekolah.",
+      "Contoh yang berkaitan ialah menyediakan gelanggang badminton yang baik.",
+      "Kesannya, murid lebih yakin untuk bersukan.",
+      "Jelaslah bahawa menyediakan kemudahan yang sesuai merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara langkah yang boleh diambil adalah dengan",
+       "menyediakan kemudahan",
+       "yang sesuai."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "kemudahan yang",
+       "selamat",
+       "memudahkan penyertaan."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menyelenggara peralatan",
+       "sekolah."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "menyediakan gelanggang",
+       "badminton",
+       "yang baik."
+      ],
+      [
+       "Kesannya,",
+       "murid lebih",
+       "yakin",
+       "untuk bersukan."
+      ],
+      [
+       "Jelaslah bahawa",
+       "menyediakan kemudahan yang",
+       "sesuai merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "badminton",
+      "bersukan",
+      "gelanggang",
+      "kemudahan",
+      "memudahkan",
+      "menyediakan",
+      "menyelenggara",
+      "penyertaan",
+      "peralatan",
+      "sekolah",
+      "selamat",
+      "yakin"
+     ]
+    },
+    {
+     "id": "T2-05-I2",
+     "tajuk": "Menganjurkan aktiviti yang pelbagai",
+     "ayat": [
+      "Antara langkah yang boleh diambil adalah dengan menganjurkan aktiviti yang pelbagai.",
+      "Hal ini demikian kerana minat murid terhadap sukan berbeza.",
+      "Hal ini dapat dilakukan dengan menawarkan pilihan aktiviti.",
+      "Contoh yang berkaitan ialah kelab bola jaring dan olahraga.",
+      "Kesannya, lebih ramai murid dapat menyertai sukan.",
+      "Jelaslah bahawa menganjurkan aktiviti yang pelbagai merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara langkah yang boleh diambil adalah dengan",
+       "menganjurkan aktiviti",
+       "yang pelbagai."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "minat murid",
+       "terhadap",
+       "sukan berbeza."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menawarkan pilihan",
+       "aktiviti."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "kelab bola",
+       "jaring",
+       "dan olahraga."
+      ],
+      [
+       "Kesannya,",
+       "lebih ramai",
+       "murid dapat",
+       "menyertai sukan."
+      ],
+      [
+       "Jelaslah bahawa",
+       "menganjurkan aktiviti yang",
+       "pelbagai merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "aktiviti",
+      "berbeza",
+      "jaring",
+      "kelab",
+      "menawarkan",
+      "menganjurkan",
+      "menyertai",
+      "minat",
+      "olahraga",
+      "pilihan",
+      "ramai",
+      "sukan"
+     ]
+    },
+    {
+     "id": "T2-05-I3",
+     "tajuk": "Memberikan sokongan kepada murid",
+     "ayat": [
+      "Antara langkah yang boleh diambil adalah dengan memberikan sokongan kepada murid.",
+      "Hal ini demikian kerana galakan meningkatkan keyakinan.",
+      "Hal ini dapat dilakukan dengan meraikan usaha tanpa hanya menilai kemenangan.",
+      "Contoh yang berkaitan ialah memberi sijil penyertaan.",
+      "Kesannya, murid lebih bermotivasi.",
+      "Jelaslah bahawa memberikan sokongan kepada murid merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara langkah yang boleh diambil adalah dengan",
+       "memberikan sokongan",
+       "kepada murid."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "galakan meningkatkan",
+       "keyakinan."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "meraikan usaha",
+       "tanpa hanya",
+       "menilai kemenangan."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "memberi sijil",
+       "penyertaan."
+      ],
+      [
+       "Kesannya,",
+       "murid lebih",
+       "bermotivasi."
+      ],
+      [
+       "Jelaslah bahawa",
+       "memberikan sokongan kepada",
+       "murid merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "bermotivasi",
+      "galakan",
+      "hanya",
+      "kemenangan",
+      "keyakinan",
+      "memberi",
+      "memberikan",
+      "menilai",
+      "meningkatkan",
+      "meraikan",
+      "penyertaan",
+      "sijil",
+      "sokongan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T2-06",
+   "topik": "Kejiranan",
+   "tema": "kejiranan",
+   "subtopik": "Cara memupuk semangat kejiranan",
+   "isi": [
+    {
+     "id": "T2-06-I1",
+     "tajuk": "Mengadakan gotong-royong",
+     "ayat": [
+      "Antara langkah yang boleh diambil adalah dengan mengadakan gotong-royong.",
+      "Hal ini demikian kerana aktiviti bersama membuka ruang interaksi.",
+      "Hal ini dapat dilakukan dengan merancang pembersihan berkala.",
+      "Contoh yang berkaitan ialah membersihkan taman permainan.",
+      "Kesannya, hubungan jiran menjadi erat.",
+      "Jelaslah bahawa mengadakan gotong-royong merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara langkah yang boleh diambil adalah dengan",
+       "mengadakan",
+       "gotong-royong."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "aktiviti bersama",
+       "membuka",
+       "ruang interaksi."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "merancang pembersihan",
+       "berkala."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "membersihkan taman",
+       "permainan."
+      ],
+      [
+       "Kesannya,",
+       "hubungan jiran",
+       "menjadi erat."
+      ],
+      [
+       "Jelaslah bahawa",
+       "mengadakan gotong-royong merupakan",
+       "aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "aktiviti",
+      "berkala",
+      "gotong-royong",
+      "hubungan",
+      "interaksi",
+      "jiran",
+      "membersihkan",
+      "membuka",
+      "mengadakan",
+      "merancang",
+      "pembersihan",
+      "permainan",
+      "ruang",
+      "taman"
+     ]
+    },
+    {
+     "id": "T2-06-I2",
+     "tajuk": "Mengadakan kunjung-mengunjung",
+     "ayat": [
+      "Antara langkah yang boleh diambil adalah dengan mengadakan kunjung-mengunjung.",
+      "Hal ini demikian kerana pertemuan membantu jiran saling mengenali.",
+      "Hal ini dapat dilakukan dengan menziarahi jiran dengan menghormati privasi.",
+      "Contoh yang berkaitan ialah menghadiri rumah terbuka.",
+      "Kesannya, persefahaman meningkat.",
+      "Jelaslah bahawa mengadakan kunjung-mengunjung merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara langkah yang boleh diambil adalah dengan",
+       "mengadakan",
+       "kunjung-mengunjung."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "pertemuan membantu",
+       "jiran",
+       "saling mengenali."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menziarahi jiran",
+       "dengan",
+       "menghormati privasi."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "menghadiri rumah",
+       "terbuka."
+      ],
+      [
+       "Kesannya,",
+       "persefahaman",
+       "meningkat."
+      ],
+      [
+       "Jelaslah bahawa",
+       "mengadakan kunjung-mengunjung merupakan",
+       "aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "jiran",
+      "kunjung-mengunjung",
+      "membantu",
+      "mengadakan",
+      "mengenali",
+      "menghadiri",
+      "menghormati",
+      "menziarahi",
+      "persefahaman",
+      "pertemuan",
+      "privasi",
+      "rumah",
+      "saling",
+      "terbuka"
+     ]
+    },
+    {
+     "id": "T2-06-I3",
+     "tajuk": "Menubuhkan saluran komunikasi",
+     "ayat": [
+      "Antara langkah yang boleh diambil adalah dengan menubuhkan saluran komunikasi.",
+      "Hal ini demikian kerana maklumat yang jelas memudahkan kerjasama.",
+      "Hal ini dapat dilakukan dengan mewujudkan kumpulan komunikasi kejiranan.",
+      "Contoh yang berkaitan ialah berkongsi jadual aktiviti.",
+      "Kesannya, urusan komuniti menjadi lancar.",
+      "Jelaslah bahawa menubuhkan saluran komunikasi merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara langkah yang boleh diambil adalah dengan",
+       "menubuhkan saluran",
+       "komunikasi."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "maklumat yang",
+       "jelas",
+       "memudahkan kerjasama."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "mewujudkan kumpulan",
+       "komunikasi kejiranan."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "berkongsi jadual",
+       "aktiviti."
+      ],
+      [
+       "Kesannya,",
+       "urusan komuniti",
+       "menjadi lancar."
+      ],
+      [
+       "Jelaslah bahawa",
+       "menubuhkan saluran komunikasi",
+       "merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "aktiviti",
+      "berkongsi",
+      "jadual",
+      "jelas",
+      "kejiranan",
+      "kerjasama",
+      "komunikasi",
+      "komuniti",
+      "kumpulan",
+      "lancar",
+      "maklumat",
+      "memudahkan",
+      "menubuhkan",
+      "mewujudkan",
+      "saluran",
+      "urusan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T2-07",
+   "topik": "Teknologi",
+   "tema": "teknologi",
+   "subtopik": "Kebaikan dan keburukan telefon pintar",
+   "isi": [
+    {
+     "id": "T2-07-I1",
+     "tajuk": "Memudahkan pembelajaran",
+     "ayat": [
+      "Telefon pintar boleh memudahkan pembelajaran.",
+      "Hal ini demikian kerana aplikasi pendidikan menyediakan bahan yang mudah dicapai.",
+      "Hal ini dapat dilakukan dengan menggunakan telefon untuk mencari rujukan.",
+      "Contoh yang berkaitan ialah merujuk kamus digital.",
+      "Kesannya, pembelajaran menjadi lebih fleksibel.",
+      "Jelaslah bahawa perkara ini perlu diberikan perhatian dalam usaha menangani isu tersebut."
+     ],
+     "frasa": [
+      [
+       "Telefon pintar boleh",
+       "memudahkan",
+       "pembelajaran."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "aplikasi pendidikan",
+       "menyediakan bahan yang",
+       "mudah dicapai."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menggunakan telefon",
+       "untuk",
+       "mencari rujukan."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "merujuk kamus",
+       "digital."
+      ],
+      [
+       "Kesannya,",
+       "pembelajaran menjadi",
+       "lebih fleksibel."
+      ],
+      [
+       "Jelaslah bahawa",
+       "perkara ini perlu",
+       "diberikan perhatian dalam usaha",
+       "menangani isu tersebut."
+      ]
+     ],
+     "kata": [
+      "aplikasi",
+      "bahan",
+      "dicapai",
+      "digital",
+      "fleksibel",
+      "kamus",
+      "memudahkan",
+      "mencari",
+      "menggunakan",
+      "menyediakan",
+      "merujuk",
+      "mudah",
+      "pembelajaran",
+      "pendidikan",
+      "pintar",
+      "rujukan",
+      "telefon"
+     ]
+    },
+    {
+     "id": "T2-07-I2",
+     "tajuk": "Mengganggu tumpuan jika digunakan berlebihan",
+     "ayat": [
+      "Telefon pintar boleh mengganggu tumpuan jika digunakan berlebihan.",
+      "Hal ini demikian kerana notifikasi boleh mengalihkan perhatian.",
+      "Hal ini dapat dilakukan dengan menghadkan penggunaan ketika belajar.",
+      "Contoh yang berkaitan ialah mematikan notifikasi permainan.",
+      "Kesannya, tumpuan dapat dipelihara.",
+      "Jelaslah bahawa perkara ini perlu diberikan perhatian dalam usaha menangani isu tersebut."
+     ],
+     "frasa": [
+      [
+       "Telefon pintar boleh",
+       "mengganggu tumpuan",
+       "jika",
+       "digunakan berlebihan."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "notifikasi boleh",
+       "mengalihkan perhatian."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menghadkan penggunaan",
+       "ketika belajar."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "mematikan notifikasi",
+       "permainan."
+      ],
+      [
+       "Kesannya,",
+       "tumpuan dapat",
+       "dipelihara."
+      ],
+      [
+       "Jelaslah bahawa",
+       "perkara ini perlu",
+       "diberikan perhatian dalam usaha",
+       "menangani isu tersebut."
+      ]
+     ],
+     "kata": [
+      "belajar",
+      "berlebihan",
+      "digunakan",
+      "dipelihara",
+      "mematikan",
+      "mengalihkan",
+      "mengganggu",
+      "menghadkan",
+      "notifikasi",
+      "penggunaan",
+      "permainan",
+      "pintar",
+      "telefon",
+      "tumpuan"
+     ]
+    },
+    {
+     "id": "T2-07-I3",
+     "tajuk": "Mendedahkan pengguna kepada risiko penipuan",
+     "ayat": [
+      "Telefon pintar boleh mendedahkan pengguna kepada risiko penipuan.",
+      "Hal ini demikian kerana pautan palsu boleh memperdaya pengguna.",
+      "Hal ini dapat dilakukan dengan menyemak sumber sebelum berkongsi maklumat.",
+      "Contoh yang berkaitan ialah mengelakkan pautan hadiah yang mencurigakan.",
+      "Kesannya, risiko kehilangan data dapat dikurangkan.",
+      "Jelaslah bahawa perkara ini perlu diberikan perhatian dalam usaha menangani isu tersebut."
+     ],
+     "frasa": [
+      [
+       "Telefon pintar boleh",
+       "mendedahkan pengguna",
+       "kepada",
+       "risiko penipuan."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "pautan palsu",
+       "boleh",
+       "memperdaya pengguna."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menyemak sumber",
+       "sebelum",
+       "berkongsi maklumat."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "mengelakkan pautan",
+       "hadiah",
+       "yang mencurigakan."
+      ],
+      [
+       "Kesannya,",
+       "risiko kehilangan",
+       "data",
+       "dapat dikurangkan."
+      ],
+      [
+       "Jelaslah bahawa",
+       "perkara ini perlu",
+       "diberikan perhatian dalam usaha",
+       "menangani isu tersebut."
+      ]
+     ],
+     "kata": [
+      "berkongsi",
+      "dikurangkan",
+      "hadiah",
+      "kehilangan",
+      "maklumat",
+      "memperdaya",
+      "mencurigakan",
+      "mendedahkan",
+      "mengelakkan",
+      "menyemak",
+      "palsu",
+      "pautan",
+      "pengguna",
+      "penipuan",
+      "pintar",
+      "sumber",
+      "telefon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T2-08",
+   "topik": "Buli",
+   "tema": "anti-buli",
+   "subtopik": "Kesan buli terhadap murid",
+   "isi": [
+    {
+     "id": "T2-08-I1",
+     "tajuk": "Menjejaskan emosi",
+     "ayat": [
+      "Antara kesannya ialah menjejaskan emosi.",
+      "Hal ini demikian kerana ejekan berulang boleh menimbulkan rasa takut.",
+      "Kesan ini berlaku melalui penghinaan yang berterusan.",
+      "Contoh yang berkaitan ialah ejekan terhadap penampilan.",
+      "Kesannya, mangsa mungkin hilang keyakinan.",
+      "Jelaslah bahawa perkara ini perlu diberikan perhatian dalam usaha menangani isu tersebut."
+     ],
+     "frasa": [
+      [
+       "Antara kesannya ialah",
+       "menjejaskan",
+       "emosi."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "ejekan berulang",
+       "boleh menimbulkan",
+       "rasa takut."
+      ],
+      [
+       "Kesan ini berlaku melalui",
+       "penghinaan yang",
+       "berterusan."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "ejekan terhadap",
+       "penampilan."
+      ],
+      [
+       "Kesannya,",
+       "mangsa mungkin",
+       "hilang keyakinan."
+      ],
+      [
+       "Jelaslah bahawa",
+       "perkara ini perlu",
+       "diberikan perhatian dalam usaha",
+       "menangani isu tersebut."
+      ]
+     ],
+     "kata": [
+      "berterusan",
+      "berulang",
+      "ejekan",
+      "emosi",
+      "hilang",
+      "keyakinan",
+      "mangsa",
+      "menimbulkan",
+      "menjejaskan",
+      "penampilan",
+      "penghinaan",
+      "takut"
+     ]
+    },
+    {
+     "id": "T2-08-I2",
+     "tajuk": "Mengganggu pembelajaran",
+     "ayat": [
+      "Antara kesannya ialah mengganggu pembelajaran.",
+      "Hal ini demikian kerana rasa tidak selamat menyukarkan tumpuan.",
+      "Gangguan berlaku apabila mangsa takut ke sekolah.",
+      "Contoh yang berkaitan ialah murid mengelakkan kelas kerana ugutan.",
+      "Kesannya, pencapaian pembelajaran boleh merosot.",
+      "Jelaslah bahawa perkara ini perlu diberikan perhatian dalam usaha menangani isu tersebut."
+     ],
+     "frasa": [
+      [
+       "Antara kesannya ialah",
+       "mengganggu",
+       "pembelajaran."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "rasa tidak",
+       "selamat",
+       "menyukarkan tumpuan."
+      ],
+      [
+       "Gangguan berlaku apabila",
+       "mangsa takut",
+       "ke sekolah."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "murid mengelakkan",
+       "kelas",
+       "kerana ugutan."
+      ],
+      [
+       "Kesannya,",
+       "pencapaian pembelajaran",
+       "boleh merosot."
+      ],
+      [
+       "Jelaslah bahawa",
+       "perkara ini perlu",
+       "diberikan perhatian dalam usaha",
+       "menangani isu tersebut."
+      ]
+     ],
+     "kata": [
+      "kelas",
+      "mangsa",
+      "mengelakkan",
+      "mengganggu",
+      "menyukarkan",
+      "merosot",
+      "pembelajaran",
+      "pencapaian",
+      "sekolah",
+      "selamat",
+      "takut",
+      "tidak",
+      "tumpuan",
+      "ugutan"
+     ]
+    },
+    {
+     "id": "T2-08-I3",
+     "tajuk": "Menjejaskan hubungan sosial",
+     "ayat": [
+      "Antara kesannya ialah menjejaskan hubungan sosial.",
+      "Hal ini demikian kerana pengalaman buli boleh mengurangkan kepercayaan terhadap rakan.",
+      "Kesan ini berlaku apabila mangsa dipulaukan.",
+      "Contoh yang berkaitan ialah tidak dibenarkan menyertai kumpulan.",
+      "Kesannya, mangsa mungkin berasa terasing.",
+      "Jelaslah bahawa perkara ini perlu diberikan perhatian dalam usaha menangani isu tersebut."
+     ],
+     "frasa": [
+      [
+       "Antara kesannya ialah",
+       "menjejaskan hubungan",
+       "sosial."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "pengalaman buli",
+       "boleh mengurangkan kepercayaan",
+       "terhadap rakan."
+      ],
+      [
+       "Kesan ini berlaku apabila",
+       "mangsa",
+       "dipulaukan."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "tidak dibenarkan",
+       "menyertai kumpulan."
+      ],
+      [
+       "Kesannya,",
+       "mangsa mungkin",
+       "berasa terasing."
+      ],
+      [
+       "Jelaslah bahawa",
+       "perkara ini perlu",
+       "diberikan perhatian dalam usaha",
+       "menangani isu tersebut."
+      ]
+     ],
+     "kata": [
+      "berasa",
+      "dibenarkan",
+      "dipulaukan",
+      "hubungan",
+      "kepercayaan",
+      "kumpulan",
+      "mangsa",
+      "mengurangkan",
+      "menjejaskan",
+      "menyertai",
+      "pengalaman",
+      "rakan",
+      "sosial",
+      "terasing",
+      "tidak"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T2-09",
+   "topik": "Kewangan",
+   "tema": "menabung",
+   "subtopik": "Cara mengurus wang saku",
+   "isi": [
+    {
+     "id": "T2-09-I1",
+     "tajuk": "Menyediakan bajet",
+     "ayat": [
+      "Antara langkah yang boleh diambil adalah dengan menyediakan bajet.",
+      "Hal ini demikian kerana bajet membantu membezakan keperluan dan kehendak.",
+      "Hal ini dapat dilakukan dengan membahagikan wang mengikut tujuan.",
+      "Contoh yang berkaitan ialah memperuntukkan wang untuk makanan dan simpanan.",
+      "Kesannya, perbelanjaan lebih terkawal.",
+      "Jelaslah bahawa menyediakan bajet merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara langkah yang boleh diambil adalah dengan",
+       "menyediakan",
+       "bajet."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "bajet membantu",
+       "membezakan keperluan",
+       "dan kehendak."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "membahagikan wang",
+       "mengikut tujuan."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "memperuntukkan wang",
+       "untuk makanan",
+       "dan simpanan."
+      ],
+      [
+       "Kesannya,",
+       "perbelanjaan lebih",
+       "terkawal."
+      ],
+      [
+       "Jelaslah bahawa",
+       "menyediakan bajet merupakan",
+       "aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "bajet",
+      "kehendak",
+      "makanan",
+      "membahagikan",
+      "membantu",
+      "membezakan",
+      "memperuntukkan",
+      "menyediakan",
+      "perbelanjaan",
+      "simpanan",
+      "terkawal",
+      "tujuan"
+     ]
+    },
+    {
+     "id": "T2-09-I2",
+     "tajuk": "Mencatat perbelanjaan",
+     "ayat": [
+      "Antara langkah yang boleh diambil adalah dengan mencatat perbelanjaan.",
+      "Hal ini demikian kerana rekod membantu mengenal pasti pembaziran.",
+      "Hal ini dapat dilakukan dengan menulis jumlah yang dibelanjakan setiap hari.",
+      "Contoh yang berkaitan ialah mencatat pembelian di kantin.",
+      "Kesannya, murid dapat menilai tabiat sendiri.",
+      "Jelaslah bahawa mencatat perbelanjaan merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara langkah yang boleh diambil adalah dengan",
+       "mencatat",
+       "perbelanjaan."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "rekod membantu",
+       "mengenal",
+       "pasti pembaziran."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menulis jumlah",
+       "yang dibelanjakan",
+       "setiap hari."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "mencatat pembelian",
+       "di kantin."
+      ],
+      [
+       "Kesannya,",
+       "murid dapat",
+       "menilai",
+       "tabiat sendiri."
+      ],
+      [
+       "Jelaslah bahawa",
+       "mencatat perbelanjaan merupakan",
+       "aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "dibelanjakan",
+      "jumlah",
+      "kantin",
+      "membantu",
+      "mencatat",
+      "mengenal",
+      "menilai",
+      "menulis",
+      "pasti",
+      "pembaziran",
+      "pembelian",
+      "perbelanjaan",
+      "rekod",
+      "tabiat"
+     ]
+    },
+    {
+     "id": "T2-09-I3",
+     "tajuk": "Mengelakkan pembelian impulsif",
+     "ayat": [
+      "Antara langkah yang boleh diambil adalah dengan mengelakkan pembelian impulsif.",
+      "Hal ini demikian kerana pembelian tanpa perancangan mengurangkan simpanan.",
+      "Hal ini dapat dilakukan dengan menilai keperluan sebelum membeli.",
+      "Contoh yang berkaitan ialah menangguhkan pembelian aksesori yang tidak diperlukan.",
+      "Kesannya, wang dapat digunakan dengan lebih berhemah.",
+      "Jelaslah bahawa mengelakkan pembelian impulsif merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara langkah yang boleh diambil adalah dengan",
+       "mengelakkan pembelian",
+       "impulsif."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "pembelian tanpa",
+       "perancangan",
+       "mengurangkan simpanan."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menilai keperluan",
+       "sebelum membeli."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "menangguhkan pembelian",
+       "aksesori yang",
+       "tidak diperlukan."
+      ],
+      [
+       "Kesannya,",
+       "wang dapat",
+       "digunakan dengan",
+       "lebih berhemah."
+      ],
+      [
+       "Jelaslah bahawa",
+       "mengelakkan pembelian impulsif",
+       "merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "aksesori",
+      "berhemah",
+      "digunakan",
+      "diperlukan",
+      "impulsif",
+      "membeli",
+      "menangguhkan",
+      "mengelakkan",
+      "mengurangkan",
+      "menilai",
+      "pembelian",
+      "perancangan",
+      "simpanan",
+      "tidak"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T2-10",
+   "topik": "Keluarga",
+   "tema": "menghormati-ibu-bapa",
+   "subtopik": "Kepentingan institusi keluarga",
+   "isi": [
+    {
+     "id": "T2-10-I1",
+     "tajuk": "Memberikan sokongan emosi",
+     "ayat": [
+      "Antara manfaatnya termasuklah memberikan sokongan emosi.",
+      "Hal ini demikian kerana keluarga menjadi tempat berkongsi masalah.",
+      "Hal ini dapat dilakukan dengan mewujudkan komunikasi terbuka.",
+      "Contoh yang berkaitan ialah berbincang tentang tekanan sekolah.",
+      "Kesannya, ahli keluarga berasa dihargai.",
+      "Jelaslah bahawa memberikan sokongan emosi merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara manfaatnya termasuklah",
+       "memberikan sokongan",
+       "emosi."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "keluarga menjadi",
+       "tempat",
+       "berkongsi masalah."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "mewujudkan komunikasi",
+       "terbuka."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "berbincang tentang",
+       "tekanan sekolah."
+      ],
+      [
+       "Kesannya,",
+       "ahli keluarga",
+       "berasa dihargai."
+      ],
+      [
+       "Jelaslah bahawa",
+       "memberikan sokongan emosi",
+       "merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "berasa",
+      "berbincang",
+      "berkongsi",
+      "dihargai",
+      "emosi",
+      "keluarga",
+      "komunikasi",
+      "masalah",
+      "memberikan",
+      "mewujudkan",
+      "sekolah",
+      "sokongan",
+      "tekanan",
+      "tempat",
+      "terbuka"
+     ]
+    },
+    {
+     "id": "T2-10-I2",
+     "tajuk": "Membentuk nilai murni",
+     "ayat": [
+      "Antara manfaatnya termasuklah membentuk nilai murni.",
+      "Hal ini demikian kerana anak-anak belajar melalui teladan.",
+      "Hal ini dapat dilakukan dengan menunjukkan amalan hormat dan jujur.",
+      "Contoh yang berkaitan ialah ibu bapa menepati janji.",
+      "Kesannya, anak-anak membina sahsiah positif.",
+      "Jelaslah bahawa membentuk nilai murni merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara manfaatnya termasuklah",
+       "membentuk nilai",
+       "murni."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "anak-anak belajar",
+       "melalui teladan."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menunjukkan amalan",
+       "hormat",
+       "dan jujur."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "ibu bapa",
+       "menepati janji."
+      ],
+      [
+       "Kesannya,",
+       "anak-anak membina",
+       "sahsiah positif."
+      ],
+      [
+       "Jelaslah bahawa",
+       "membentuk nilai murni",
+       "merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "amalan",
+      "anak-anak",
+      "belajar",
+      "hormat",
+      "janji",
+      "jujur",
+      "membentuk",
+      "membina",
+      "menepati",
+      "menunjukkan",
+      "murni",
+      "nilai",
+      "positif",
+      "sahsiah",
+      "teladan"
+     ]
+    },
+    {
+     "id": "T2-10-I3",
+     "tajuk": "Menjamin kebajikan ahli keluarga",
+     "ayat": [
+      "Antara manfaatnya termasuklah menjamin kebajikan ahli keluarga.",
+      "Hal ini demikian kerana kerjasama membantu memenuhi keperluan bersama.",
+      "Hal ini dapat dilakukan dengan berkongsi tanggungjawab penjagaan.",
+      "Contoh yang berkaitan ialah membantu ahli keluarga yang sakit.",
+      "Kesannya, kesejahteraan keluarga terpelihara.",
+      "Jelaslah bahawa menjamin kebajikan ahli keluarga merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara manfaatnya termasuklah",
+       "menjamin kebajikan",
+       "ahli keluarga."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "kerjasama membantu",
+       "memenuhi",
+       "keperluan bersama."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "berkongsi tanggungjawab",
+       "penjagaan."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "membantu ahli",
+       "keluarga",
+       "yang sakit."
+      ],
+      [
+       "Kesannya,",
+       "kesejahteraan keluarga",
+       "terpelihara."
+      ],
+      [
+       "Jelaslah bahawa",
+       "menjamin kebajikan ahli",
+       "keluarga merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "berkongsi",
+      "kebajikan",
+      "keluarga",
+      "kerjasama",
+      "kesejahteraan",
+      "membantu",
+      "memenuhi",
+      "menjamin",
+      "penjagaan",
+      "sakit",
+      "tanggungjawab",
+      "terpelihara"
+     ]
+    }
+   ]
+  }
+ ],
+ "T3": [
+  {
+   "id": "T3-01",
+   "topik": "Membaca",
+   "tema": "membaca",
+   "subtopik": "Peranan pelbagai pihak dalam membudayakan amalan membaca",
+   "isi": [
+    {
+     "id": "T3-01-I1",
+     "tajuk": "Ibu bapa membina budaya membaca di rumah",
+     "ayat": [
+      "Ibu bapa membina budaya membaca di rumah.",
+      "Hal ini demikian kerana teladan keluarga mempengaruhi tabiat anak.",
+      "Hal ini dapat dilakukan dengan menyediakan masa dan ruang membaca.",
+      "Contoh yang berkaitan ialah mengadakan sesi membaca bersama.",
+      "Kesannya, anak menganggap membaca sebagai rutin.",
+      "Jelaslah bahawa peranan ini penting untuk mencapai matlamat tersebut."
+     ],
+     "frasa": [
+      [
+       "Ibu bapa",
+       "membina budaya membaca",
+       "di rumah."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "teladan keluarga",
+       "mempengaruhi",
+       "tabiat anak."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menyediakan masa",
+       "dan",
+       "ruang membaca."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "mengadakan sesi",
+       "membaca bersama."
+      ],
+      [
+       "Kesannya,",
+       "anak menganggap",
+       "membaca",
+       "sebagai rutin."
+      ],
+      [
+       "Jelaslah bahawa",
+       "peranan ini",
+       "penting untuk mencapai",
+       "matlamat tersebut."
+      ]
+     ],
+     "kata": [
+      "budaya",
+      "keluarga",
+      "membaca",
+      "membina",
+      "mempengaruhi",
+      "mengadakan",
+      "menganggap",
+      "menyediakan",
+      "ruang",
+      "rumah",
+      "rutin",
+      "sebagai",
+      "tabiat",
+      "teladan"
+     ]
+    },
+    {
+     "id": "T3-01-I2",
+     "tajuk": "Sekolah memperkukuh program literasi",
+     "ayat": [
+      "Sekolah memperkukuh program literasi.",
+      "Hal ini demikian kerana sekolah mempunyai akses kepada murid secara berterusan.",
+      "Hal ini dapat dilakukan dengan mengadakan aktiviti bacaan yang bermakna.",
+      "Contoh yang berkaitan ialah program ulasan buku dan NILAM.",
+      "Kesannya, murid lebih aktif meneroka bahan bacaan.",
+      "Jelaslah bahawa peranan ini penting untuk mencapai matlamat tersebut."
+     ],
+     "frasa": [
+      [
+       "Sekolah memperkukuh",
+       "program literasi."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "sekolah mempunyai",
+       "akses kepada murid",
+       "secara berterusan."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "mengadakan aktiviti",
+       "bacaan",
+       "yang bermakna."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "program ulasan",
+       "buku",
+       "dan NILAM."
+      ],
+      [
+       "Kesannya,",
+       "murid lebih",
+       "aktif meneroka",
+       "bahan bacaan."
+      ],
+      [
+       "Jelaslah bahawa",
+       "peranan ini",
+       "penting untuk mencapai",
+       "matlamat tersebut."
+      ]
+     ],
+     "kata": [
+      "akses",
+      "aktif",
+      "aktiviti",
+      "bacaan",
+      "bahan",
+      "bermakna",
+      "berterusan",
+      "literasi",
+      "memperkukuh",
+      "mempunyai",
+      "meneroka",
+      "mengadakan",
+      "nilam",
+      "program",
+      "sekolah",
+      "ulasan"
+     ]
+    },
+    {
+     "id": "T3-01-I3",
+     "tajuk": "Perpustakaan awam memperluas akses bahan bacaan",
+     "ayat": [
+      "Perpustakaan awam memperluas akses bahan bacaan.",
+      "Hal ini demikian kerana akses yang mudah mengurangkan halangan mendapatkan buku.",
+      "Hal ini dapat dilakukan dengan menawarkan pinjaman dan program komuniti.",
+      "Contoh yang berkaitan ialah perkhidmatan perpustakaan bergerak.",
+      "Kesannya, budaya membaca dapat diperluas.",
+      "Jelaslah bahawa peranan ini penting untuk mencapai matlamat tersebut."
+     ],
+     "frasa": [
+      [
+       "Perpustakaan awam",
+       "memperluas akses",
+       "bahan bacaan."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "akses yang",
+       "mudah mengurangkan halangan",
+       "mendapatkan buku."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menawarkan pinjaman",
+       "dan",
+       "program komuniti."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "perkhidmatan perpustakaan",
+       "bergerak."
+      ],
+      [
+       "Kesannya,",
+       "budaya membaca",
+       "dapat diperluas."
+      ],
+      [
+       "Jelaslah bahawa",
+       "peranan ini",
+       "penting untuk mencapai",
+       "matlamat tersebut."
+      ]
+     ],
+     "kata": [
+      "akses",
+      "bacaan",
+      "bahan",
+      "bergerak",
+      "budaya",
+      "diperluas",
+      "halangan",
+      "komuniti",
+      "membaca",
+      "memperluas",
+      "menawarkan",
+      "mendapatkan",
+      "mengurangkan",
+      "mudah",
+      "perkhidmatan",
+      "perpustakaan",
+      "pinjaman",
+      "program"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T3-02",
+   "topik": "Kesihatan",
+   "tema": "kesihatan",
+   "subtopik": "Langkah menangani masalah obesiti dalam kalangan remaja",
+   "isi": [
+    {
+     "id": "T3-02-I1",
+     "tajuk": "Menggalakkan pemakanan seimbang",
+     "ayat": [
+      "Antara langkah yang boleh diambil adalah dengan menggalakkan pemakanan seimbang.",
+      "Hal ini demikian kerana pilihan makanan mempengaruhi keseimbangan tenaga.",
+      "Hal ini dapat dilakukan dengan menyediakan pilihan makanan berkhasiat di rumah dan sekolah.",
+      "Contoh yang berkaitan ialah hidangan dengan sayur buah dan sumber protein.",
+      "Kesannya, tabiat makan yang sihat dapat dibentuk.",
+      "Jelaslah bahawa menggalakkan pemakanan seimbang merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara langkah yang boleh diambil adalah dengan",
+       "menggalakkan pemakanan",
+       "seimbang."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "pilihan makanan",
+       "mempengaruhi",
+       "keseimbangan tenaga."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menyediakan pilihan makanan",
+       "berkhasiat di",
+       "rumah dan sekolah."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "hidangan dengan",
+       "sayur buah dan",
+       "sumber protein."
+      ],
+      [
+       "Kesannya,",
+       "tabiat makan",
+       "yang sihat",
+       "dapat dibentuk."
+      ],
+      [
+       "Jelaslah bahawa",
+       "menggalakkan pemakanan seimbang",
+       "merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "berkhasiat",
+      "dibentuk",
+      "hidangan",
+      "keseimbangan",
+      "makan",
+      "makanan",
+      "mempengaruhi",
+      "menggalakkan",
+      "menyediakan",
+      "pemakanan",
+      "pilihan",
+      "protein",
+      "rumah",
+      "sayur",
+      "seimbang",
+      "sekolah",
+      "sihat",
+      "sumber",
+      "tabiat",
+      "tenaga"
+     ]
+    },
+    {
+     "id": "T3-02-I2",
+     "tajuk": "Meningkatkan aktiviti fizikal",
+     "ayat": [
+      "Antara langkah yang boleh diambil adalah dengan meningkatkan aktiviti fizikal.",
+      "Hal ini demikian kerana pergerakan berkala menyokong kecergasan dan kesihatan.",
+      "Hal ini dapat dilakukan dengan menyediakan aktiviti yang sesuai dengan kemampuan.",
+      "Contoh yang berkaitan ialah kelab berjalan kaki atau berbasikal.",
+      "Kesannya, remaja lebih aktif secara konsisten.",
+      "Jelaslah bahawa meningkatkan aktiviti fizikal merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara langkah yang boleh diambil adalah dengan",
+       "meningkatkan aktiviti",
+       "fizikal."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "pergerakan berkala",
+       "menyokong kecergasan",
+       "dan kesihatan."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menyediakan aktiviti",
+       "yang sesuai",
+       "dengan kemampuan."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "kelab berjalan",
+       "kaki",
+       "atau berbasikal."
+      ],
+      [
+       "Kesannya,",
+       "remaja lebih",
+       "aktif",
+       "secara konsisten."
+      ],
+      [
+       "Jelaslah bahawa",
+       "meningkatkan aktiviti fizikal",
+       "merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "aktif",
+      "aktiviti",
+      "berbasikal",
+      "berjalan",
+      "berkala",
+      "fizikal",
+      "kecergasan",
+      "kelab",
+      "kemampuan",
+      "kesihatan",
+      "konsisten",
+      "meningkatkan",
+      "menyediakan",
+      "menyokong",
+      "pergerakan",
+      "remaja"
+     ]
+    },
+    {
+     "id": "T3-02-I3",
+     "tajuk": "Memperkukuh pendidikan kesihatan",
+     "ayat": [
+      "Antara langkah yang boleh diambil adalah dengan memperkukuh pendidikan kesihatan.",
+      "Hal ini demikian kerana maklumat yang tepat membantu remaja membuat pilihan.",
+      "Hal ini dapat dilakukan dengan memberikan bimbingan tanpa stigma berat badan.",
+      "Contoh yang berkaitan ialah sesi bersama profesional kesihatan.",
+      "Kesannya, remaja mendapat sokongan yang sesuai.",
+      "Jelaslah bahawa memperkukuh pendidikan kesihatan merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara langkah yang boleh diambil adalah dengan",
+       "memperkukuh pendidikan",
+       "kesihatan."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "maklumat yang",
+       "tepat membantu remaja",
+       "membuat pilihan."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "memberikan bimbingan",
+       "tanpa stigma",
+       "berat badan."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "sesi bersama",
+       "profesional kesihatan."
+      ],
+      [
+       "Kesannya,",
+       "remaja mendapat",
+       "sokongan",
+       "yang sesuai."
+      ],
+      [
+       "Jelaslah bahawa",
+       "memperkukuh pendidikan kesihatan",
+       "merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "badan",
+      "berat",
+      "bimbingan",
+      "kesihatan",
+      "maklumat",
+      "membantu",
+      "memberikan",
+      "membuat",
+      "memperkukuh",
+      "mendapat",
+      "pendidikan",
+      "pilihan",
+      "profesional",
+      "remaja",
+      "sokongan",
+      "stigma",
+      "tepat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T3-03",
+   "topik": "Pemakanan",
+   "tema": "pemakanan-sihat",
+   "subtopik": "Kesan pengambilan makanan segera terhadap remaja",
+   "isi": [
+    {
+     "id": "T3-03-I1",
+     "tajuk": "Meningkatkan risiko pengambilan garam berlebihan",
+     "ayat": [
+      "Antara kesannya ialah meningkatkan risiko pengambilan garam berlebihan.",
+      "Hal ini demikian kerana sesetengah makanan segera mengandungi banyak natrium.",
+      "Risiko meningkat apabila makanan tinggi garam diambil dengan kerap.",
+      "Contoh yang berkaitan ialah burger dan kentang goreng yang tinggi garam.",
+      "Kesannya, kesihatan jangka panjang boleh terjejas.",
+      "Jelaslah bahawa perkara ini perlu diberikan perhatian dalam usaha menangani isu tersebut."
+     ],
+     "frasa": [
+      [
+       "Antara kesannya ialah",
+       "meningkatkan risiko",
+       "pengambilan",
+       "garam berlebihan."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "sesetengah makanan",
+       "segera mengandungi",
+       "banyak natrium."
+      ],
+      [
+       "Risiko meningkat apabila",
+       "makanan tinggi",
+       "garam diambil",
+       "dengan kerap."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "burger dan",
+       "kentang goreng yang",
+       "tinggi garam."
+      ],
+      [
+       "Kesannya,",
+       "kesihatan jangka",
+       "panjang",
+       "boleh terjejas."
+      ],
+      [
+       "Jelaslah bahawa",
+       "perkara ini perlu",
+       "diberikan perhatian dalam usaha",
+       "menangani isu tersebut."
+      ]
+     ],
+     "kata": [
+      "banyak",
+      "berlebihan",
+      "burger",
+      "garam",
+      "goreng",
+      "jangka",
+      "kentang",
+      "kerap",
+      "kesihatan",
+      "makanan",
+      "mengandungi",
+      "meningkatkan",
+      "natrium",
+      "panjang",
+      "pengambilan",
+      "segera",
+      "sesetengah",
+      "terjejas",
+      "tinggi"
+     ]
+    },
+    {
+     "id": "T3-03-I2",
+     "tajuk": "Mengurangkan kepelbagaian nutrien",
+     "ayat": [
+      "Antara kesannya ialah mengurangkan kepelbagaian nutrien.",
+      "Hal ini demikian kerana pilihan makanan yang terhad boleh menggantikan makanan berkhasiat.",
+      "Keadaan berlaku apabila hidangan segera menggantikan makanan seimbang.",
+      "Contoh yang berkaitan ialah makan hidangan tanpa sayur atau buah secara berulang.",
+      "Kesannya, keperluan nutrien mungkin tidak dipenuhi.",
+      "Jelaslah bahawa perkara ini perlu diberikan perhatian dalam usaha menangani isu tersebut."
+     ],
+     "frasa": [
+      [
+       "Antara kesannya ialah",
+       "mengurangkan kepelbagaian",
+       "nutrien."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "pilihan makanan yang",
+       "terhad boleh",
+       "menggantikan makanan berkhasiat."
+      ],
+      [
+       "Keadaan berlaku apabila",
+       "hidangan segera",
+       "menggantikan",
+       "makanan seimbang."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "makan hidangan tanpa",
+       "sayur atau",
+       "buah secara berulang."
+      ],
+      [
+       "Kesannya,",
+       "keperluan nutrien",
+       "mungkin",
+       "tidak dipenuhi."
+      ],
+      [
+       "Jelaslah bahawa",
+       "perkara ini perlu",
+       "diberikan perhatian dalam usaha",
+       "menangani isu tersebut."
+      ]
+     ],
+     "kata": [
+      "berkhasiat",
+      "berulang",
+      "dipenuhi",
+      "hidangan",
+      "kepelbagaian",
+      "makan",
+      "makanan",
+      "menggantikan",
+      "mengurangkan",
+      "nutrien",
+      "pilihan",
+      "sayur",
+      "segera",
+      "seimbang",
+      "terhad",
+      "tidak"
+     ]
+    },
+    {
+     "id": "T3-03-I3",
+     "tajuk": "Mendorong perbelanjaan tidak terancang",
+     "ayat": [
+      "Antara kesannya ialah mendorong perbelanjaan tidak terancang.",
+      "Hal ini demikian kerana pembelian kerap boleh meningkatkan kos makan.",
+      "Kesan berlaku melalui pesanan makanan berulang.",
+      "Contoh yang berkaitan ialah memesan makanan setiap hari melalui aplikasi.",
+      "Kesannya, wang saku lebih cepat habis.",
+      "Jelaslah bahawa perkara ini perlu diberikan perhatian dalam usaha menangani isu tersebut."
+     ],
+     "frasa": [
+      [
+       "Antara kesannya ialah",
+       "mendorong perbelanjaan",
+       "tidak terancang."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "pembelian kerap",
+       "boleh meningkatkan",
+       "kos makan."
+      ],
+      [
+       "Kesan berlaku melalui",
+       "pesanan makanan",
+       "berulang."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "memesan makanan",
+       "setiap hari",
+       "melalui aplikasi."
+      ],
+      [
+       "Kesannya,",
+       "wang saku",
+       "lebih",
+       "cepat habis."
+      ],
+      [
+       "Jelaslah bahawa",
+       "perkara ini perlu",
+       "diberikan perhatian dalam usaha",
+       "menangani isu tersebut."
+      ]
+     ],
+     "kata": [
+      "aplikasi",
+      "berulang",
+      "cepat",
+      "habis",
+      "kerap",
+      "makan",
+      "makanan",
+      "memesan",
+      "mendorong",
+      "meningkatkan",
+      "pembelian",
+      "perbelanjaan",
+      "pesanan",
+      "terancang",
+      "tidak"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T3-04",
+   "topik": "Alam sekitar",
+   "tema": "alam-sekitar",
+   "subtopik": "Langkah menangani pencemaran alam sekitar",
+   "isi": [
+    {
+     "id": "T3-04-I1",
+     "tajuk": "Memperkukuh penguatkuasaan",
+     "ayat": [
+      "Antara langkah yang boleh diambil adalah dengan memperkukuh penguatkuasaan.",
+      "Hal ini demikian kerana peraturan diperlukan untuk mencegah pencemaran.",
+      "Hal ini dapat dilakukan dengan menjalankan pemantauan dan tindakan mengikut undang-undang.",
+      "Contoh yang berkaitan ialah memeriksa pelepasan sisa industri.",
+      "Kesannya, pencemar lebih bertanggungjawab.",
+      "Jelaslah bahawa memperkukuh penguatkuasaan merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara langkah yang boleh diambil adalah dengan",
+       "memperkukuh",
+       "penguatkuasaan."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "peraturan diperlukan",
+       "untuk",
+       "mencegah pencemaran."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menjalankan pemantauan",
+       "dan tindakan",
+       "mengikut undang-undang."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "memeriksa pelepasan",
+       "sisa industri."
+      ],
+      [
+       "Kesannya,",
+       "pencemar lebih",
+       "bertanggungjawab."
+      ],
+      [
+       "Jelaslah bahawa",
+       "memperkukuh penguatkuasaan merupakan",
+       "aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "bertanggungjawab",
+      "diperlukan",
+      "industri",
+      "memeriksa",
+      "memperkukuh",
+      "mencegah",
+      "menjalankan",
+      "pelepasan",
+      "pemantauan",
+      "pencemar",
+      "pencemaran",
+      "penguatkuasaan",
+      "peraturan",
+      "tindakan",
+      "undang-undang"
+     ]
+    },
+    {
+     "id": "T3-04-I2",
+     "tajuk": "Mengurangkan sisa di punca",
+     "ayat": [
+      "Antara langkah yang boleh diambil adalah dengan mengurangkan sisa di punca.",
+      "Hal ini demikian kerana pengurangan sisa mengurangkan beban pelupusan.",
+      "Hal ini dapat dilakukan dengan menggalakkan penggunaan semula dan pengasingan sisa.",
+      "Contoh yang berkaitan ialah membawa bekas makanan sendiri.",
+      "Kesannya, jumlah sisa dapat dikurangkan.",
+      "Jelaslah bahawa mengurangkan sisa di punca merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara langkah yang boleh diambil adalah dengan",
+       "mengurangkan sisa",
+       "di punca."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "pengurangan sisa",
+       "mengurangkan",
+       "beban pelupusan."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menggalakkan penggunaan",
+       "semula dan",
+       "pengasingan sisa."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "membawa bekas",
+       "makanan sendiri."
+      ],
+      [
+       "Kesannya,",
+       "jumlah sisa",
+       "dapat dikurangkan."
+      ],
+      [
+       "Jelaslah bahawa",
+       "mengurangkan sisa di",
+       "punca merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "beban",
+      "bekas",
+      "dikurangkan",
+      "jumlah",
+      "makanan",
+      "membawa",
+      "menggalakkan",
+      "mengurangkan",
+      "pelupusan",
+      "pengasingan",
+      "penggunaan",
+      "pengurangan",
+      "punca",
+      "semula"
+     ]
+    },
+    {
+     "id": "T3-04-I3",
+     "tajuk": "Meningkatkan kesedaran masyarakat",
+     "ayat": [
+      "Antara langkah yang boleh diambil adalah dengan meningkatkan kesedaran masyarakat.",
+      "Hal ini demikian kerana pengetahuan membantu perubahan tingkah laku.",
+      "Hal ini dapat dilakukan dengan melaksanakan pendidikan alam sekitar secara berterusan.",
+      "Contoh yang berkaitan ialah kempen penjagaan sungai.",
+      "Kesannya, masyarakat lebih peka terhadap kesan tindakan sendiri.",
+      "Jelaslah bahawa meningkatkan kesedaran masyarakat merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara langkah yang boleh diambil adalah dengan",
+       "meningkatkan kesedaran",
+       "masyarakat."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "pengetahuan membantu",
+       "perubahan",
+       "tingkah laku."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "melaksanakan pendidikan",
+       "alam sekitar",
+       "secara berterusan."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "kempen penjagaan",
+       "sungai."
+      ],
+      [
+       "Kesannya,",
+       "masyarakat lebih",
+       "peka terhadap kesan",
+       "tindakan sendiri."
+      ],
+      [
+       "Jelaslah bahawa",
+       "meningkatkan kesedaran masyarakat",
+       "merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "berterusan",
+      "kempen",
+      "kesedaran",
+      "masyarakat",
+      "melaksanakan",
+      "membantu",
+      "meningkatkan",
+      "pendidikan",
+      "pengetahuan",
+      "penjagaan",
+      "perubahan",
+      "sekitar",
+      "sungai",
+      "tindakan",
+      "tingkah"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T3-05",
+   "topik": "Sukan",
+   "tema": "bersukan",
+   "subtopik": "Peranan sukan dalam membentuk masyarakat yang bersatu padu",
+   "isi": [
+    {
+     "id": "T3-05-I1",
+     "tajuk": "Mewujudkan interaksi antara kaum",
+     "ayat": [
+      "Antara manfaatnya termasuklah mewujudkan interaksi antara kaum.",
+      "Hal ini demikian kerana matlamat bersama menggalakkan kerjasama.",
+      "Hal ini dapat dilakukan dengan menyertai pasukan yang pelbagai latar belakang.",
+      "Contoh yang berkaitan ialah pertandingan bola sepak komuniti.",
+      "Kesannya, hubungan merentas kaum semakin erat.",
+      "Jelaslah bahawa mewujudkan interaksi antara kaum merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara manfaatnya termasuklah",
+       "mewujudkan interaksi",
+       "antara kaum."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "matlamat bersama",
+       "menggalakkan kerjasama."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menyertai pasukan",
+       "yang pelbagai",
+       "latar belakang."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "pertandingan bola",
+       "sepak komuniti."
+      ],
+      [
+       "Kesannya,",
+       "hubungan merentas",
+       "kaum",
+       "semakin erat."
+      ],
+      [
+       "Jelaslah bahawa",
+       "mewujudkan interaksi antara",
+       "kaum merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "belakang",
+      "hubungan",
+      "interaksi",
+      "kerjasama",
+      "komuniti",
+      "latar",
+      "menggalakkan",
+      "menyertai",
+      "merentas",
+      "mewujudkan",
+      "pasukan",
+      "pertandingan",
+      "sepak"
+     ]
+    },
+    {
+     "id": "T3-05-I2",
+     "tajuk": "Memupuk sikap saling menghormati",
+     "ayat": [
+      "Antara manfaatnya termasuklah memupuk sikap saling menghormati.",
+      "Hal ini demikian kerana peraturan permainan menuntut keadilan.",
+      "Hal ini dapat dilakukan dengan mempraktikkan semangat kesukanan.",
+      "Contoh yang berkaitan ialah menerima keputusan pengadil dengan tertib.",
+      "Kesannya, sikap toleransi dapat dibina.",
+      "Jelaslah bahawa memupuk sikap saling menghormati merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara manfaatnya termasuklah",
+       "memupuk sikap",
+       "saling menghormati."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "peraturan permainan",
+       "menuntut keadilan."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "mempraktikkan semangat",
+       "kesukanan."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "menerima keputusan",
+       "pengadil",
+       "dengan tertib."
+      ],
+      [
+       "Kesannya,",
+       "sikap toleransi",
+       "dapat dibina."
+      ],
+      [
+       "Jelaslah bahawa",
+       "memupuk sikap saling",
+       "menghormati merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "dibina",
+      "keadilan",
+      "keputusan",
+      "kesukanan",
+      "mempraktikkan",
+      "memupuk",
+      "menerima",
+      "menghormati",
+      "menuntut",
+      "pengadil",
+      "peraturan",
+      "permainan",
+      "saling",
+      "semangat",
+      "sikap",
+      "tertib",
+      "toleransi"
+     ]
+    },
+    {
+     "id": "T3-05-I3",
+     "tajuk": "Membina identiti bersama",
+     "ayat": [
+      "Antara manfaatnya termasuklah membina identiti bersama.",
+      "Hal ini demikian kerana kejayaan sukan boleh menyatukan penyokong.",
+      "Hal ini dapat dilakukan dengan menyokong atlet tanpa mengira latar belakang.",
+      "Contoh yang berkaitan ialah memberi sokongan kepada kontinjen negara.",
+      "Kesannya, semangat kekitaan meningkat.",
+      "Jelaslah bahawa membina identiti bersama merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara manfaatnya termasuklah",
+       "membina identiti",
+       "bersama."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "kejayaan sukan",
+       "boleh",
+       "menyatukan penyokong."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menyokong atlet",
+       "tanpa mengira",
+       "latar belakang."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "memberi sokongan",
+       "kepada",
+       "kontinjen negara."
+      ],
+      [
+       "Kesannya,",
+       "semangat kekitaan",
+       "meningkat."
+      ],
+      [
+       "Jelaslah bahawa",
+       "membina identiti bersama",
+       "merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "atlet",
+      "belakang",
+      "identiti",
+      "kejayaan",
+      "kekitaan",
+      "kontinjen",
+      "latar",
+      "memberi",
+      "membina",
+      "mengira",
+      "menyatukan",
+      "menyokong",
+      "negara",
+      "penyokong",
+      "semangat",
+      "sokongan",
+      "sukan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T3-06",
+   "topik": "Kejiranan",
+   "tema": "kejiranan",
+   "subtopik": "Punca kelunturan semangat kejiranan dalam masyarakat",
+   "isi": [
+    {
+     "id": "T3-06-I1",
+     "tajuk": "Kekangan masa",
+     "ayat": [
+      "Antara puncanya ialah kekangan masa.",
+      "Hal ini demikian kerana jadual kerja yang padat mengehadkan interaksi.",
+      "Keadaan berlaku apabila penduduk jarang berada di rumah.",
+      "Contoh yang berkaitan ialah kerja syif yang berbeza.",
+      "Kesannya, peluang berkenalan semakin berkurang.",
+      "Jelaslah bahawa perkara ini perlu diberikan perhatian dalam usaha menangani isu tersebut."
+     ],
+     "frasa": [
+      [
+       "Antara puncanya ialah",
+       "kekangan",
+       "masa."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "jadual kerja",
+       "yang padat",
+       "mengehadkan interaksi."
+      ],
+      [
+       "Keadaan berlaku apabila",
+       "penduduk jarang",
+       "berada",
+       "di rumah."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "kerja syif",
+       "yang berbeza."
+      ],
+      [
+       "Kesannya,",
+       "peluang berkenalan",
+       "semakin berkurang."
+      ],
+      [
+       "Jelaslah bahawa",
+       "perkara ini perlu",
+       "diberikan perhatian dalam usaha",
+       "menangani isu tersebut."
+      ]
+     ],
+     "kata": [
+      "berada",
+      "berbeza",
+      "berkenalan",
+      "berkurang",
+      "interaksi",
+      "jadual",
+      "jarang",
+      "kekangan",
+      "kerja",
+      "mengehadkan",
+      "padat",
+      "peluang",
+      "penduduk",
+      "rumah"
+     ]
+    },
+    {
+     "id": "T3-06-I2",
+     "tajuk": "Penggunaan teknologi secara berlebihan",
+     "ayat": [
+      "Antara puncanya ialah penggunaan teknologi secara berlebihan.",
+      "Hal ini demikian kerana tumpuan kepada skrin boleh menggantikan interaksi bersemuka.",
+      "Keadaan berlaku apabila masa lapang dihabiskan bersendirian.",
+      "Contoh yang berkaitan ialah bermain permainan digital sepanjang hujung minggu.",
+      "Kesannya, hubungan kejiranan menjadi renggang.",
+      "Jelaslah bahawa perkara ini perlu diberikan perhatian dalam usaha menangani isu tersebut."
+     ],
+     "frasa": [
+      [
+       "Antara puncanya ialah",
+       "penggunaan teknologi",
+       "secara berlebihan."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "tumpuan kepada",
+       "skrin boleh menggantikan",
+       "interaksi bersemuka."
+      ],
+      [
+       "Keadaan berlaku apabila",
+       "masa lapang",
+       "dihabiskan bersendirian."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "bermain permainan",
+       "digital sepanjang",
+       "hujung minggu."
+      ],
+      [
+       "Kesannya,",
+       "hubungan kejiranan",
+       "menjadi renggang."
+      ],
+      [
+       "Jelaslah bahawa",
+       "perkara ini perlu",
+       "diberikan perhatian dalam usaha",
+       "menangani isu tersebut."
+      ]
+     ],
+     "kata": [
+      "berlebihan",
+      "bermain",
+      "bersemuka",
+      "bersendirian",
+      "digital",
+      "dihabiskan",
+      "hubungan",
+      "hujung",
+      "interaksi",
+      "kejiranan",
+      "lapang",
+      "menggantikan",
+      "minggu",
+      "penggunaan",
+      "permainan",
+      "renggang",
+      "sepanjang",
+      "skrin",
+      "teknologi",
+      "tumpuan"
+     ]
+    },
+    {
+     "id": "T3-06-I3",
+     "tajuk": "Kurangnya aktiviti komuniti",
+     "ayat": [
+      "Antara puncanya ialah kurangnya aktiviti komuniti.",
+      "Hal ini demikian kerana tanpa ruang pertemuan penduduk sukar membina kepercayaan.",
+      "Keadaan berlaku apabila program bersama tidak dianjurkan.",
+      "Contoh yang berkaitan ialah tiada gotong-royong berkala.",
+      "Kesannya, semangat kerjasama semakin lemah.",
+      "Jelaslah bahawa perkara ini perlu diberikan perhatian dalam usaha menangani isu tersebut."
+     ],
+     "frasa": [
+      [
+       "Antara puncanya ialah",
+       "kurangnya aktiviti",
+       "komuniti."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "tanpa ruang",
+       "pertemuan penduduk sukar",
+       "membina kepercayaan."
+      ],
+      [
+       "Keadaan berlaku apabila",
+       "program bersama",
+       "tidak dianjurkan."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "tiada gotong-royong",
+       "berkala."
+      ],
+      [
+       "Kesannya,",
+       "semangat kerjasama",
+       "semakin lemah."
+      ],
+      [
+       "Jelaslah bahawa",
+       "perkara ini perlu",
+       "diberikan perhatian dalam usaha",
+       "menangani isu tersebut."
+      ]
+     ],
+     "kata": [
+      "aktiviti",
+      "berkala",
+      "dianjurkan",
+      "gotong-royong",
+      "kepercayaan",
+      "kerjasama",
+      "komuniti",
+      "kurangnya",
+      "lemah",
+      "membina",
+      "penduduk",
+      "pertemuan",
+      "program",
+      "ruang",
+      "semangat",
+      "sukar",
+      "tiada",
+      "tidak"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T3-07",
+   "topik": "Teknologi",
+   "tema": "teknologi",
+   "subtopik": "Implikasi kecerdasan buatan terhadap pendidikan",
+   "isi": [
+    {
+     "id": "T3-07-I1",
+     "tajuk": "Memperluas sokongan pembelajaran",
+     "ayat": [
+      "Antara kesannya ialah memperluas sokongan pembelajaran.",
+      "Hal ini demikian kerana aI boleh menyediakan penerangan mengikut keperluan.",
+      "Hal ini dapat dilakukan dengan memanfaatkan AI dengan semakan guru.",
+      "Contoh yang berkaitan ialah meminta contoh tambahan bagi konsep sukar.",
+      "Kesannya, murid mendapat sokongan pembelajaran yang lebih fleksibel.",
+      "Jelaslah bahawa perkara ini perlu diberikan perhatian dalam usaha menangani isu tersebut."
+     ],
+     "frasa": [
+      [
+       "Antara kesannya ialah",
+       "memperluas sokongan",
+       "pembelajaran."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "aI boleh",
+       "menyediakan penerangan",
+       "mengikut keperluan."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "memanfaatkan AI",
+       "dengan",
+       "semakan guru."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "meminta contoh",
+       "tambahan bagi",
+       "konsep sukar."
+      ],
+      [
+       "Kesannya,",
+       "murid mendapat",
+       "sokongan pembelajaran yang",
+       "lebih fleksibel."
+      ],
+      [
+       "Jelaslah bahawa",
+       "perkara ini perlu",
+       "diberikan perhatian dalam usaha",
+       "menangani isu tersebut."
+      ]
+     ],
+     "kata": [
+      "fleksibel",
+      "konsep",
+      "memanfaatkan",
+      "meminta",
+      "memperluas",
+      "mendapat",
+      "menyediakan",
+      "pembelajaran",
+      "penerangan",
+      "semakan",
+      "sokongan",
+      "sukar",
+      "tambahan"
+     ]
+    },
+    {
+     "id": "T3-07-I2",
+     "tajuk": "Menimbulkan risiko kebergantungan",
+     "ayat": [
+      "Antara kesannya ialah menimbulkan risiko kebergantungan.",
+      "Hal ini demikian kerana jawapan segera boleh mengurangkan usaha berfikir.",
+      "Risiko timbul apabila murid menyalin tanpa memahami.",
+      "Contoh yang berkaitan ialah menyerahkan karangan AI sebagai hasil sendiri.",
+      "Kesannya, kemahiran menulis mungkin tidak berkembang.",
+      "Jelaslah bahawa perkara ini perlu diberikan perhatian dalam usaha menangani isu tersebut."
+     ],
+     "frasa": [
+      [
+       "Antara kesannya ialah",
+       "menimbulkan risiko",
+       "kebergantungan."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "jawapan segera",
+       "boleh mengurangkan",
+       "usaha berfikir."
+      ],
+      [
+       "Risiko timbul apabila",
+       "murid menyalin",
+       "tanpa memahami."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "menyerahkan karangan",
+       "AI sebagai",
+       "hasil sendiri."
+      ],
+      [
+       "Kesannya,",
+       "kemahiran menulis",
+       "mungkin",
+       "tidak berkembang."
+      ],
+      [
+       "Jelaslah bahawa",
+       "perkara ini perlu",
+       "diberikan perhatian dalam usaha",
+       "menangani isu tersebut."
+      ]
+     ],
+     "kata": [
+      "berfikir",
+      "berkembang",
+      "hasil",
+      "jawapan",
+      "karangan",
+      "kebergantungan",
+      "kemahiran",
+      "memahami",
+      "mengurangkan",
+      "menimbulkan",
+      "menulis",
+      "menyalin",
+      "menyerahkan",
+      "sebagai",
+      "segera",
+      "tidak"
+     ]
+    },
+    {
+     "id": "T3-07-I3",
+     "tajuk": "Meningkatkan keperluan literasi digital",
+     "ayat": [
+      "Antara kesannya ialah meningkatkan keperluan literasi digital.",
+      "Hal ini demikian kerana maklumat AI tidak semestinya tepat.",
+      "Hal ini dapat dilakukan dengan menyemak fakta dan sumber sebelum menggunakan jawapan.",
+      "Contoh yang berkaitan ialah membandingkan jawapan AI dengan buku teks.",
+      "Kesannya, murid lebih kritis terhadap maklumat.",
+      "Jelaslah bahawa perkara ini perlu diberikan perhatian dalam usaha menangani isu tersebut."
+     ],
+     "frasa": [
+      [
+       "Antara kesannya ialah",
+       "meningkatkan keperluan",
+       "literasi digital."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "maklumat AI",
+       "tidak",
+       "semestinya tepat."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menyemak fakta",
+       "dan sumber sebelum",
+       "menggunakan jawapan."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "membandingkan jawapan",
+       "AI dengan",
+       "buku teks."
+      ],
+      [
+       "Kesannya,",
+       "murid lebih",
+       "kritis",
+       "terhadap maklumat."
+      ],
+      [
+       "Jelaslah bahawa",
+       "perkara ini perlu",
+       "diberikan perhatian dalam usaha",
+       "menangani isu tersebut."
+      ]
+     ],
+     "kata": [
+      "digital",
+      "fakta",
+      "jawapan",
+      "kritis",
+      "literasi",
+      "maklumat",
+      "membandingkan",
+      "menggunakan",
+      "meningkatkan",
+      "menyemak",
+      "semestinya",
+      "sumber",
+      "tepat",
+      "tidak"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T3-08",
+   "topik": "Buli",
+   "tema": "anti-buli",
+   "subtopik": "Peranan pelbagai pihak dalam menangani gejala buli",
+   "isi": [
+    {
+     "id": "T3-08-I1",
+     "tajuk": "Sekolah menyediakan saluran aduan selamat",
+     "ayat": [
+      "Sekolah menyediakan saluran aduan selamat.",
+      "Hal ini demikian kerana mangsa mungkin takut melaporkan kejadian.",
+      "Hal ini dapat dilakukan dengan menetapkan prosedur sulit dan tindakan susulan.",
+      "Contoh yang berkaitan ialah menyediakan akses kepada guru kaunseling.",
+      "Kesannya, kejadian dapat ditangani lebih awal.",
+      "Jelaslah bahawa peranan ini penting untuk mencapai matlamat tersebut."
+     ],
+     "frasa": [
+      [
+       "Sekolah menyediakan",
+       "saluran aduan selamat."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "mangsa mungkin",
+       "takut",
+       "melaporkan kejadian."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menetapkan prosedur",
+       "sulit dan",
+       "tindakan susulan."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "menyediakan akses",
+       "kepada",
+       "guru kaunseling."
+      ],
+      [
+       "Kesannya,",
+       "kejadian dapat",
+       "ditangani",
+       "lebih awal."
+      ],
+      [
+       "Jelaslah bahawa",
+       "peranan ini",
+       "penting untuk mencapai",
+       "matlamat tersebut."
+      ]
+     ],
+     "kata": [
+      "aduan",
+      "akses",
+      "ditangani",
+      "kaunseling",
+      "kejadian",
+      "mangsa",
+      "melaporkan",
+      "menetapkan",
+      "menyediakan",
+      "prosedur",
+      "saluran",
+      "sekolah",
+      "selamat",
+      "sulit",
+      "susulan",
+      "takut",
+      "tindakan"
+     ]
+    },
+    {
+     "id": "T3-08-I2",
+     "tajuk": "Ibu bapa memberikan sokongan kepada anak",
+     "ayat": [
+      "Ibu bapa memberikan sokongan kepada anak.",
+      "Hal ini demikian kerana perubahan tingkah laku mungkin menandakan masalah.",
+      "Hal ini dapat dilakukan dengan mendengar tanpa menyalahkan dan berhubung dengan sekolah.",
+      "Contoh yang berkaitan ialah berbincang apabila anak takut hadir ke sekolah.",
+      "Kesannya, anak mendapat perlindungan dan sokongan.",
+      "Jelaslah bahawa peranan ini penting untuk mencapai matlamat tersebut."
+     ],
+     "frasa": [
+      [
+       "Ibu bapa",
+       "memberikan sokongan",
+       "kepada anak."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "perubahan tingkah",
+       "laku mungkin",
+       "menandakan masalah."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "mendengar tanpa",
+       "menyalahkan dan berhubung",
+       "dengan sekolah."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "berbincang apabila",
+       "anak takut hadir",
+       "ke sekolah."
+      ],
+      [
+       "Kesannya,",
+       "anak mendapat",
+       "perlindungan",
+       "dan sokongan."
+      ],
+      [
+       "Jelaslah bahawa",
+       "peranan ini",
+       "penting untuk mencapai",
+       "matlamat tersebut."
+      ]
+     ],
+     "kata": [
+      "berbincang",
+      "berhubung",
+      "masalah",
+      "memberikan",
+      "menandakan",
+      "mendapat",
+      "mendengar",
+      "menyalahkan",
+      "perlindungan",
+      "perubahan",
+      "sekolah",
+      "sokongan",
+      "takut",
+      "tingkah"
+     ]
+    },
+    {
+     "id": "T3-08-I3",
+     "tajuk": "Rakan sebaya membantu menghentikan budaya buli",
+     "ayat": [
+      "Rakan sebaya membantu menghentikan budaya buli.",
+      "Hal ini demikian kerana sokongan penonton boleh menguatkan pembuli.",
+      "Hal ini dapat dilakukan dengan enggan menyebarkan ejekan dan melaporkan kejadian.",
+      "Contoh yang berkaitan ialah tidak berkongsi video penghinaan.",
+      "Kesannya, persekitaran sosial menjadi lebih selamat.",
+      "Jelaslah bahawa peranan ini penting untuk mencapai matlamat tersebut."
+     ],
+     "frasa": [
+      [
+       "Rakan sebaya",
+       "membantu menghentikan",
+       "budaya buli."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "sokongan penonton",
+       "boleh",
+       "menguatkan pembuli."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "enggan menyebarkan",
+       "ejekan dan",
+       "melaporkan kejadian."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "tidak berkongsi",
+       "video penghinaan."
+      ],
+      [
+       "Kesannya,",
+       "persekitaran sosial",
+       "menjadi",
+       "lebih selamat."
+      ],
+      [
+       "Jelaslah bahawa",
+       "peranan ini",
+       "penting untuk mencapai",
+       "matlamat tersebut."
+      ]
+     ],
+     "kata": [
+      "berkongsi",
+      "budaya",
+      "ejekan",
+      "enggan",
+      "kejadian",
+      "melaporkan",
+      "membantu",
+      "menghentikan",
+      "menguatkan",
+      "menyebarkan",
+      "pembuli",
+      "penghinaan",
+      "penonton",
+      "persekitaran",
+      "rakan",
+      "sebaya",
+      "selamat",
+      "sokongan",
+      "sosial",
+      "tidak",
+      "video"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T3-09",
+   "topik": "Kewangan",
+   "tema": "menabung",
+   "subtopik": "Kepentingan literasi kewangan dalam kalangan remaja",
+   "isi": [
+    {
+     "id": "T3-09-I1",
+     "tajuk": "Membantu membuat keputusan perbelanjaan",
+     "ayat": [
+      "Antara manfaatnya termasuklah membantu membuat keputusan perbelanjaan.",
+      "Hal ini demikian kerana pengetahuan kewangan membantu menilai pilihan.",
+      "Hal ini dapat dilakukan dengan membandingkan harga dan keperluan.",
+      "Contoh yang berkaitan ialah menilai kos sebelum membeli peranti.",
+      "Kesannya, pembaziran dapat dikurangkan.",
+      "Jelaslah bahawa membantu membuat keputusan perbelanjaan merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara manfaatnya termasuklah",
+       "membantu membuat",
+       "keputusan perbelanjaan."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "pengetahuan kewangan",
+       "membantu",
+       "menilai pilihan."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "membandingkan harga",
+       "dan keperluan."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "menilai kos",
+       "sebelum",
+       "membeli peranti."
+      ],
+      [
+       "Kesannya,",
+       "pembaziran dapat",
+       "dikurangkan."
+      ],
+      [
+       "Jelaslah bahawa",
+       "membantu membuat keputusan",
+       "perbelanjaan merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "dikurangkan",
+      "harga",
+      "keputusan",
+      "kewangan",
+      "membandingkan",
+      "membantu",
+      "membeli",
+      "membuat",
+      "menilai",
+      "pembaziran",
+      "pengetahuan",
+      "peranti",
+      "perbelanjaan",
+      "pilihan"
+     ]
+    },
+    {
+     "id": "T3-09-I2",
+     "tajuk": "Mengurangkan risiko penipuan kewangan",
+     "ayat": [
+      "Antara manfaatnya termasuklah mengurangkan risiko penipuan kewangan.",
+      "Hal ini demikian kerana remaja terdedah kepada tawaran yang mengelirukan.",
+      "Hal ini dapat dilakukan dengan menyemak kesahihan tawaran dan menjaga maklumat peribadi.",
+      "Contoh yang berkaitan ialah mengelakkan skim pulangan tidak munasabah.",
+      "Kesannya, risiko kerugian dapat dikurangkan.",
+      "Jelaslah bahawa mengurangkan risiko penipuan kewangan merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara manfaatnya termasuklah",
+       "mengurangkan risiko",
+       "penipuan kewangan."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "remaja terdedah",
+       "kepada tawaran",
+       "yang mengelirukan."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menyemak kesahihan",
+       "tawaran dan menjaga",
+       "maklumat peribadi."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "mengelakkan skim",
+       "pulangan",
+       "tidak munasabah."
+      ],
+      [
+       "Kesannya,",
+       "risiko kerugian",
+       "dapat dikurangkan."
+      ],
+      [
+       "Jelaslah bahawa",
+       "mengurangkan risiko penipuan",
+       "kewangan merupakan aspek penting",
+       "dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "dikurangkan",
+      "kerugian",
+      "kesahihan",
+      "kewangan",
+      "maklumat",
+      "mengelakkan",
+      "mengelirukan",
+      "mengurangkan",
+      "menjaga",
+      "menyemak",
+      "munasabah",
+      "penipuan",
+      "peribadi",
+      "pulangan",
+      "remaja",
+      "tawaran",
+      "terdedah",
+      "tidak"
+     ]
+    },
+    {
+     "id": "T3-09-I3",
+     "tajuk": "Membina persediaan kewangan masa hadapan",
+     "ayat": [
+      "Antara manfaatnya termasuklah membina persediaan kewangan masa hadapan.",
+      "Hal ini demikian kerana tabiat awal mempengaruhi pengurusan wang dewasa.",
+      "Hal ini dapat dilakukan dengan menetapkan matlamat dan menyimpan mengikut kemampuan.",
+      "Contoh yang berkaitan ialah menyediakan tabung pendidikan.",
+      "Kesannya, remaja lebih bersedia menghadapi keperluan masa depan.",
+      "Jelaslah bahawa membina persediaan kewangan masa hadapan merupakan aspek penting dalam konteks ini."
+     ],
+     "frasa": [
+      [
+       "Antara manfaatnya termasuklah",
+       "membina persediaan",
+       "kewangan",
+       "masa hadapan."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "tabiat awal",
+       "mempengaruhi pengurusan",
+       "wang dewasa."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "menetapkan matlamat",
+       "dan menyimpan",
+       "mengikut kemampuan."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "menyediakan tabung",
+       "pendidikan."
+      ],
+      [
+       "Kesannya,",
+       "remaja lebih",
+       "bersedia menghadapi keperluan",
+       "masa depan."
+      ],
+      [
+       "Jelaslah bahawa",
+       "membina persediaan kewangan masa",
+       "hadapan merupakan aspek",
+       "penting dalam konteks ini."
+      ]
+     ],
+     "kata": [
+      "bersedia",
+      "depan",
+      "dewasa",
+      "hadapan",
+      "kemampuan",
+      "kewangan",
+      "membina",
+      "mempengaruhi",
+      "menetapkan",
+      "menghadapi",
+      "menyediakan",
+      "menyimpan",
+      "pendidikan",
+      "pengurusan",
+      "persediaan",
+      "remaja",
+      "tabiat",
+      "tabung"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T3-10",
+   "topik": "Keluarga",
+   "tema": "menghormati-ibu-bapa",
+   "subtopik": "Peranan keluarga dalam membentuk sahsiah remaja",
+   "isi": [
+    {
+     "id": "T3-10-I1",
+     "tajuk": "Menjadi teladan nilai murni",
+     "ayat": [
+      "Menjadi teladan nilai murni.",
+      "Hal ini demikian kerana remaja memerhatikan tingkah laku ahli keluarga.",
+      "Hal ini dapat dilakukan dengan mengamalkan kejujuran dan tanggungjawab secara konsisten.",
+      "Contoh yang berkaitan ialah ibu bapa mengakui kesilapan sendiri.",
+      "Kesannya, remaja belajar bertindak secara berintegriti.",
+      "Jelaslah bahawa peranan ini penting untuk mencapai matlamat tersebut."
+     ],
+     "frasa": [
+      [
+       "Menjadi teladan",
+       "nilai murni."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "remaja memerhatikan",
+       "tingkah laku",
+       "ahli keluarga."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "mengamalkan kejujuran",
+       "dan tanggungjawab",
+       "secara konsisten."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "ibu bapa",
+       "mengakui",
+       "kesilapan sendiri."
+      ],
+      [
+       "Kesannya,",
+       "remaja belajar",
+       "bertindak",
+       "secara berintegriti."
+      ],
+      [
+       "Jelaslah bahawa",
+       "peranan ini",
+       "penting untuk mencapai",
+       "matlamat tersebut."
+      ]
+     ],
+     "kata": [
+      "belajar",
+      "berintegriti",
+      "bertindak",
+      "kejujuran",
+      "keluarga",
+      "kesilapan",
+      "konsisten",
+      "memerhatikan",
+      "mengakui",
+      "mengamalkan",
+      "murni",
+      "nilai",
+      "remaja",
+      "tanggungjawab",
+      "teladan",
+      "tingkah"
+     ]
+    },
+    {
+     "id": "T3-10-I2",
+     "tajuk": "Mewujudkan komunikasi yang terbuka",
+     "ayat": [
+      "Mewujudkan komunikasi yang terbuka.",
+      "Hal ini demikian kerana dialog membantu remaja memahami akibat tindakan.",
+      "Hal ini dapat dilakukan dengan berbincang dengan empati dan menetapkan batas yang jelas.",
+      "Contoh yang berkaitan ialah berbincang tentang etika media sosial.",
+      "Kesannya, remaja lebih mampu membuat keputusan bertanggungjawab.",
+      "Jelaslah bahawa peranan ini penting untuk mencapai matlamat tersebut."
+     ],
+     "frasa": [
+      [
+       "Mewujudkan komunikasi",
+       "yang terbuka."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "dialog membantu",
+       "remaja memahami",
+       "akibat tindakan."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "berbincang dengan empati",
+       "dan menetapkan",
+       "batas yang jelas."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "berbincang tentang",
+       "etika",
+       "media sosial."
+      ],
+      [
+       "Kesannya,",
+       "remaja lebih",
+       "mampu membuat",
+       "keputusan bertanggungjawab."
+      ],
+      [
+       "Jelaslah bahawa",
+       "peranan ini",
+       "penting untuk mencapai",
+       "matlamat tersebut."
+      ]
+     ],
+     "kata": [
+      "akibat",
+      "batas",
+      "berbincang",
+      "bertanggungjawab",
+      "dialog",
+      "empati",
+      "etika",
+      "jelas",
+      "keputusan",
+      "komunikasi",
+      "mampu",
+      "media",
+      "memahami",
+      "membantu",
+      "membuat",
+      "menetapkan",
+      "mewujudkan",
+      "remaja",
+      "sosial",
+      "terbuka",
+      "tindakan"
+     ]
+    },
+    {
+     "id": "T3-10-I3",
+     "tajuk": "Memberikan bimbingan dan sokongan",
+     "ayat": [
+      "Memberikan bimbingan dan sokongan.",
+      "Hal ini demikian kerana remaja memerlukan ruang membina keyakinan.",
+      "Hal ini dapat dilakukan dengan memberikan galakan serta teguran yang membina.",
+      "Contoh yang berkaitan ialah membantu remaja merancang penyelesaian konflik.",
+      "Kesannya, remaja membina kematangan emosi.",
+      "Jelaslah bahawa peranan ini penting untuk mencapai matlamat tersebut."
+     ],
+     "frasa": [
+      [
+       "Memberikan bimbingan",
+       "dan sokongan."
+      ],
+      [
+       "Hal ini demikian kerana",
+       "remaja memerlukan",
+       "ruang",
+       "membina keyakinan."
+      ],
+      [
+       "Hal ini dapat dilakukan dengan",
+       "memberikan galakan",
+       "serta teguran",
+       "yang membina."
+      ],
+      [
+       "Contoh yang berkaitan ialah",
+       "membantu remaja",
+       "merancang",
+       "penyelesaian konflik."
+      ],
+      [
+       "Kesannya,",
+       "remaja membina",
+       "kematangan emosi."
+      ],
+      [
+       "Jelaslah bahawa",
+       "peranan ini",
+       "penting untuk mencapai",
+       "matlamat tersebut."
+      ]
+     ],
+     "kata": [
+      "bimbingan",
+      "emosi",
+      "galakan",
+      "kematangan",
+      "keyakinan",
+      "konflik",
+      "membantu",
+      "memberikan",
+      "membina",
+      "memerlukan",
+      "merancang",
+      "penyelesaian",
+      "remaja",
+      "ruang",
+      "serta",
+      "sokongan",
+      "teguran"
+     ]
+    }
+   ]
+  }
+ ]
+}

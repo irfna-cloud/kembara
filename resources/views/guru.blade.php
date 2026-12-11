@@ -182,23 +182,25 @@
 
     <h2>Game 1 · Kemajuan pemain</h2>
     <div class="gulung"><table>
-        <tr><th>Nama</th><th>Watak</th><th>Tema</th><th>Misi</th><th>Syiling</th><th>Markah akhir</th><th>Sijil</th><th>Dikemas kini</th></tr>
+        <tr><th>Nama</th><th>Watak</th><th>Tema</th><th>Isi (ID)</th><th>Misi</th><th>Markah komponen</th><th>Syiling</th><th>Markah akhir</th><th>Sijil</th><th>Dikemas kini</th></tr>
         @forelse ($pemain as $p)
             <tr>
                 <td>{{ $p['nama'] }}</td>
                 <td>{{ ucfirst($p['watak']) }}</td>
                 <td>{{ $p['tema'] }}</td>
+                <td>{{ $p['isi'] ?? '—' }}</td>
                 <td>{{ $p['selesai'] }}/{{ $misi->count() }}</td>
+                <td title="Cubaan pertama betul / markah akhir (1 markah setiap komponen)">{{ $p['isi'] ? ($p['markah_pertama'].' → '.($p['markah_isi'] ?? '…').'/6') : '—' }}</td>
                 <td>{{ $p['syiling'] }}</td>
                 <td>{{ $p['markah_akhir'] ?? '—' }}</td>
                 <td>{{ $p['sijil'] ? 'Ya' : '—' }}</td>
                 <td>{{ $p['dikemas']?->format('d/m/Y H:i') }}</td>
             </tr>
             @if ($p['manuskrip'])
-                <tr class="baris-manuskrip"><td colspan="8"><details><summary>Manuskrip {{ $p['nama'] }} (untuk semakan bersama)</summary><p>{{ $p['manuskrip'] }}</p></details></td></tr>
+                <tr class="baris-manuskrip"><td colspan="10"><details><summary>Manuskrip {{ $p['nama'] }} (untuk semakan bersama)</summary><p>{{ $p['manuskrip'] }}</p></details></td></tr>
             @endif
         @empty
-            <tr><td colspan="8" class="kosong">Belum ada pemain.</td></tr>
+            <tr><td colspan="10" class="kosong">Belum ada pemain.</td></tr>
         @endforelse
     </table></div>
 

@@ -33,6 +33,10 @@ class GuruController extends Controller
             'nama' => $p->nama,
             'watak' => $p->watak,
             'tema' => $p->tema,
+            // Bank Kandungan: ID isi (T1-01-I1) dan markah 1 setiap komponen
+            'isi' => $p->kemajuan['isiId'] ?? null,
+            'markah_isi' => ($id = $p->kemajuan['isiId'] ?? null) ? ($p->kemajuan['rekodIsi'][$id]['akhir'] ?? null) : null,
+            'markah_pertama' => ($p->kemajuan['isiId'] ?? null) ? collect($p->kemajuan['misi'] ?? [])->where('pertama', true)->count() : null,
             'syiling' => $p->syiling,
             'selesai' => collect($p->kemajuan['misi'] ?? [])->where('selesai', true)->count(),
             'markah_akhir' => $p->markah_akhir,

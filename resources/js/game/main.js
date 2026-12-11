@@ -5,6 +5,7 @@ import { bunyi, kemaskini as kemaskiniAudio } from './audio.js';
 import * as S from './store.js';
 import { semakOffline, semakanAkhirOffline } from './evaluator.js';
 import { WARNA_PERMATA, WATAK, idWatak } from './builders.js';
+import { TINGKATAN, KOMPONEN, topikTingkatan, cariIsi, terapIsi, labelTingkatan } from './kandungan.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -55,7 +56,7 @@ function hud(papar) {
             <img class="hud-avatar" src="/images/watak/${idWatak(d.watak)}.webp" alt="">
             <div>
                 <div class="hud-nama">${esc(d.nama)} <span>${WATAK[idWatak(d.watak)].nama}</span></div>
-                <div class="hud-tema">${esc(bank?.nama ?? '')}</div>
+                <div class="hud-tema">${esc(bank?.kandungan ? `${bank.kandungan.id} · ${bank.kandungan.isi.tajuk}` : bank?.nama ?? '')}</div>
             </div>
         </div>
         <div class="hud-permata">
@@ -131,7 +132,7 @@ function modalCara() {
         <h2>Cara Bermain</h2>
         <ol class="senarai">
             <li>Masukkan nama dan pilih watak <b>Pahlawan</b> atau <b>Srikandi</b>.</li>
-            <li>Pilih tema karangan. Penjaga khazanah akan memberi misi.</li>
+            <li>Pilih tingkatan, topik dan isi karangan. Penjaga khazanah akan memberi misi.</li>
             <li>Buka peta dan masuk ke lokasi yang terbuka.</li>
             <li>Bergerak dengan <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> atau joystick. <kbd>Shift</kbd> untuk lari, <kbd>Space</kbd> untuk lompat, <kbd>E</kbd> untuk interaksi. Seret skrin untuk pusing kamera.</li>
             <li>Hampiri peti bercahaya: cari kata kunci, susun frasa, kemudian bina ayat sendiri.</li>
@@ -180,7 +181,7 @@ async function skrinWatak() {
     tunjuk(`
         <div class="pentas-watak"><img id="potret-besar" alt=""></div>
         <div class="panel panel-kanan panel-watak">
-            <div class="langkah">Langkah 1 / 2</div>
+            <div class="langkah">Langkah 1 / 3</div>
             <h2>Siapakah anda, wahai pengembara?</h2>
             ${htmlPilihMurid(senarai, { muridId: d.murid_id ?? null, nama: d.nama })}
             <div class="pilih-watak">
@@ -226,13 +227,48 @@ async function skrinWatak() {
     };
 }
 
-function skrinTema() {
+// Aliran Bank Kandungan: pilih tingkatan -> pilih topik (subtopik ikut tingkatan) -> pilih isi
+function skrinTema(tingkatan = D().tingkatan || 'T1') {
+    const senarai = topikTingkatan(tingkatan);
     tunjuk(`
         <div class="panel panel-lebar">
-            <div class="langkah">Langkah 2 / 2</div>
-            <h2>Pilih tema karangan</h2>
+            <div class="langkah">Langkah 2 / 3</div>
+            <h2>Pilih tingkatan dan topik</h2>
+            <div class="pilih-tingkatan" role="tablist">
+                ${TINGKATAN.map((t) => `<button class="btn-tingkatan ${t === tingkatan ? 'aktif' : ''}" data-tk="${t}">${labelTingkatan(t)}</button>`).join('')}
+            </div>
             <div class="grid-tema">
-                ${cfg.tema.map((t) => `<button class="kad-tema" data-t="${t.slug}"><b>${esc(t.nama)}</b><span>${esc(t.tajuk)}</span></button>`).join('')}
+                ${senarai.map((t) => `<button class="kad-tema" data-t="${t.id}"><small>${esc(t.id)} · ${esc(t.topik)}</small><b>${esc(t.subtopik)}</b><span>3 isi · 18 markah</span></button>`).join('')}
+            </div>
+            <div class="baris-butang lekat">
+                <button class="btn" data-bunyi data-k="kembali">Kembali</button>
+                <button class="btn utama" data-bunyi data-k="mula" disabled>Seterusnya</button>
+            </div>
+        </div>`, 'tengah gulung');
+    let pilihan = null;
+    $$('.btn-tingkatan').forEach((b) => (b.onclick = () => { bunyi.klik(); D().tingkatan = b.dataset.tk; skrinTema(b.dataset.tk); }));
+    $$('.kad-tema').forEach((b) => (b.onclick = () => {
+        bunyi.klik();
+        pilihan = senarai.find((t) => t.id === b.dataset.t);
+        $$('.kad-tema').forEach((x) => x.classList.toggle('aktif', x === b));
+        $('[data-k=mula]').disabled = false;
+    }));
+    $('[data-k=kembali]').onclick = skrinWatak;
+    $('[data-k=mula]').onclick = () => skrinIsi(tingkatan, pilihan);
+}
+
+function skrinIsi(tingkatan, topik) {
+    const rekod = D().rekodIsi || {};
+    tunjuk(`
+        <div class="panel panel-lebar">
+            <div class="langkah">Langkah 3 / 3 · ${labelTingkatan(tingkatan)} · ${esc(topik.id)}</div>
+            <h2>${esc(topik.subtopik)}</h2>
+            <p>Arahan: Bina tiga perenggan isi berdasarkan tajuk <b>"${esc(topik.subtopik)}"</b> menggunakan teknik KEMBARA. Pilih satu isi untuk dikembarakan.</p>
+            <div class="grid-tema grid-isi">
+                ${topik.isi.map((x, n) => {
+                    const r = rekod[x.id];
+                    return `<button class="kad-tema" data-i="${x.id}"><small>${esc(x.id)}</small><b>Isi ${n + 1}: ${esc(x.tajuk)}</b><span>${r ? `Selesai ✓ · ${r.akhir}/6 markah` : '6 checkpoint · 6 markah'}</span></button>`;
+                }).join('')}
             </div>
             <p class="ralat" id="ralat"></p>
             <div class="baris-butang lekat">
@@ -240,29 +276,34 @@ function skrinTema() {
                 <button class="btn utama" data-bunyi data-k="mula" disabled>Mulakan Pengembaraan</button>
             </div>
         </div>`, 'tengah gulung');
-    let pilihan = null;
+    let isiId = null;
     $$('.kad-tema').forEach((b) => (b.onclick = () => {
         bunyi.klik();
-        pilihan = b.dataset.t;
+        isiId = b.dataset.i;
         $$('.kad-tema').forEach((x) => x.classList.toggle('aktif', x === b));
         $('[data-k=mula]').disabled = false;
     }));
-    $('[data-k=kembali]').onclick = skrinWatak;
-    $('[data-k=mula]').onclick = async (e) => {
-        e.target.disabled = true;
-        e.target.textContent = 'Memuatkan bank soalan…';
-        bank = await api.bank(pilihan);
-        if (!bank) {
+    $('[data-k=kembali]').onclick = () => skrinTema(tingkatan);
+    $('[data-k=mula]').onclick = (e) => mulaIsi(isiId, e.target);
+}
+
+async function mulaIsi(isiId, btn = null) {
+    const c = cariIsi(isiId);
+    if (btn) { btn.disabled = true; btn.textContent = 'Memuatkan bank soalan…'; }
+    const asas = await api.bank(c.topik.tema);
+    if (!asas) {
+        if (btn) {
             $('#ralat').textContent = 'Bank soalan tidak dapat dimuatkan. Semak sambungan internet.';
-            e.target.disabled = false;
-            e.target.textContent = 'Mulakan Pengembaraan';
-            return;
-        }
-        const { nama, watak, murid_id } = D();
-        const token = await api.cipta(nama, watak, pilihan, murid_id ?? null);
-        S.reset({ nama, watak, murid_id: murid_id ?? null, tema: pilihan, token });
-        skrinPenjaga();
-    };
+            btn.disabled = false;
+            btn.textContent = 'Mulakan Pengembaraan';
+        } else toast('Bank soalan tidak dapat dimuatkan. Semak sambungan internet.');
+        return;
+    }
+    bank = terapIsi(asas, isiId);
+    const { nama, watak, murid_id, rekodIsi } = D();
+    const token = await api.cipta(nama, watak, c.topik.tema, murid_id ?? null);
+    S.reset({ nama, watak, murid_id: murid_id ?? null, tema: c.topik.tema, tingkatan: c.tingkatan, isiId, rekodIsi: rekodIsi || {}, token });
+    skrinPenjaga();
 }
 
 // ------------------------------------------------------------------ penjaga istana
@@ -275,7 +316,9 @@ async function skrinPenjaga() {
     const halaman = [
         `Selamat datang ke istana, ${esc(d.nama)}. Beta ialah Penjaga Khazanah Kerajaan.`,
         `Enam khazanah diraja telah hilang di enam pelosok negeri. Setiap khazanah terkunci dalam peti yang hanya terbuka dengan <b>ayat yang tepat</b>.`,
-        `Tema pengembaraanmu: <b>${esc(bank.nama)}</b> — "${esc(bank.tajuk)}". Ikut enam langkah <b>KE·M·B·A·R·A</b>: Kenal pasti isi, Mengapa, Bagaimana, Apa contoh, Reaksi/kesan, dan Akhiri dengan penegasan.`,
+        (bank.kandungan
+            ? `${labelTingkatan(bank.kandungan.tingkatan)}, tajuk: <b>"${esc(bank.tajuk)}"</b>. Isi yang akan engkau kembangkan: <b>${esc(bank.kandungan.isi.tajuk)}</b> (${esc(bank.kandungan.id)}). Setiap khazanah ialah satu checkpoint bernilai 1 markah.`
+            : `Tema pengembaraanmu: <b>${esc(bank.nama)}</b> — "${esc(bank.tajuk)}".`) + ` Ikut enam langkah <b>KE·M·B·A·R·A</b>: Kenal pasti isi, Mengapa, Bagaimana, Apa contoh, Reaksi/kesan, dan Akhiri dengan penegasan.`,
         `Kumpul keenam-enam permata, kemudian datang ke Istana Agung. Peti Agung akan menyatukan ayat-ayatmu menjadi Manuskrip Agung. Sudikah engkau menerima misi ini?`,
     ];
     let i = 0;
@@ -471,7 +514,7 @@ function renderCabaran(i, langkah) {
             $$('#baki .cip').forEach((b) => (b.onclick = () => { bunyi.klik(); jawapan.push(baki.splice(+b.dataset.n, 1)[0]); lukis(); }));
         };
         bukaModal(`${kepalaCabaran(i, 2)}
-            <p>Susun frasa supaya menjadi ayat <b>${esc(cfg.misi[i].fungsi)}</b> yang gramatis.</p>
+            <p>Susun frasa supaya menjadi ayat <b>${esc(cfg.misi[i].fungsi)}</b>${bank.kandungan ? ` (komponen <b>${KOMPONEN[i]}</b>) bagi isi <b>${esc(bank.kandungan.isi.tajuk)}</b>` : ''} yang gramatis.</p>
             <div class="kotak-jawapan" id="jawapan"></div>
             <div class="cip-grup" id="baki"></div>
             <p class="maklum" id="maklum"></p>
@@ -497,7 +540,7 @@ function renderCabaran(i, langkah) {
     } else {
         const m = cfg.misi[i];
         bukaModal(`${kepalaCabaran(i, 3)}
-            <p>Jawab soalan <b>"${esc(m.soalan)}"</b> dengan <b>ayat anda sendiri</b> bertemakan <b>${esc(bank.nama)}</b>. Gunakan penanda seperti <i>${m.penanda.slice(0, 3).map(esc).join(', ')}</i>.</p>
+            <p>Jawab soalan <b>"${esc(m.soalan)}"</b> dengan <b>ayat anda sendiri</b> ${bank.kandungan ? `bagi isi <b>${esc(bank.kandungan.isi.tajuk)}</b>` : `bertemakan <b>${esc(bank.nama)}</b>`}. Parafrasa yang betul diterima. Gunakan penanda seperti <i>${m.penanda.slice(0, 3).map(esc).join(', ')}</i>.</p>
             <div class="rujukan">Kata kunci: ${kataUntukMisi(i).betul.map((k) => `<span>${esc(k)}</span>`).join('')}</div>
             <textarea id="ayat" rows="3" maxlength="600" placeholder="Taip ayat anda di sini…">${esc(misi.ayat)}</textarea>
             <div id="hasil"></div>
@@ -524,11 +567,12 @@ async function semakAyat(i) {
     btn.textContent = 'Menyemak…';
     misi.cubaan += 1;
     misi.ayat = ayat;
-    const payload = { tema: D().tema, urutan: i, ayat, cubaan: misi.cubaan, token: D().token };
+    const payload = { tema: D().tema, isi: D().isiId ?? null, urutan: i, ayat, cubaan: misi.cubaan, token: D().token };
     const r = (await api.semak(payload)) || semakOffline(cfg, bank, i, ayat, misi.cubaan);
     btn.disabled = false;
     btn.textContent = 'Semak Jawapan';
     misi.markah = r.markah;
+    if (misi.cubaan === 1) misi.pertama = r.status === 'betul'; // 1 markah jika betul pada semakan pertama
     simpan();
 
     const [tajuk, ket] = LABEL_STATUS[r.status];
@@ -613,16 +657,17 @@ function skrinManuskrip(hasil = null) {
             <div class="manu-isi">
                 ${cfg.misi.map((m, i) => {
                     const h = hasil?.ayat?.[i];
+                    const ok = h?.status === 'betul';
                     return `<label class="manu-ayat ${h ? h.status : ''}">
                         <span class="manu-huruf" style="--w:${hex(WARNA_PERMATA[i])}">${m.huruf}</span>
-                        <span class="manu-fungsi">${esc(m.fungsi)}${h ? ` · ${h.markah ?? '?'}/100` : ''} <i>${esc(m.soalan)}</i></span>
-                        <textarea data-i="${i}" rows="2">${esc(d.manuskrip[i])}</textarea>
+                        <span class="manu-fungsi">${esc(m.fungsi)}${h ? (ok ? ' · <b class="tanda-betul">✓ betul (1 markah)</b>' : ' · <b class="tanda-salah">✗ betulkan ayat ini sahaja</b>') : ''} <i>${esc(m.soalan)}</i></span>
+                        <textarea data-i="${i}" rows="2" ${ok ? 'readonly title="Komponen ini sudah betul"' : ''}>${esc(d.manuskrip[i])}</textarea>
                         ${h && h.status !== 'betul' ? `<small>${h.isu.map(esc).join(' ')}</small>` : ''}
                     </label>`;
                 }).join('')}
             </div>
             <div class="manu-pratonton"><b>Pratonton perenggan</b><p id="perenggan"></p></div>
-            ${hasil ? `<div class="hasil ${hasil.lulus ? 'betul' : 'hampir'}"><b>Belum lulus.</b> Baiki ayat bertanda merah di atas, kemudian tekan Semakan Akhir sekali lagi.<ul class="isu">${hasil.isu.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+            ${hasil ? `<div class="hasil ${hasil.lulus ? 'betul' : 'hampir'}"><b>Belum lulus: ${hasil.ayat.filter((a) => a.status === 'betul').length}/6 komponen betul.</b> Komponen bertanda ✓ telah dikunci. Betulkan komponen bertanda ✗ sahaja, kemudian tekan Semakan Akhir sekali lagi.<ul class="isu">${hasil.isu.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
             <div class="baris-butang manu-tindakan">
                 <button class="btn" data-bunyi data-x="peta">Kembali ke Peta</button>
                 <button class="btn" data-bunyi data-x="salin">Salin Perenggan</button>
@@ -643,8 +688,11 @@ function skrinManuskrip(hasil = null) {
         e.target.disabled = true;
         e.target.textContent = 'Menyemak…';
         const ayat = d.manuskrip.map((s) => s.trim());
-        const r = (await api.semakanAkhir({ tema: d.tema, ayat, token: d.token })) || semakanAkhirOffline(cfg, bank, ayat);
+        const r = (await api.semakanAkhir({ tema: d.tema, isi: d.isiId ?? null, ayat, token: d.token })) || semakanAkhirOffline(cfg, bank, ayat);
         d.akhir = { markah: r.markah, lulus: r.lulus, tarikh: new Date().toISOString() };
+        if (r.lulus && d.isiId) {
+            d.rekodIsi = { ...(d.rekodIsi || {}), [d.isiId]: { pertama: markahPertama(), akhir: r.ayat.filter((a) => a.status === 'betul').length } };
+        }
         simpan();
         if (r.lulus) {
             bunyi.betul();
@@ -656,12 +704,25 @@ function skrinManuskrip(hasil = null) {
     };
 }
 
+// Cadangan pemarkahan Bank Kandungan: 1 markah setiap komponen (6 setiap isi, 18 setiap subtopik)
+function markahPertama() {
+    return D().misi.filter((m) => m.pertama).length;
+}
+
+function markahSubtopik() {
+    const k = bank?.kandungan;
+    if (!k) return null;
+    const rekod = D().rekodIsi || {};
+    const siap = k.topik.isi.filter((x) => rekod[x.id]);
+    return { siap: siap.length, akhir: siap.reduce((a, x) => a + rekod[x.id].akhir, 0), pertama: siap.reduce((a, x) => a + rekod[x.id].pertama, 0), seterusnya: k.topik.isi.find((x) => !rekod[x.id]) };
+}
+
 function hasilTeks() {
     const d = D();
     return [
         'KEMBARA: Misteri Enam Khazanah — Manuskrip Agung',
         `Nama: ${d.nama}`,
-        `Tema: ${bank.nama} — ${bank.tajuk}`,
+        bank.kandungan ? `${labelTingkatan(bank.kandungan.tingkatan)} · ${bank.kandungan.id} · ${bank.tajuk} · Isi: ${bank.kandungan.isi.tajuk}` : `Tema: ${bank.nama} — ${bank.tajuk}`,
         `Markah akhir: ${d.akhir?.markah ?? '-'} / 100`,
         '',
         d.manuskrip.join(' '),
@@ -673,7 +734,7 @@ function teksSalinan() {
     return [
         `KEMBARA — Manuskrip Agung`,
         `Nama: ${d.nama}`,
-        `Tema: ${bank.nama} (${bank.tajuk})`,
+        bank.kandungan ? `${labelTingkatan(bank.kandungan.tingkatan)} · ${bank.kandungan.id} · ${bank.tajuk} · Isi: ${bank.kandungan.isi.tajuk}` : `Tema: ${bank.nama} (${bank.tajuk})`,
         `Markah keseluruhan: ${d.akhir?.markah ?? '-'} / 100`,
         '',
         'Perenggan:',
@@ -727,11 +788,17 @@ function skrinLaporan() {
     const cubaan = d.misi.reduce((s, m) => s + m.cubaan + (m.cubaanLain || 0), 0);
     const cubaanAyat = d.misi.reduce((s, m) => s + m.cubaan, 0);
     const layak = d.akhir?.lulus && S.bilSelesai() === cfg.misi.length;
+    const k = bank.kandungan;
+    const sub = markahSubtopik();
+    const rekod = k ? d.rekodIsi?.[k.id] : null;
     tunjuk(`
         <div class="panel panel-lebar laporan">
             <div class="logo-kecil">Laporan Pengembaraan</div>
             <h2>${esc(d.nama)}</h2>
+            ${k ? `<p class="laporan-isi">${labelTingkatan(k.tingkatan)} · ${esc(k.id)} · ${esc(bank.tajuk)} · Isi: <b>${esc(k.isi.tajuk)}</b></p>` : ''}
             <div class="statistik">
+                ${k ? `<div><b>${rekod?.akhir ?? '-'}/6</b><span>Markah isi<br><small>1 markah setiap komponen · ${rekod?.pertama ?? markahPertama()}/6 betul pada cubaan pertama</small></span></div>
+                <div><b>${sub.akhir}/18</b><span>Markah subtopik<br><small>${sub.siap}/3 isi selesai</small></span></div>` : ''}
                 <div><b>${d.akhir?.markah ?? '-'}</b><span>Markah keseluruhan</span></div>
                 <div><b>${cubaan}</b><span>Jumlah percubaan<br><small>${cubaanAyat} semakan ayat</small></span></div>
                 <div><b>${S.bilSelesai()}/${cfg.misi.length}</b><span>Khazanah</span></div>
@@ -739,19 +806,24 @@ function skrinLaporan() {
             </div>
             <div class="laporan-permata">${cfg.misi.map((m, i) => `<div class="slot ada" style="--w:${hex(WARNA_PERMATA[i])}"><span>${m.huruf}</span></div>`).join('')}</div>
             <div class="manu-pratonton"><b>Hasil penulisan — ${esc(bank.tajuk)}</b><p>${esc(d.manuskrip.join(' '))}</p></div>
+            ${k ? `<div class="manu-pratonton perenggan-model"><b>Perenggan lengkap (contoh model) — ${esc(k.isi.tajuk)}</b>
+                <ol class="komponen-model">${k.isi.ayat.map((a, i) => `<li><span>${KOMPONEN[i]}</span> ${esc(a)}</li>`).join('')}</ol>
+                <p>${esc(k.isi.ayat.join(' '))}</p>
+                <small>Bandingkan dengan perenggan anda. Parafrasa yang betul tetap diterima.</small></div>` : ''}
             <div class="seterusnya">
                 <h3>Apa yang perlu dibuat sekarang?</h3>
                 <ol>
                     <li><b>Salin perenggan</b> anda, kemudian tampal dan hantar kepada guru (WhatsApp atau Google Classroom) untuk <b>semakan bersama guru</b>.${d.token ? ' Guru juga boleh melihat manuskrip ini di halaman guru.' : ''}</li>
                     <li>${layak ? '<b>Lihat dan cetak sijil</b> Pahlawan Bahasa anda.' : 'Lengkapkan semua khazanah untuk mendapat sijil.'}</li>
-                    <li>Mahu berlatih lagi? Pilih <b>Tema Baharu</b> dan kembara semula dengan tajuk lain.</li>
+                    <li>${sub?.seterusnya ? `Teruskan ke <b>isi seterusnya</b> (${esc(sub.seterusnya.tajuk)}) untuk melengkapkan subtopik (18 markah).` : 'Mahu berlatih lagi? Pilih <b>Topik Baharu</b> dan kembara semula dengan tajuk lain.'}</li>
                 </ol>
             </div>
             <div class="baris-butang">
                 <button class="btn utama" data-bunyi data-l="salin">Salin Perenggan</button>
                 ${layak ? '<button class="btn utama berkilau" data-l="sijil">Lihat Sijil</button>' : ''}
+                ${sub?.seterusnya ? `<button class="btn utama" data-bunyi data-l="isi-lagi">Isi Seterusnya: ${esc(sub.seterusnya.tajuk)}</button>` : ''}
                 <button class="btn" data-bunyi data-l="simpan">Muat Turun (.txt)</button>
-                <button class="btn" data-bunyi data-l="baharu">Tema Baharu</button>
+                <button class="btn" data-bunyi data-l="baharu">Topik Baharu</button>
                 <button class="btn" data-bunyi data-l="menu">Menu Utama</button>
             </div>
         </div>`, 'tengah gulung');
@@ -765,9 +837,20 @@ function butangAkhir() {
     pada('simpan', simpanHasil);
     pada('salin', salinPerenggan);
     pada('menu', skrinMenu);
+    pada('isi-lagi', () => {
+        const sub = markahSubtopik();
+        if (!sub?.seterusnya) return;
+        tutupModal();
+        hud(false);
+        kawalan(false);
+        world.modLatar();
+        latar('kampung');
+        tunjuk('<div class="panel"><h2>Memuatkan isi seterusnya…</h2></div>', 'tengah');
+        mulaIsi(sub.seterusnya.id);
+    });
     pada('baharu', () => {
-        const { nama, watak, murid_id } = D();
-        S.reset({ nama, watak, murid_id: murid_id ?? null });
+        const { nama, watak, murid_id, tingkatan, rekodIsi } = D();
+        S.reset({ nama, watak, murid_id: murid_id ?? null, tingkatan, rekodIsi: rekodIsi || {} });
         tutupModal();
         hud(false);
         kawalan(false);
@@ -805,7 +888,7 @@ function skrinSijil() {
                 <button class="btn utama" data-bunyi data-l="cetak">Cetak Sijil</button>
                 <button class="btn" data-bunyi data-l="salin">Salin Perenggan</button>
                 <button class="btn" data-bunyi data-l="laporan">Kembali ke Laporan</button>
-                <button class="btn" data-bunyi data-l="baharu">Tema Baharu</button>
+                <button class="btn" data-bunyi data-l="baharu">Topik Baharu</button>
                 <button class="btn" data-bunyi data-l="menu">Menu Utama</button>
             </div>
         </div>`, 'tengah gulung');
@@ -817,7 +900,7 @@ function skrinSijil() {
 // ------------------------------------------------------------------ sambung
 async function sambung() {
     const d = S.muat();
-    bank = await api.bank(d.tema);
+    bank = terapIsi(await api.bank(d.tema), d.isiId);
     if (!bank) {
         toast('Bank soalan tidak dapat dimuatkan.');
         return;

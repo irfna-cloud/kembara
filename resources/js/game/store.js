@@ -19,6 +19,9 @@ export function kosong() {
         nama: '',
         watak: 'pahlawan',
         tema: null,
+        tingkatan: null, // T1 | T2 | T3 (Bank Kandungan)
+        isiId: null, // contoh T1-01-I1
+        rekodIsi: {}, // { 'T1-01-I1': { pertama, akhir } } markah 1 setiap komponen
         token: null,
         syiling: 0,
         misi: Array.from({ length: BIL_MISI }, misiKosong),

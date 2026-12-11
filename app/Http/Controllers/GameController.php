@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Player;
 use App\Models\Theme;
 use App\Services\SentenceEvaluator;
+use App\Support\BankKandungan;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -92,9 +93,11 @@ class GameController extends Controller
             'ayat' => 'nullable|string|max:600',
             'cubaan' => 'nullable|integer|min:1|max:50',
             'token' => 'nullable|uuid',
+            'isi' => ['nullable', 'string', 'regex:/^T[1-3]-\d{2}-I[1-3]$/'],
         ]);
 
         $theme = Theme::with('missions')->where('slug', $data['tema'])->firstOrFail();
+        BankKandungan::sesuaikan($theme, $data['isi'] ?? null);
         $result = $this->evaluator->evaluate($theme, $data['urutan'], $data['ayat'] ?? '', $data['cubaan'] ?? 1);
 
         if (! empty($data['token']) && ($player = Player::where('token', $data['token'])->first())) {
@@ -119,9 +122,11 @@ class GameController extends Controller
             'ayat' => 'required|array|size:'.count(config('kembara.missions')),
             'ayat.*' => 'nullable|string|max:600',
             'token' => 'nullable|uuid',
+            'isi' => ['nullable', 'string', 'regex:/^T[1-3]-\d{2}-I[1-3]$/'],
         ]);
 
         $theme = Theme::with('missions')->where('slug', $data['tema'])->firstOrFail();
+        BankKandungan::sesuaikan($theme, $data['isi'] ?? null);
         $result = $this->evaluator->evaluateParagraph($theme, $data['ayat']);
 
         if (! empty($data['token']) && ($player = Player::where('token', $data['token'])->first())) {

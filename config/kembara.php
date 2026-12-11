@@ -19,7 +19,7 @@ return [
             'huruf' => 'KE', 'lokasi' => 'Balai Penghadapan', 'slug' => 'balai',
             'fungsi' => 'Kenal Pasti Isi', 'soalan' => 'Apakah isi utama?',
             'huraian' => 'Nyatakan isi utama atau idea pokok perenggan.',
-            'penanda' => ['merupakan', 'ialah', 'adalah', 'salah satu', 'antara', 'dapat', 'mampu', 'melahirkan', 'membantu', 'faedah', 'kepentingan', 'peranan', 'langkah', 'cara'],
+            'penanda' => ['merupakan', 'ialah', 'adalah', 'salah satu', 'antara', 'dapat', 'mampu', 'melahirkan', 'membantu', 'faedah', 'kepentingan', 'peranan', 'langkah', 'cara', 'termasuklah', 'berperanan', 'punca', 'puncanya', 'kesan', 'implikasi', 'manfaat', 'kebaikan', 'keburukan'],
             'permata' => 'Delima',
         ],
         [
@@ -34,14 +34,14 @@ return [
             'huruf' => 'B', 'lokasi' => 'Taman Larangan', 'slug' => 'taman',
             'fungsi' => 'Bagaimana', 'soalan' => 'Bagaimanakah perkara ini dilakukan?',
             'huraian' => 'Terangkan cara atau langkah untuk melakukannya.',
-            'penanda' => ['dengan cara', 'melalui', 'menerusi', 'caranya', 'boleh', 'hendaklah', 'perlulah', 'memperuntukkan', 'meluangkan', 'secara', 'dengan'],
+            'penanda' => ['dengan cara', 'melalui', 'menerusi', 'caranya', 'boleh', 'hendaklah', 'perlulah', 'memperuntukkan', 'meluangkan', 'secara', 'dengan', 'apabila', 'berlaku'],
             'permata' => 'Nilam',
         ],
         [
             'huruf' => 'A', 'lokasi' => 'Gua Misteri', 'slug' => 'gua',
             'fungsi' => 'Apa Contoh', 'soalan' => 'Apakah contoh yang sesuai?',
             'huraian' => 'Berikan contoh yang menyokong isi.',
-            'penanda' => ['contohnya', 'misalnya', 'sebagai contoh', 'umpamanya', 'antaranya', 'seperti'],
+            'penanda' => ['contohnya', 'misalnya', 'sebagai contoh', 'umpamanya', 'antaranya', 'seperti', 'contoh yang berkaitan', 'contoh'],
             'permata' => 'Topaz',
         ],
         [
