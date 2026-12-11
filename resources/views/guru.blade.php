@@ -4,20 +4,22 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
+    @fonts
     <title>Semakan Guru · KEMBARA</title>
     <style>
-        :root { --marun: #8f1c36; --emas: #f3c35a; --gelap: #1d2a44; --kelabu: #5b6478; --latar: #f6f1e7; }
+        :root { --marun: #8f1c36; --emas: #f3c35a; --gelap: #3d1220; --kelabu: #6b4a3a; --latar: #f6ecd6; }
         * { box-sizing: border-box; }
-        body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; background: var(--latar); color: var(--gelap); }
-        header { background: linear-gradient(180deg, #9a2440, #6e1428); color: #fff; padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 4px solid var(--emas); }
-        header h1 { margin: 0; font-size: 1.3rem; letter-spacing: 0.04em; }
+        body { margin: 0; font-family: 'Fredoka', system-ui, -apple-system, 'Segoe UI', sans-serif; min-height: 100vh; background: radial-gradient(circle at 10% 0%, #fffaf0, transparent 50%) fixed, var(--latar); color: var(--gelap); }
+        .masuk h2 { border: 0; padding: 0; text-align: center; }
+        header { background: repeating-linear-gradient(45deg, rgb(243 195 90 / 0.14) 0 2px, transparent 2px 10px), repeating-linear-gradient(-45deg, rgb(243 195 90 / 0.14) 0 2px, transparent 2px 10px), linear-gradient(180deg, #9a2440, #6e1428); color: #fff; padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 4px solid var(--emas); }
+        header h1 { margin: 0; font-family: 'Rye', Georgia, serif; font-weight: 400; font-size: 1.5rem; letter-spacing: 0.03em; color: #fff5d6; }
         header h1 span { color: var(--emas); }
         main { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
-        h2 { font-size: 1.1rem; margin: 2rem 0 0.75rem; }
-        .kotak { background: #fff; border: 2px solid var(--gelap); border-radius: 14px; padding: 1.25rem; box-shadow: 0 4px 0 rgb(29 42 68 / 0.15); }
+        h2 { font-size: 1.2rem; margin: 2rem 0 0.75rem; color: var(--marun); padding-left: 0.7rem; border-left: 5px solid var(--emas); }
+        .kotak { background: #fff; border: 2px solid var(--gelap); border-radius: 14px; padding: 1.25rem; box-shadow: 0 4px 0 rgb(61 18 32 / 0.15); }
         .masuk { max-width: 380px; margin: 4rem auto; text-align: center; }
         input, textarea, button { font: inherit; }
-        input[type=password], input[type=number], textarea { width: 100%; padding: 0.55rem 0.7rem; border: 2px solid #c9cfdb; border-radius: 10px; }
+        input[type=password], input[type=number], textarea { width: 100%; padding: 0.55rem 0.7rem; border: 2px solid #e2c48a; border-radius: 10px; }
         textarea { min-height: 2.6rem; resize: vertical; }
         button { background: var(--marun); color: #fff; border: 0; border-radius: 10px; padding: 0.55rem 1.1rem; font-weight: 700; cursor: pointer; }
         button.halus { background: transparent; border: 2px solid #fff; }
@@ -28,8 +30,8 @@
         .statistik b { display: block; font-size: 1.7rem; color: var(--marun); }
         .statistik span { color: var(--kelabu); font-size: 0.85rem; }
         table { width: 100%; border-collapse: collapse; background: #fff; border: 2px solid var(--gelap); border-radius: 12px; overflow: hidden; }
-        th, td { text-align: left; padding: 0.55rem 0.7rem; border-bottom: 1px solid #e3e6ee; font-size: 0.92rem; vertical-align: top; }
-        th { background: #eef1f7; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--kelabu); }
+        th, td { text-align: left; padding: 0.55rem 0.7rem; border-bottom: 1px solid #efe2c4; font-size: 0.92rem; vertical-align: top; }
+        th { background: #f6e9cc; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--kelabu); }
         .ayat { font-size: 1rem; line-height: 1.5; margin: 0.3rem 0 0.7rem; }
         .cubaan { margin-bottom: 0.9rem; }
         .cubaan .meta { color: var(--kelabu); font-size: 0.85rem; }
@@ -43,14 +45,14 @@
         .baris-manuskrip summary { cursor: pointer; font-weight: 600; color: var(--marun); }
         .baris-manuskrip p { text-indent: 2em; line-height: 1.7; text-align: justify; margin: 0.5rem 0 0; }
         .peta td.p { text-align: center; font-weight: 700; }
-        .p-hijau { background: #dff3e5; color: #1d6b39; } .p-jingga { background: #fff1cc; color: #8a5a00; } .p-merah { background: #fde0e0; color: #a3222a; } .p-kelabu { background: #eef1f7; color: #8b93a5; }
+        .p-hijau { background: #dff3e5; color: #1d6b39; } .p-jingga { background: #fff1cc; color: #8a5a00; } .p-merah { background: #fde0e0; color: #a3222a; } .p-kelabu { background: #f3ece0; color: #a08f7c; }
         .tab-game { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
         .tab-game a { color: var(--marun); font-weight: 700; }
         a.butang { display: inline-block; background: var(--gelap); color: #fff; text-decoration: none; border-radius: 10px; padding: 0.5rem 1rem; font-weight: 700; }
         .slot-ayat { margin: 0.25rem 0; } .slot-ayat .huruf { width: 1.5rem; height: 1.5rem; font-size: 0.75rem; }
         .diberi { color: var(--kelabu); }
         .tapis { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.7rem; }
-        .tapis select, .borang-murid input { padding: 0.45rem 0.6rem; border: 2px solid #c9cfdb; border-radius: 10px; font: inherit; }
+        .tapis select, .borang-murid input { padding: 0.45rem 0.6rem; border: 2px solid #e2c48a; border-radius: 10px; font: inherit; }
         .borang-murid { display: grid; gap: 0.6rem; grid-template-columns: 200px 1fr; }
         .borang-murid textarea { min-height: 8rem; }
         .senarai-murid { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }

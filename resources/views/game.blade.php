@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="description" content="KEMBARA: Misteri Enam Khazanah — permainan pengembaraan 3D membina ayat untuk murid Tingkatan 1 hingga 3.">
-    <meta name="theme-color" content="#16352a">
+    <meta name="theme-color" content="#781F2D">
+    @fonts
     <title>KEMBARA: Misteri Enam Khazanah</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>

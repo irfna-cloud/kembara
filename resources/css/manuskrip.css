@@ -275,3 +275,44 @@ h1, h2, h3 { margin: 0 0 0.5rem; }
 .pm-tiada { display: flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; color: var(--coklat); cursor: pointer; }
 .pm-tiada input { width: 1.1rem; height: 1.1rem; }
 .atas span .b { margin-left: 0.4rem; }
+
+/* ================= Penyatuan tema KEMBARA (istana Melayu: marun, emas, songket) ================= */
+:root {
+    --songket:
+        repeating-linear-gradient(45deg, rgb(240 215 122 / 0.22) 0 2px, transparent 2px 10px),
+        repeating-linear-gradient(-45deg, rgb(240 215 122 / 0.22) 0 2px, transparent 2px 10px);
+}
+/* halaman pilih permainan */
+.pilih h1 { color: #8f1c36; letter-spacing: 0.02em; line-height: 1;
+    text-shadow: 3px 0 0 #f3c35a, -3px 0 0 #f3c35a, 0 3px 0 #f3c35a, 0 -3px 0 #f3c35a, 2px 2px 0 #f3c35a, -2px 2px 0 #f3c35a, 2px -2px 0 #f3c35a, -2px -2px 0 #f3c35a,
+        5px 0 0 #2a0b11, -5px 0 0 #2a0b11, 0 5px 0 #2a0b11, 0 -5px 0 #2a0b11, 6px 9px 0 #1a0509, 0 14px 22px rgb(0 0 0 / 0.5); }
+.hiasan { display: flex; align-items: center; justify-content: center; gap: 0.6rem; color: var(--emas); margin: 0.6rem auto 0.2rem; max-width: 420px; }
+.hiasan i { flex: 1; height: 2px; background: linear-gradient(90deg, transparent, var(--emas)); }
+.hiasan i:last-child { background: linear-gradient(90deg, var(--emas), transparent); }
+.reben-pilih { display: inline-block; font-family: 'Kaushan Script', cursive; font-size: clamp(1rem, 2.6vw, 1.35rem); color: #ffd84a; margin: 0.4rem 0 0;
+    background: linear-gradient(180deg, #9a2440, #6e1428); border-top: 2px solid #f3c35a; border-bottom: 2px solid #f3c35a; padding: 0.4rem 2.4rem;
+    clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%); }
+.formula-kembara { list-style: none; padding: 0; margin: 1.2rem auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; max-width: 1040px; }
+.formula-kembara li { display: flex; align-items: center; gap: 0.45rem; background: rgb(255 245 214 / 0.08); border: 1.5px solid rgb(240 215 122 / 0.45); border-radius: 999px; padding: 0.25rem 0.8rem 0.25rem 0.3rem; font-size: 0.85rem; color: var(--krim); }
+.formula-kembara b { display: grid; place-items: center; min-width: 1.9rem; height: 1.9rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff1a8, var(--emas) 60%, #a8801f); color: var(--marun-2); font-size: 0.8rem; }
+.kad-game .game { border-width: 3px; outline: 2px solid rgb(240 215 122 / 0.35); outline-offset: 5px; }
+.kad-game .game::before { content: ''; position: absolute; inset: 0 0 auto; height: 10px; background: var(--songket), linear-gradient(90deg, #6e1428, #9a2440, #6e1428); border-bottom: 2px solid var(--emas); }
+.kad-game .game:hover em { text-decoration: underline; text-underline-offset: 4px; }
+.pautan-guru { display: inline-block; padding: 0.4rem 1rem; border: 1.5px solid rgb(240 215 122 / 0.5); border-radius: 999px; text-decoration: none; }
+.pautan-guru:hover { background: rgb(240 215 122 / 0.12); }
+
+/* Game 2: jalur songket di atas panel dan bangunan */
+.panel { position: relative; overflow: hidden; background: radial-gradient(circle at 15% 0%, #fffdf6, transparent 55%), linear-gradient(180deg, var(--krim-2), #f6ead0); }
+.panel::before { content: ''; position: absolute; inset: 0 0 auto; height: 8px; background: var(--songket), linear-gradient(90deg, var(--marun-2), #9a2440, var(--marun-2)); border-bottom: 2px solid var(--emas); }
+.bangunan header { border-bottom: 3px solid var(--emas); }
+.watak.aktif { border-color: var(--marun); background: #fff1d2; box-shadow: inset 0 0 0 2px rgb(120 31 45 / 0.25); }
+.medan input:focus, textarea:focus { outline: 3px solid rgb(120 31 45 / 0.2); border-color: var(--marun); }
+/* tajuk Game 2 sama gaya dengan Game 1 dan halaman pilih */
+.layar-utama .logo h1, .memuat h1 { color: #8f1c36; line-height: 1;
+    text-shadow: 3px 0 0 #f3c35a, -3px 0 0 #f3c35a, 0 3px 0 #f3c35a, 0 -3px 0 #f3c35a, 2px 2px 0 #f3c35a, -2px 2px 0 #f3c35a, 2px -2px 0 #f3c35a, -2px -2px 0 #f3c35a,
+        5px 0 0 #2a0b11, -5px 0 0 #2a0b11, 0 5px 0 #2a0b11, 0 -5px 0 #2a0b11, 6px 9px 0 #1a0509, 0 14px 22px rgb(0 0 0 / 0.5); }
+.layar-utama .logo .sub { display: inline-block; margin-top: 0.5rem; font-family: 'Kaushan Script', cursive; color: #ffd84a; font-size: clamp(1rem, 2.6vw, 1.35rem);
+    background: linear-gradient(180deg, #9a2440, #6e1428); border-top: 2px solid #f3c35a; border-bottom: 2px solid #f3c35a; padding: 0.4rem 2.4rem;
+    clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%); }
+.layar-utama .logo .kecil { display: inline-block; background: #6e1428; border: 2px solid #f3c35a; color: #ffd84a; padding: 0.2rem 0.9rem; border-radius: 999px; }
+.layar-utama .kredit { background: rgb(40 10 15 / 0.55); padding: 0.2rem 0.8rem; border-radius: 999px; opacity: 0.9; }

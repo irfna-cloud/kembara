@@ -227,6 +227,8 @@ async function skrinWatak() {
     };
 }
 
+const IKON_TOPIK = { Membaca: '📚', Kesihatan: '🩺', Pemakanan: '🥗', 'Alam sekitar': '🌳', Sukan: '🏸', Kejiranan: '🏡', Teknologi: '💻', Buli: '🛡️', Kewangan: '🪙', Keluarga: '👨‍👩‍👧' };
+
 // Aliran Bank Kandungan: pilih tingkatan -> pilih topik (subtopik ikut tingkatan) -> pilih isi
 function skrinTema(tingkatan = D().tingkatan || 'T1') {
     const senarai = topikTingkatan(tingkatan);
@@ -238,7 +240,7 @@ function skrinTema(tingkatan = D().tingkatan || 'T1') {
                 ${TINGKATAN.map((t) => `<button class="btn-tingkatan ${t === tingkatan ? 'aktif' : ''}" data-tk="${t}">${labelTingkatan(t)}</button>`).join('')}
             </div>
             <div class="grid-tema">
-                ${senarai.map((t) => `<button class="kad-tema" data-t="${t.id}"><small>${esc(t.id)} · ${esc(t.topik)}</small><b>${esc(t.subtopik)}</b><span>3 isi · 18 markah</span></button>`).join('')}
+                ${senarai.map((t) => `<button class="kad-tema" data-t="${t.id}"><i class="ikon-topik" aria-hidden="true">${IKON_TOPIK[t.topik] ?? '📜'}</i><small>${esc(t.id)} · ${esc(t.topik)}</small><b>${esc(t.subtopik)}</b><span>3 isi · 18 markah</span></button>`).join('')}
             </div>
             <div class="baris-butang lekat">
                 <button class="btn" data-bunyi data-k="kembali">Kembali</button>

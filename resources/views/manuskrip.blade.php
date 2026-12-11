@@ -6,6 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="description" content="KEMBARA Permainan 2: Arena Susun Ayat dan Misi Pulihkan Manuskrip.">
     <meta name="theme-color" content="#781F2D">
+    @fonts
     <title>KEMBARA · Balai Bahasa &amp; Istana Manuskrip</title>
     @vite(['resources/css/manuskrip.css', 'resources/js/manuskrip/main.js'])
 </head>
