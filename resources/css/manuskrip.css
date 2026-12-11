@@ -316,3 +316,4 @@ h1, h2, h3 { margin: 0 0 0.5rem; }
     clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%); }
 .layar-utama .logo .kecil { display: inline-block; background: #6e1428; border: 2px solid #f3c35a; color: #ffd84a; padding: 0.2rem 0.9rem; border-radius: 999px; }
 .layar-utama .kredit { background: rgb(40 10 15 / 0.55); padding: 0.2rem 0.8rem; border-radius: 999px; opacity: 0.9; }
+.cop .lok { color: #a8801f; font-weight: 700; }

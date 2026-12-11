@@ -657,3 +657,9 @@ body { font-family: 'Fredoka', var(--font-sans); }
 .kad-tema { position: relative; }
 .kad-tema .ikon-topik { position: absolute; top: 0.55rem; right: 0.65rem; font-style: normal; font-size: 1.5rem; line-height: 1; filter: drop-shadow(0 2px 0 rgb(61 18 32 / 0.25)); }
 .kad-tema small { padding-right: 2rem; }
+/* panel lebih tinggi daripada skrin (contoh: peta di telefon): jangan terpotong di atas, HUD tidak menutup tajuk */
+.skrin.tengah { align-items: safe center; }
+.sepanduk > div > b { color: var(--k-marun); }
+.sijil-tajuk, .sijil-kaki b, .lencana span { color: var(--k-marun); }
+.lencana svg polygon { fill: #f3c35a; stroke: var(--k-marun-gelap); }
+.sijil .logo-kecil { color: var(--k-emas-tua); }
