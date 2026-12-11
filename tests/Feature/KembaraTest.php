@@ -126,5 +126,8 @@ class KembaraTest extends TestCase
         $this->assertStringNotContainsString('tidak gramatis', implode(' ', $betul['isu']));
         $this->assertNotContains('hal ini kerana', config('kembara.missions')[1]['penanda']);
         $this->assertSame('Antibuli', Theme::where('slug', 'anti-buli')->value('nama'));
+        $buli = Theme::with('missions')->where('slug', 'anti-buli')->first();
+        $r = $penilai->evaluate($buli, 0, 'Kempen anti-buli dapat mewujudkan suasana sekolah yang selamat.');
+        $this->assertStringContainsString('antibuli', implode(' ', $r['isu']));
     }
 }

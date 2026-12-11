@@ -123,6 +123,10 @@ class SentenceEvaluator
             $ejaan -= 2;
             $isu[] = 'Semak jarak dan tanda baca (contoh: "Contohnya, ..." tanpa ruang sebelum koma).';
         }
+        if (preg_match('/\banti[ -]buli/u', mb_strtolower($ayat))) {
+            $ejaan -= 3;
+            $isu[] = 'Eja "antibuli" secara rapat (ejaan baku), bukan "anti-buli" atau "anti buli".';
+        }
         $ejaan = max(0, $ejaan);
 
         $pecahan = compact('fungsi', 'tema', 'tatabahasa', 'kejelasan', 'ejaan');

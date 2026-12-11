@@ -70,6 +70,7 @@ export function semakOffline(cfg, bank, i, ayatAsal, cubaan = 1) {
     if (!/[.!?]$/u.test(ayat)) { ej -= 4; isu.push('Akhiri ayat dengan tanda noktah.'); }
     const salah = [...new Set(kata.filter((w) => cfg.ejaan_salah.includes(w)))];
     if (salah.length) { ej -= Math.min(6, 3 * salah.length); isu.push(`Gunakan ejaan baku, bukan singkatan: ${salah.join(', ')}.`); }
+    if (/\banti[ -]buli/iu.test(ayat)) { ej -= 3; isu.push('Eja "antibuli" secara rapat (ejaan baku), bukan "anti-buli" atau "anti buli".'); }
     if (/ {2,}| [,.!?]|,(?=\S)/u.test(ayat)) { ej -= 2; isu.push('Semak jarak dan tanda baca (contoh: "Contohnya, ..." tanpa ruang sebelum koma).'); }
     ej = Math.max(0, ej);
 
