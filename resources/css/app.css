@@ -663,3 +663,7 @@ body { font-family: 'Fredoka', var(--font-sans); }
 .sijil-tajuk, .sijil-kaki b, .lencana span { color: var(--k-marun); }
 .lencana svg polygon { fill: #f3c35a; stroke: var(--k-marun-gelap); }
 .sijil .logo-kecil { color: var(--k-emas-tua); }
+
+/* iOS Safari tidak menatal bekas yang pointer-events: none. Skrin menu (bukan eksplor/dialog)
+   tidak perlu sentuhan tembus ke dunia 3D, jadi jadikan ia boleh disentuh dan ditatal. */
+.skrin:not(.eksplor):not(.bawah) { pointer-events: auto; overscroll-behavior: contain; touch-action: pan-y; }
