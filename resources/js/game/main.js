@@ -75,9 +75,22 @@ function kawalan(papar) {
     $('#kawalan').hidden = !papar;
 }
 
+let ciptaSemula = null;
 function simpan() {
     S.simpan();
-    api.simpan(D().token, D(), D().syiling);
+    api.simpan(D().token, D(), D().syiling).then(async (r) => {
+        if (r !== 'hilang' || ciptaSemula) return;
+        // rekod pemain telah dipadam di pelayan: cipta rekod baharu supaya kemajuan kembali kelihatan kepada guru
+        const d = D();
+        ciptaSemula = api.cipta(d.nama, d.watak, d.tema, d.murid_id ?? null);
+        const token = await ciptaSemula;
+        ciptaSemula = null;
+        if (token && D() === d) {
+            d.token = token;
+            S.simpan();
+            api.simpan(token, d, d.syiling);
+        }
+    });
 }
 
 // Gambar latar 2D di belakang kanvas (kanvas lutsinar dalam mod latar)

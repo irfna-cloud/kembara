@@ -61,11 +61,14 @@ export const api = {
         }
     },
 
+    /** Pulangkan 'hilang' jika rekod pemain telah dipadam di pelayan (contoh: guru mengosongkan data). */
     async simpan(token, kemajuan, syiling) {
         if (!token) return;
         try {
             await req('POST', `/api/pemain/${token}/kemajuan`, { kemajuan, syiling });
-        } catch {}
+        } catch (e) {
+            if (String(e.message).includes('404')) return 'hilang';
+        }
     },
 
     async semak(payload) {
