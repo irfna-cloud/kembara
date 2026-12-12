@@ -8,6 +8,7 @@
     @fonts
     <title>KEMBARA · Pilih Permainan</title>
     @vite(['resources/css/manuskrip.css'])
+    <script src="/js/lagu.js?v=1" defer></script>
 </head>
 <body class="halaman-pilih">
     <main class="pilih">
@@ -25,6 +26,11 @@
                 <li><b>A</b><span>Akhiri dengan penegasan</span></li>
             </ol>
         </header>
+        <a class="kad-panduan" href="/panduan">
+            <span class="buku" aria-hidden="true">📖</span>
+            <span class="teks"><b>Buku Panduan Cara Bermain</b><small>Baru pertama kali? Baca panduan bergambar untuk murid dan guru sebelum bermain.</small></span>
+            <em>Buka panduan →</em>
+        </a>
         <div class="kad-game">
             <a class="game" href="/pengembaraan" style="--gambar: url('/images/latar-kampung.jpg')">
                 <span class="nombor">Permainan 1</span>
@@ -35,11 +41,11 @@
             <a class="game" href="/manuskrip" style="--gambar: url('/images/lokasi/singgahsana.jpg')">
                 <span class="nombor">Permainan 2</span>
                 <b>Balai Bahasa &amp; Istana Manuskrip</b>
-                <span>Arena Susun Ayat dan Misi Pulihkan Manuskrip. Enam tahap, pemasa, pembetulan dan Pasport KEMBARA.</span>
+                <span>Arena Susun Ayat dan Misi Pulihkan Manuskrip. Enam tahap, pemasa dan Pasport KEMBARA.</span>
                 <em>Main sekarang →</em>
             </a>
         </div>
-        <footer><a class="pautan-guru" href="/guru">Halaman guru</a></footer>
+        <footer><a class="pautan-panduan" href="/panduan">Buku panduan cara bermain</a><a class="pautan-guru" href="/guru">Halaman guru</a></footer>
     </main>
 </body>
 </html>

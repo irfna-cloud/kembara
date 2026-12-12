@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Route;
 
 // Pautan utama: pilih permainan
 Route::view('/', 'pilih');
+// Buku panduan murid & guru (HTML statik)
+Route::get('/panduan', fn () => response()->file(resource_path('panduan/index.html'), ['Content-Type' => 'text/html; charset=UTF-8']));
 // Game 1: pengembaraan 3D | Game 2: Arena Susun Ayat & Pulihkan Manuskrip
 Route::get('/pengembaraan', [GameController::class, 'index']);
 Route::get('/manuskrip', [ManuskripController::class, 'index']);

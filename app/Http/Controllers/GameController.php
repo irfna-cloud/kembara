@@ -28,6 +28,7 @@ class GameController extends Controller
             'misi' => config('kembara.missions'),
             'rubrik' => config('kembara.rubrik'),
             'ejaan_salah' => config('kembara.ejaan_salah'),
+            'makna' => config('kembara.makna'),
             'syiling_per_misi' => config('kembara.syiling_per_misi'),
             'syiling_bonus' => config('kembara.syiling_bonus'),
         ]);

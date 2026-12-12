@@ -3,7 +3,6 @@ import { tetapan } from './store.js';
 
 let ctx = null;
 let master = null;
-let muzikTimer = null;
 
 function init() {
     if (ctx) return;
@@ -14,6 +13,7 @@ function init() {
 }
 
 export function kemaskini() {
+    window.KembaraLagu?.segerak();
     if (!master) return;
     master.gain.value = tetapan().volum;
     if (tetapan().muzik) mulaMuzik();
@@ -66,20 +66,10 @@ export const bunyi = {
     },
 };
 
-// Muzik latar ringkas berasaskan skala pentatonik (suasana gamelan)
-const SKALA = [293.66, 329.63, 392.0, 440.0, 523.25, 587.33];
+// Muzik latar: lagu KEMBARA (public/js/lagu.js) menggantikan muzik sintetik
 function mulaMuzik() {
-    if (muzikTimer || !ctx) return;
-    let langkah = 0;
-    muzikTimer = setInterval(() => {
-        if (!tetapan().muzik) return;
-        const f = SKALA[(langkah * 3 + (langkah % 4)) % SKALA.length];
-        nada(f, 0.9, 'sine', 0.05);
-        if (langkah % 4 === 0) nada(SKALA[0] / 2, 1.6, 'triangle', 0.05);
-        langkah++;
-    }, 600);
+    window.KembaraLagu?.segerak();
 }
 function hentiMuzik() {
-    clearInterval(muzikTimer);
-    muzikTimer = null;
+    window.KembaraLagu?.segerak();
 }

@@ -81,6 +81,35 @@ return [
     // PIN halaman guru (/guru). Kosong = halaman ditutup.
     'guru_pin' => env('GURU_PIN'),
 
+    // Semakan makna: ayat yang menyatakan kesan buruk / perbuatan berlawanan sedangkan
+    // ayat contoh (frasa) bersifat positif dianggap bertentangan dengan isi.
+    'makna' => [
+        // kata/frasa berkesan buruk
+        'negatif' => [
+            'lemah', 'melemahkan', 'sakit', 'berpenyakit', 'penyakit', 'letih', 'lesu', 'malas', 'bermalas-malasan',
+            'gemuk', 'obes', 'obesiti', 'rosak', 'merosakkan', 'membahayakan', 'berbahaya', 'bahaya', 'buruk',
+            'memburukkan', 'menjejaskan', 'terjejas', 'mudarat', 'memudaratkan', 'negatif', 'tertekan', 'murung',
+            'merugikan', 'membazir', 'membazirkan', 'cedera', 'mencederakan', 'membunuh', 'mengantuk', 'pasif',
+            'tidur sepanjang', 'duduk sepanjang', 'berehat sepanjang', 'baring sepanjang', 'sia-sia',
+        ],
+        // kata positif yang menjadi negatif jika didahului "tidak", "kurang", "tanpa", "jangan"
+        'positif' => [
+            'sihat', 'cergas', 'aktif', 'kuat', 'baik', 'bertenaga', 'berkesan', 'selamat', 'gembira', 'bermanfaat',
+            'berguna', 'produktif', 'menyihatkan', 'menguatkan', 'mencergaskan', 'meningkatkan', 'membantu',
+            'berfaedah', 'melakukan', 'bersenam', 'bergerak', 'pergerakan', 'beriadah', 'bersukan', 'berlari',
+            'bersenam', 'bermain', 'menjaga', 'mengamalkan', 'bersungguh-sungguh', 'berdisiplin',
+        ],
+        'penafi' => ['tidak', 'kurang', 'tanpa', 'jangan', 'bukan', 'jarang', 'enggan', 'gagal'],
+        // kata yang membatalkan kesan buruk (contoh: "mengurangkan risiko penyakit")
+        'pembatal' => [
+            'tidak', 'bukan', 'tanpa', 'elak', 'mengelak', 'mengelakkan', 'dielakkan', 'mencegah', 'menghindari',
+            'menghindarkan', 'terhindar', 'dijauhi', 'menjauhi', 'jauh', 'mengurangkan', 'menurunkan', 'melawan',
+            'bebas', 'risiko', 'merawat', 'membantu', 'menolong', 'menziarahi', 'melawat', 'ketika', 'semasa', 'tentang', 'mengenai', 'kesedaran', 'menyedari', 'sedar', 'memahami', 'daripada', 'mengatasi', 'menangani', 'menghalang', 'kurang',
+        ],
+        // ayat bersyarat ("Jika tidak bersenam, badan menjadi lemah") ialah kontras yang sah
+        'syarat' => ['jika', 'sekiranya', 'kalau', 'andai', 'andainya', 'seandainya', 'jikalau', 'tanpanya'],
+    ],
+
     // Singkatan / ejaan tidak baku yang biasa digunakan murid
     'ejaan_salah' => [
         'x', 'tak', 'nk', 'nak', 'utk', 'dgn', 'yg', 'sbb', 'sy', 'kpd', 'pd', 'dlm', 'tu', 'ni',

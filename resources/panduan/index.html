@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buku Panduan KEMBARA</title>
+<meta name="claude:search" content="Buku panduan bergambar untuk murid dan guru yang menggunakan permainan KEMBARA, iaitu permainan menulis perenggan karangan Bahasa Melayu dengan formula KE-M-B-A-R-A. Ia menerangkan langkah demi langkah cara bermain Game 1 (pengembaraan 3D) dan Game 2 (Arena Susun Ayat dan Pulihkan Manuskrip), serta cara guru memantau dan menyemak murid. Rupanya seperti kitab diraja bertema marun, emas dan songket, dengan tangkapan skrin sebenar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Instrument+Sans:wght@400;600;700&family=Kaushan+Script&family=Rye&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, warm and royal, for Form 1–3 pupils and their teachers
+   IDEA a palace "kitab panduan": songket-banded cover, chapters as illuminated pages
+   PICTURE the four heroes and Tok Guru on the cover, then real game screens framed like tablets beside each step
+   COLOUR maroon #781F2D ground bands, parchment #FBF3E2 pages, gold #E0B04A, six gem colours for KE M B A R A
+   TYPE Rye for titles (as the site), Fredoka for headings, Instrument Sans for text, Kaushan Script for ribbons
+   LAYOUT cover band full width; sticky chapter nav; each step = text column + screenshot; stacks under 720px */
+:root{color-scheme:light;--marun:#781F2D;--marun2:#8f1c36;--gelap:#3d1220;--emas:#E0B04A;--emas2:#f3c35a;--emastua:#a8801f;--kertas:#FBF3E2;--krim:#f6ecd6;--ink:#2a1418;--lembut:#6b4a44;--garis:#e6cf9c;
+--songket:repeating-linear-gradient(45deg,rgb(224 176 74/.16) 0 2px,transparent 2px 14px),repeating-linear-gradient(-45deg,rgb(224 176 74/.16) 0 2px,transparent 2px 14px)}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--krim);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Fredoka,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+a{color:var(--marun2)}
+kbd{font:600 14px Fredoka,sans-serif;background:#fff;border:1px solid var(--garis);border-bottom-width:3px;border-radius:7px;padding:1px 8px;white-space:nowrap}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(4vw,16px)}
+
+/* kulit */
+.kulit{background:var(--songket),radial-gradient(ellipse at 50% 0,#9a2a3e,var(--marun) 55%,var(--gelap));color:#fff;padding:clamp(28px,5vw,64px) 0 0;position:relative;overflow:hidden;border-bottom:6px solid var(--emas)}
+.kulit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.atas{font:600 14px Fredoka,sans-serif;color:var(--emas2);letter-spacing:.06em}
+.logo{font-family:Rye,serif;font-size:clamp(54px,10vw,112px);line-height:1;color:#f7d27a;-webkit-text-stroke:7px var(--gelap);paint-order:stroke fill;text-shadow:0 5px 0 var(--gelap),0 10px 22px rgb(0 0 0/.45);margin:10px 0 6px;letter-spacing:.02em}
+.kulit h1.judul{font-size:clamp(28px,4vw,44px);color:#fff7e6;margin-bottom:12px}
+.reben{display:inline-block;font:22px "Kaushan Script",cursive;color:#fff3cf;background:linear-gradient(#a5233d,#7e1a2e);padding:8px 30px;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);margin-bottom:18px}
+.kulit p.lead{color:#f6e3c6;max-width:34em;margin:0 0 22px}
+.wira{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-self:end}
+.wira figure{margin:0;background:linear-gradient(#f9e2a6,#e9bf62);border:3px solid var(--emas2);border-bottom:0;border-radius:18px 18px 0 0;overflow:hidden}
+.wira img{aspect-ratio:3/4;object-fit:cover;object-position:top}
+.wira figcaption{background:var(--gelap);color:var(--emas2);font:600 14px Fredoka,sans-serif;text-align:center;padding:6px 2px}
+.butang-kulit{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:clamp(24px,4vw,48px)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:14px;font:600 16px Fredoka,sans-serif;text-decoration:none;border:2px solid var(--gelap);box-shadow:0 4px 0 var(--gelap)}
+.btn.emas{background:linear-gradient(#f7d27a,#e0a93a);color:var(--gelap)}
+.btn.kertas{background:var(--kertas);color:var(--gelap)}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--emas2);outline-offset:3px}
+
+/* nav */
+nav.bab{position:sticky;top:0;z-index:5;background:var(--gelap);border-bottom:3px solid var(--emas)}
+nav.bab .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+nav.bab a{flex:none;color:#f6e3c6;text-decoration:none;font:600 15px Fredoka,sans-serif;padding:8px 14px;border-radius:10px}
+nav.bab a:hover{background:rgb(255 255 255/.1);color:var(--emas2)}
+
+/* halaman bab */
+.bab-kepala{background:var(--songket),var(--marun);color:#fff;padding:clamp(26px,4vw,48px) 0}
+.bab-kepala .wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.bab-kepala .no{font-family:Rye,serif;font-size:clamp(44px,6vw,68px);color:var(--emas2);line-height:1}
+.bab-kepala h2{font-family:Rye,serif;font-weight:400;font-size:clamp(30px,4.4vw,48px);color:#fff7e6}
+.bab-kepala p{margin:6px 0 0;color:#f6e3c6;max-width:46em}
+.bab-kepala .untuk{margin-left:auto;font:600 15px Fredoka,sans-serif;background:var(--emas);color:var(--gelap);border-radius:99px;padding:6px 16px}
+section.isi{padding:clamp(24px,4vw,52px) 0}
+.halaman{background:var(--kertas);border:1px solid var(--garis);border-radius:22px;box-shadow:0 2px 0 var(--garis),0 18px 40px -28px rgb(61 18 32/.5);padding:clamp(18px,3vw,36px);position:relative}
+.halaman::before{content:"";position:absolute;inset:0 0 auto;height:10px;border-radius:22px 22px 0 0;background:var(--songket),var(--marun)}
+.halaman+.halaman{margin-top:22px}
+
+/* langkah */
+.langkah{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(18px,3vw,40px);align-items:start;padding:22px 0;border-bottom:1px dashed var(--garis)}
+.langkah:last-child{border-bottom:0;padding-bottom:4px}
+.langkah.dua{grid-template-columns:minmax(0,1fr) minmax(0,280px) minmax(0,280px)}
+.langkah h3{display:flex;gap:12px;align-items:center;font-size:clamp(21px,2.4vw,26px);color:var(--marun);margin-bottom:8px}
+.langkah h3 b{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe7a3,var(--emas) 60%,var(--emastua));color:var(--gelap);font-size:19px;box-shadow:0 2px 0 var(--gelap)}
+.langkah p{margin:0 0 10px}
+.langkah ul,.langkah ol{margin:0 0 10px;padding-left:1.2em}
+.langkah li{margin-bottom:4px}
+.skrin{margin:0;background:var(--gelap);border-radius:20px;padding:8px;box-shadow:0 14px 30px -16px rgb(61 18 32/.7)}
+.skrin img{border-radius:13px;width:100%}
+.skrin figcaption{color:#f6e3c6;font-size:13px;text-align:center;padding:6px 4px 2px}
+.tip{background:#fff;border:1px solid var(--garis);border-left:5px solid var(--emas);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:16px}
+.tip b:first-child{color:var(--marun)}
+.amaran{border-left-color:var(--marun2)}
+
+/* formula */
+.formula{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.kad-f{background:#fff;border:1px solid var(--garis);border-radius:18px;padding:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start}
+.permata{grid-row:span 3;width:54px;height:60px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:grid;place-items:center;font:700 18px Fredoka,sans-serif;color:#fff;text-shadow:0 1px 2px rgb(0 0 0/.4)}
+.kad-f h3{font-size:19px;color:var(--gelap)}
+.kad-f .s{font-size:15px;color:var(--lembut)}
+.kad-f .c{font-size:15px;font-style:italic;border-top:1px dashed var(--garis);padding-top:6px;margin-top:4px;grid-column:2}
+.kad-f .lok{font:600 13px Fredoka,sans-serif;color:var(--emastua)}
+
+/* jadual */
+.jadual{overflow-x:auto;border:1px solid var(--garis);border-radius:14px;background:#fff;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:#f3e3bd;color:var(--gelap);font:600 14px Fredoka,sans-serif;text-align:left;padding:9px 12px}
+td{padding:9px 12px;border-top:1px solid #f0e2c4;vertical-align:top}
+td.n{white-space:nowrap}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:15px;margin:5px 0}
+.bar i{display:block;height:12px;border-radius:99px;background:linear-gradient(90deg,#7cc47f,#3f9b4a)}
+.bar span:last-child{text-align:right;font-weight:700}
+.pil{display:inline-block;font:600 13px Fredoka,sans-serif;border-radius:99px;padding:2px 10px;white-space:nowrap}
+.hijau{background:#d9f0d6;color:#245c29}.jingga{background:#fde5c2;color:#8a4b06}.merah{background:#f8d3d3;color:#8a1f1f}.kelabu{background:#ece7df;color:#5a524a}
+
+/* dua lajur kecil */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.tokguru{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--garis);border-radius:18px;padding:12px 16px;margin-bottom:18px}
+.tokguru img{width:64px;height:64px;border-radius:50%;border:3px solid var(--emas);object-fit:cover;flex:none}
+.tokguru p{margin:0}
+details{background:#fff;border:1px solid var(--garis);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+summary{cursor:pointer;font:600 18px Fredoka,sans-serif;color:var(--marun)}
+details p{margin:8px 0 0}
+footer{background:var(--songket),var(--gelap);color:#f6e3c6;text-align:center;padding:30px 16px;font-size:15px;border-top:6px solid var(--emas)}
+footer .logo{font-size:44px;margin:0 0 6px}
+
+@media(max-width:900px){.formula{grid-template-columns:repeat(2,minmax(0,1fr))}.langkah.dua{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.langkah.dua>div:first-child{grid-column:1/-1}}
+@media(max-width:760px){.kulit .wrap{grid-template-columns:minmax(0,1fr)}.langkah{grid-template-columns:minmax(0,1fr)}.langkah .skrin{max-width:340px;justify-self:center;width:100%}.grid2{grid-template-columns:minmax(0,1fr)}.bab-kepala .untuk{margin-left:0}}
+@media(max-width:560px){.formula{grid-template-columns:minmax(0,1fr)}.langkah.dua{grid-template-columns:minmax(0,1fr)}.wira{gap:6px}.wira figcaption{font-size:13px}.bar{grid-template-columns:7.5em minmax(0,1fr) 3em}table{font-size:14px}}
+@page{size:A4;margin:12mm 0}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html{scroll-behavior:auto}body{background:#fff;font-size:15px}nav.bab,.butang-kulit{display:none}.kulit{margin-top:-12mm;min-height:297mm;display:flex;align-items:flex-end;break-after:page}.kulit .wrap{width:100%;grid-template-columns:minmax(0,1fr);gap:28px}.wira{grid-template-columns:repeat(4,minmax(0,1fr))}.logo{font-size:110px}.bab-kepala{break-before:page}.langkah,.kad-f,details,.halaman>.grid2>div,.jadual,.tokguru{break-inside:avoid}.halaman{box-shadow:none}.langkah{grid-template-columns:minmax(0,1fr) 250px}.langkah.dua{grid-template-columns:minmax(0,1fr) 210px 210px}.formula{grid-template-columns:repeat(2,minmax(0,1fr))}footer{break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+    <script src="/js/lagu.js?v=1" defer></script>
+</head>
+<body>
+
+<header class="kulit">
+  <div class="wrap">
+    <div>
+      <div class="atas">Kemahiran menulis perenggan · Tingkatan 1–3</div>
+      <div class="logo" aria-hidden="true">KEMBARA</div>
+      <h1 class="judul">Buku Panduan Murid &amp; Guru</h1>
+      <div class="reben">Mengembara Mencari Isi, Menjana Karangan Berkualiti</div>
+      <p class="lead">Panduan langkah demi langkah untuk bermain dua permainan KEMBARA dan untuk guru memantau kemajuan murid. Semua gambar ialah skrin sebenar permainan.</p>
+      <div class="butang-kulit">
+        <a class="btn emas" href="#murid1">Saya murid</a>
+        <a class="btn kertas" href="#guru">Saya guru</a>
+        <a class="btn kertas" href="/">Main KEMBARA</a>
+      </div>
+    </div>
+    <div class="wira">
+      <figure><img src="/images/panduan/adi.webp" alt="Watak Adi"><figcaption>Adi</figcaption></figure>
+      <figure><img src="/images/panduan/iskandar.webp" alt="Watak Iskandar"><figcaption>Iskandar</figcaption></figure>
+      <figure><img src="/images/panduan/aisyah.webp" alt="Watak Aisyah"><figcaption>Aisyah</figcaption></figure>
+      <figure><img src="/images/panduan/melati.webp" alt="Watak Melati"><figcaption>Melati</figcaption></figure>
+    </div>
+  </div>
+</header>
+
+<nav class="bab" aria-label="Bab">
+  <div class="wrap">
+    <a href="#mula">Bermula</a>
+    <a href="#formula">Formula KEMBARA</a>
+    <a href="#murid1">Game 1</a>
+    <a href="#murid2">Game 2</a>
+    <a href="#guru">Panduan guru</a>
+    <a href="#soalan">Soalan lazim</a>
+  </div>
+</nav>
+
+<!-- BAB 1 -->
+<div class="bab-kepala" id="mula"><div class="wrap"><span class="no">I</span><div><h2>Sebelum bermula</h2><p>Apa yang diperlukan dan cara membuka permainan.</p></div><span class="untuk">Murid &amp; guru</span></div></div>
+<section class="isi"><div class="wrap">
+  <div class="halaman">
+    <div class="langkah">
+      <div>
+        <h3><b>1</b>Buka laman KEMBARA</h3>
+        <p>Buka pelayar (Chrome, Edge atau Safari) di komputer, tablet atau telefon, kemudian taip alamat:</p>
+        <p><a href="https://kembara.onrender.com"><b>kembara.onrender.com</b></a></p>
+        <p>Halaman pertama ialah <b>Pilih Permainan</b>. Di sini ada formula KEMBARA dan dua permainan:</p>
+        <ul>
+          <li><b>Permainan 1 · Misteri Enam Khazanah</b>: pengembaraan 3D. Jelajah enam lokasi istana dan bina ayat untuk membuka peti khazanah.</li>
+          <li><b>Permainan 2 · Balai Bahasa &amp; Istana Manuskrip</b>: susun ayat dan pulihkan perenggan yang hilang, mengikut tahap.</li>
+        </ul>
+        <div class="tip"><b>Tip:</b> Kali pertama dibuka, laman mungkin mengambil masa hingga satu minit untuk dimuatkan. Tunggu sebentar, kemudian muat semula jika perlu.</div>
+        <div class="tip"><b>Telefon:</b> Kedua-dua permainan boleh dimainkan di telefon. Game 1 menggunakan joystick dan butang di skrin.</div>
+      </div>
+      <figure class="skrin"><img src="/images/panduan/pilih.jpg" alt="Halaman Pilih Permainan"><figcaption>Halaman Pilih Permainan</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<!-- BAB 2 -->
+<div class="bab-kepala" id="formula"><div class="wrap"><span class="no">II</span><div><h2>Formula KEMBARA</h2><p>Enam langkah membina satu perenggan isi. Setiap langkah ialah satu ayat dan satu khazanah.</p></div><span class="untuk">Murid &amp; guru</span></div></div>
+<section class="isi"><div class="wrap">
+  <div class="halaman">
+    <p style="margin-top:6px">Contoh di bawah ialah perenggan model bagi isi <b>T1-01-I1 · Menambah ilmu pengetahuan</b> (Tingkatan 1, topik Membaca).</p>
+    <div class="formula">
+      <div class="kad-f"><span class="permata" style="background:linear-gradient(#ff5c8a,#c4134a)">KE</span><h3>Kenal pasti isi</h3><span class="s">Apakah isi utama?</span><span class="lok">Balai Penghadapan · Delima</span><span class="c">Antara manfaatnya termasuklah menambah ilmu pengetahuan.</span></div>
+      <div class="kad-f"><span class="permata" style="background:linear-gradient(#4fd17f,#14833e)">M</span><h3>Mengapa</h3><span class="s">Mengapakah perkara ini penting?</span><span class="lok">Perpustakaan Diraja · Zamrud</span><span class="c">Hal ini demikian kerana buku mengandungi pelbagai maklumat.</span></div>
+      <div class="kad-f"><span class="permata" style="background:linear-gradient(#5b8cff,#1d47b8)">B</span><h3>Bagaimana</h3><span class="s">Bagaimanakah perkara ini dilakukan?</span><span class="lok">Taman Larangan · Nilam</span><span class="c">Hal ini dapat dilakukan dengan membaca bahan ilmiah setiap hari.</span></div>
+      <div class="kad-f"><span class="permata" style="background:linear-gradient(#ffc24a,#d98400)">A</span><h3>Apa contoh</h3><span class="s">Apakah contoh yang sesuai?</span><span class="lok">Gua Misteri · Topaz</span><span class="c">Contoh yang berkaitan ialah buku sains tentang sistem suria.</span></div>
+      <div class="kad-f"><span class="permata" style="background:linear-gradient(#f4f1ea,#b9b2a6);color:#3d1220;text-shadow:none">R</span><h3>Reaksi / kesan</h3><span class="s">Apakah kesan daripada tindakan ini?</span><span class="lok">Sungai Hikmah · Mutiara</span><span class="c">Kesannya, pengetahuan murid semakin luas.</span></div>
+      <div class="kad-f"><span class="permata" style="background:linear-gradient(#b277e8,#6a2ca8)">A</span><h3>Akhiri dengan penegasan</h3><span class="s">Apakah rumusan bagi isi tersebut?</span><span class="lok">Menara Diraja · Kecubung</span><span class="c">Jelaslah bahawa menambah ilmu pengetahuan merupakan aspek penting dalam konteks ini.</span></div>
+    </div>
+    <h3 style="color:var(--marun);margin:26px 0 8px;font-size:22px">Penanda wacana yang membantu</h3>
+    <div class="jadual"><table>
+      <tr><th>Langkah</th><th>Contoh penanda</th></tr>
+      <tr><td class="n"><b>KE</b></td><td>merupakan, ialah, adalah, salah satu, antara, faedah, kepentingan, manfaat, termasuklah</td></tr>
+      <tr><td class="n"><b>M</b></td><td>hal ini demikian kerana, hal ini dikatakan demikian kerana, disebabkan oleh, berpunca daripada</td></tr>
+      <tr><td class="n"><b>B</b></td><td>dengan cara, melalui, menerusi, boleh, hendaklah, perlulah, secara</td></tr>
+      <tr><td class="n"><b>A (contoh)</b></td><td>contohnya, misalnya, sebagai contoh, umpamanya, seperti, contoh yang berkaitan</td></tr>
+      <tr><td class="n"><b>R</b></td><td>kesannya, akibatnya, natijahnya, hasilnya, impaknya, dengan itu, semakin</td></tr>
+      <tr><td class="n"><b>A (penegasan)</b></td><td>tegasnya, jelaslah, kesimpulannya, tuntasnya, pendek kata, oleh itu, justeru</td></tr>
+    </table></div>
+  </div>
+</div></section>
+
+<!-- BAB 3 -->
+<div class="bab-kepala" id="murid1"><div class="wrap"><span class="no">III</span><div><h2>Game 1 · Misteri Enam Khazanah</h2><p>Jelajah istana, buka enam peti dengan ayat KEMBARA, kemudian siapkan Manuskrip Agung dan dapatkan sijil.</p></div><span class="untuk">Untuk murid</span></div></div>
+<section class="isi"><div class="wrap">
+  <div class="halaman">
+    <div class="tokguru"><img src="/images/panduan/senyum.webp" alt="Tok Guru"><p><b>Ingat:</b> satu permainan = satu isi = enam ayat. Satu subtopik ada tiga isi (18 markah). Setiap jawapan dihantar <b>sekali sahaja</b> dan terus direkod. Markah dan jawapan betul dipaparkan di <b>akhir permainan</b>.</p></div>
+
+    <div class="langkah">
+      <div>
+        <h3><b>1</b>Masukkan nama &amp; pilih watak</h3>
+        <p>Di menu utama tekan <b>Mula</b>. Pilih nama anda daripada senarai kelas (jika guru sudah memasukkannya) atau taip nama anda.</p>
+        <p>Pilih satu daripada empat watak: <b>Adi</b> atau <b>Iskandar</b> (Pahlawan), <b>Aisyah</b> atau <b>Melati</b> (Srikandi). Tekan <b>Seterusnya</b>.</p>
+        <div class="tip"><b>Penting:</b> Pilih nama yang betul daripada senarai supaya markah anda sampai kepada guru, walaupun anda bertukar komputer atau telefon.</div>
+      </div>
+      <figure class="skrin"><img src="/images/panduan/watak.jpg" alt="Skrin pilih watak"><figcaption>Langkah 1/3 · Pilih watak</figcaption></figure>
+    </div>
+
+    <div class="langkah dua">
+      <div>
+        <h3><b>2</b>Pilih tingkatan, topik dan isi</h3>
+        <p>Tekan tab <b>Tingkatan 1</b>, <b>2</b> atau <b>3</b>. Setiap tingkatan ada 10 topik, seperti Membaca, Kesihatan, Alam Sekitar dan Teknologi.</p>
+        <p>Pilih satu topik, kemudian pilih satu daripada tiga isi. Setiap isi ada kod, contohnya <b>T1-01-I1</b>. Tekan <b>Mulakan Pengembaraan</b>.</p>
+        <p>Isi yang sudah selesai akan menunjukkan markah anda, jadi anda tahu isi mana yang belum dimainkan.</p>
+      </div>
+      <figure class="skrin"><img src="/images/panduan/topik.jpg" alt="Skrin pilih tingkatan dan topik"><figcaption>Langkah 2/3 · Tingkatan &amp; topik</figcaption></figure>
+      <figure class="skrin"><img src="/images/panduan/isi.jpg" alt="Skrin pilih isi"><figcaption>Langkah 3/3 · Pilih isi</figcaption></figure>
+    </div>
+
+    <div class="langkah">
+      <div>
+        <h3><b>3</b>Dengar Penjaga Khazanah &amp; buka peta</h3>
+        <p>Penjaga Khazanah di istana akan menerangkan misi. Selepas itu buka <b>Peta Kerajaan</b>.</p>
+        <p>Ada enam lokasi, satu untuk setiap langkah KEMBARA. Hanya lokasi yang terbuka boleh dimasuki. Lokasi seterusnya terbuka selepas misi sebelumnya selesai.</p>
+        <p>Selepas enam khazanah dikumpul, <b>Istana Agung</b> terbuka untuk Peti Agung.</p>
+      </div>
+      <figure class="skrin"><img src="/images/panduan/peta.jpg" alt="Peta Kerajaan"><figcaption>Peta Kerajaan dengan enam lokasi</figcaption></figure>
+    </div>
+
+    <div class="langkah">
+      <div>
+        <h3><b>4</b>Bergerak di dalam lokasi</h3>
+        <div class="jadual"><table>
+          <tr><th>Tindakan</th><th>Komputer</th><th>Telefon / tablet</th></tr>
+          <tr><td>Berjalan</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td><td>Joystick kiri bawah</td></tr>
+          <tr><td>Lari</td><td><kbd>Shift</kbd></td><td>Butang <b>Lari</b></td></tr>
+          <tr><td>Lompat</td><td><kbd>Space</kbd></td><td>Butang <b>Lompat</b></td></tr>
+          <tr><td>Buka peti</td><td><kbd>E</kbd></td><td>Butang <b>Interaksi</b></td></tr>
+          <tr><td>Pusing kamera</td><td>Seret tetikus</td><td>Seret skrin</td></tr>
+        </table></div>
+        <p>Jalan ke arah <b>peti yang bercahaya</b>. Apabila cukup dekat, arahan "Tekan E atau butang Interaksi" akan muncul.</p>
+        <div class="tip"><b>Bonus:</b> Setiap lokasi ada dua peti biru. Setiap satu memberi +20 syiling (sekali sahaja).</div>
+      </div>
+      <figure class="skrin"><img src="/images/panduan/jelajah.jpg" alt="Watak di Balai Penghadapan"><figcaption>Balai Penghadapan: cari peti bercahaya</figcaption></figure>
+    </div>
+
+    <div class="langkah dua">
+      <div>
+        <h3><b>5</b>Selesaikan cabaran peti (3 bahagian)</h3>
+        <ol>
+          <li><b>Cari kata kunci:</b> pilih tepat empat kata kunci yang berkaitan dengan topik, kemudian tekan <b>Hantar Jawapan</b>.</li>
+          <li><b>Susun frasa:</b> tekan frasa mengikut urutan supaya menjadi ayat yang gramatis. Tekan frasa dalam kotak jawapan untuk mengeluarkannya semula.</li>
+          <li><b>Bina ayat:</b> tulis ayat anda sendiri untuk menjawab soalan langkah itu. Parafrasa yang betul diterima.</li>
+        </ol>
+        <div class="tip amaran"><b>Sekali cuba sahaja:</b> selepas anda memilih atau menulis jawapan, tekan <b>Hantar Jawapan</b>. Jawapan terus direkod dan anda ke bahagian seterusnya. Betul atau salah <b>tidak dipaparkan</b> semasa bermain: markah (betul 1, salah 0) dan jawapan betul dipaparkan di laporan akhir.</div>
+        <p>Ayat dinilai daripada 100 markah (dipaparkan di laporan akhir):</p>
+        <div class="bar"><span>Fungsi ayat</span><i style="width:100%"></i><span>30</span></div>
+        <div class="bar"><span>Tema</span><i style="width:83%"></i><span>25</span></div>
+        <div class="bar"><span>Tatabahasa</span><i style="width:67%"></i><span>20</span></div>
+        <div class="bar"><span>Kejelasan</span><i style="width:50%"></i><span>15</span></div>
+        <div class="bar"><span>Ejaan &amp; tanda baca</span><i style="width:33%"></i><span>10</span></div>
+        <div class="tip"><b>Petua ayat lulus:</b> mulakan dengan huruf besar, guna penanda wacana langkah itu, masukkan sekurang-kurangnya satu kata kunci topik, tulis sekurang-kurangnya 8 patah perkataan, dan akhiri dengan noktah.</div>
+      </div>
+      <figure class="skrin"><img src="/images/panduan/kata-kunci.jpg" alt="Cari kata kunci"><figcaption>Bahagian 1 · Cari kata kunci</figcaption></figure>
+    </div>
+
+    <div class="langkah">
+      <div>
+        <h3><b>6</b>Dapatkan khazanah</h3>
+        <p>Selepas anda menekan <b>Hantar Ayat</b>, peti terus dibuka. Anda mendapat <b>permata</b> dan <b>100 syiling</b>, dan ayat anda disimpan untuk Manuskrip Agung. Skrin ini hanya memaklumkan bahawa jawapan telah direkod.</p>
+        <p>Tekan <b>Seterusnya</b> untuk ke lokasi berikutnya, atau <b>Terus Menjelajah</b> untuk mencari peti bonus.</p>
+      </div>
+      <figure class="skrin"><img src="/images/panduan/ganjaran.jpg" alt="Khazanah diperoleh"><figcaption>Khazanah diperoleh, jawapan direkod</figcaption></figure>
+    </div>
+
+    <div class="langkah">
+      <div>
+        <h3><b>7</b>Peti Agung &amp; Semakan Akhir</h3>
+        <p>Di Istana Agung, buka Peti Agung. Enam ayat anda dicantum menjadi satu perenggan.</p>
+        <p>Sebelum menyemak, anda <b>boleh menyunting</b> mana-mana ayat supaya idea bersambung dan tema konsisten. Pratonton perenggan dikemas kini semasa anda menaip.</p>
+        <p>Tekan <b>Semakan Akhir</b>, kemudian <b>Hantar</b>. Semakan akhir dibuat <b>sekali sahaja</b> dan anda terus ke laporan.</p>
+        <div class="tip"><b>Markah:</b> setiap ayat betul 1 markah, setiap ayat salah atau kosong 0 markah. Jumlah maksimum 6 bagi satu isi.</div>
+      </div>
+      <figure class="skrin"><img src="/images/panduan/laporan-komponen.jpg" alt="Markah setiap komponen dalam laporan"><figcaption>Markah setiap komponen: ✓ 1 atau ✗ 0</figcaption></figure>
+    </div>
+
+    <div class="langkah dua">
+      <div>
+        <h3><b>8</b>Laporan, sijil &amp; isi seterusnya</h3>
+        <p>Laporan menunjukkan <b>Markah isi</b> (daripada 6), <b>Markah subtopik</b> (daripada 18), markah keseluruhan dan <b>Markah cabaran peti</b>. Tekan setiap langkah (KE, M, B, A, R, A) untuk melihat markah kata kunci, susun frasa dan bina ayat, berserta <b>jawapan betul</b> bagi bahagian yang salah. Bandingkan juga dengan perenggan model.</p>
+        <ol>
+          <li><b>Salin Perenggan</b> dan hantar kepada guru (WhatsApp atau Google Classroom).</li>
+          <li><b>Lihat Sijil</b> Pahlawan Bahasa anda.</li>
+          <li>Tekan <b>Isi Seterusnya</b> untuk isi kedua dan ketiga topik yang sama.</li>
+        </ol>
+        <p><b>Topik Baharu</b> memilih topik lain tanpa memadam rekod isi anda.</p>
+      </div>
+      <figure class="skrin"><img src="/images/panduan/laporan.jpg" alt="Laporan markah"><figcaption>Laporan markah</figcaption></figure>
+      <figure class="skrin"><img src="/images/panduan/sijil.jpg" alt="Sijil Pahlawan Bahasa"><figcaption>Sijil Pahlawan Bahasa</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<!-- BAB 4 -->
+<div class="bab-kepala" id="murid2"><div class="wrap"><span class="no">IV</span><div><h2>Game 2 · Balai Bahasa &amp; Istana Manuskrip</h2><p>Dua permainan bertahap: susun ayat mengikut fungsi, dan pulihkan ayat yang hilang dalam manuskrip.</p></div><span class="untuk">Untuk murid</span></div></div>
+<section class="isi"><div class="wrap">
+  <div class="halaman">
+    <div class="langkah">
+      <div>
+        <h3><b>1</b>Daftar &amp; pilih tahap</h3>
+        <p>Tekan <b>Mula</b>, pilih nama anda dan watak (<b>Wira</b> atau <b>Srikandi</b>). Tok Guru akan menunjukkan dua permainan, setiap satu dengan tiga tahap.</p>
+        <p>Mulakan dengan <b>Tahap 1</b>. Tahap seterusnya terbuka selepas semua set diselesaikan.</p>
+        <div class="jadual"><table>
+          <tr><th>Tahap</th><th>Tugasan</th><th>Masa</th></tr>
+          <tr><td colspan="3"><b>Balai Bahasa · Arena Susun Ayat</b></td></tr>
+          <tr><td>1 Pengembara Muda</td><td>Padankan enam ayat dengan label KE, M, B, A, R, A (3 set)</td><td class="n">8 minit</td></tr>
+          <tr><td>2 Pendekar Bahasa</td><td>Susun enam ayat rawak tanpa label (3 set)</td><td class="n">12 minit</td></tr>
+          <tr><td>3 Adiwira Bahasa</td><td>Pilih enam daripada sepuluh kad; empat ialah pengganggu (3 set)</td><td class="n">Tiada had</td></tr>
+          <tr><td colspan="3"><b>Istana Manuskrip · Misi Pulihkan Manuskrip</b></td></tr>
+          <tr><td>1 Pemulih Manuskrip</td><td>Bina satu ayat yang hilang (3 manuskrip)</td><td class="n">10 minit</td></tr>
+          <tr><td>2 Penulis Istana</td><td>Bina tiga ayat yang hilang (2 manuskrip)</td><td class="n">20 minit</td></tr>
+          <tr><td>3 Mahaguru Karangan</td><td>Bina enam ayat sendiri bagi setiap isi: tiga perenggan</td><td class="n">Tiada had</td></tr>
+        </table></div>
+        <div class="tip"><b>Tutorial:</b> Setiap tahap ada butang <b>Tutorial</b> untuk latihan tanpa markah.</div>
+      </div>
+      <figure class="skrin"><img src="/images/panduan/g2-menu.jpg" alt="Menu tahap Game 2"><figcaption>Pilih permainan dan tahap</figcaption></figure>
+    </div>
+
+    <div class="langkah dua">
+      <div>
+        <h3><b>2</b>Arena Susun Ayat</h3>
+        <p>Tekan satu <b>kad ayat</b>, kemudian tekan <b>ruang</b> yang sesuai (atau seret kad ke ruang). Isi keenam-enam ruang, kemudian tekan <b>Hantar Jawapan</b>.</p>
+        <ul>
+          <li>Tekan <b>Hantar Jawapan</b>. Jawapan dihantar <b>sekali sahaja</b>.</li>
+          <li>Jawapan terus direkod dan anda ke set seterusnya. Betul atau salah tidak dipaparkan semasa bermain.</li>
+          <li>Markah dan jawapan betul dipaparkan di skrin <b>Keputusan</b> pada akhir tahap.</li>
+        </ul>
+        <p><b>Nota</b> memaparkan jadual formula KEMBARA. Baca nota sebelum menekan Hantar Jawapan.</p>
+      </div>
+      <figure class="skrin"><img src="/images/panduan/g2-arena.jpg" alt="Arena Susun Ayat"><figcaption>Ruang KE, M, B, A, R, A</figcaption></figure>
+    </div>
+
+    <div class="langkah">
+      <div>
+        <h3><b>3</b>Misi Pulihkan Manuskrip</h3>
+        <p>Baca keseluruhan perenggan. Pada ruang kosong, tulis ayat yang sesuai dengan fungsinya, kemudian tekan <b>Hantar Ayat</b>.</p>
+        <p>Tulis ayat, kemudian tekan <b>Hantar Ayat</b>. Setiap ayat dihantar <b>sekali sahaja</b> dan ditanda <b>✔ Direkod</b>. Ayat dinilai daripada 4 (<b>fungsi</b>, <b>relevansi</b>, <b>tatabahasa</b>, <b>kesinambungan</b>), tetapi markah hanya dipaparkan di skrin Keputusan. Gunakan <b>Pratonton Perenggan</b> untuk membaca perenggan penuh sebelum menghantar.</p>
+        <p>Perlu berhenti? Tekan <b>Simpan dan Keluar</b>, kemudian <b>Sambung</b> dari menu utama.</p>
+      </div>
+      <figure class="skrin"><img src="/images/panduan/g2-pulih.jpg" alt="Misi Pulihkan Manuskrip"><figcaption>Bina ayat yang hilang</figcaption></figure>
+    </div>
+
+    <div class="langkah">
+      <div>
+        <h3><b>4</b>Keputusan &amp; Pasport KEMBARA</h3>
+        <p>Selepas setiap tahap, skrin Keputusan menunjukkan skor, masa, komponen lemah dan kategori. <b>Lihat Kesalahan</b> menyenaraikan ruang atau ayat yang salah.</p>
+        <p><b>Pasport KEMBARA</b> mengumpul keputusan keenam-enam tahap di satu tempat.</p>
+        <div class="tip"><b>Nota:</b> Kategori dalam permainan ialah panduan dalaman, bukan TP rasmi PBD.</div>
+      </div>
+      <figure class="skrin"><img src="/images/panduan/g2-pasport.jpg" alt="Pasport KEMBARA"><figcaption>Pasport KEMBARA</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<!-- BAB 5 -->
+<div class="bab-kepala" id="guru"><div class="wrap"><span class="no">V</span><div><h2>Panduan guru</h2><p>Sediakan senarai kelas, pantau kemajuan dan semak ayat yang memerlukan penilaian guru.</p></div><span class="untuk">Untuk guru</span></div></div>
+<section class="isi"><div class="wrap">
+  <div class="halaman">
+    <div class="langkah">
+      <div>
+        <h3><b>1</b>Masuk ke halaman guru</h3>
+        <p>Buka <b>kembara.onrender.com/guru</b>, atau tekan pautan <b>Halaman guru</b> di bawah halaman pilih permainan (atau <b>Mod Guru</b> dalam Game 2). Masukkan <b>PIN guru</b>.</p>
+        <p>PIN ditetapkan oleh pentadbir laman. Jika halaman memaparkan "Halaman guru belum diaktifkan", PIN belum ditetapkan.</p>
+        <div class="tip amaran"><b>Keselamatan:</b> Jangan kongsi PIN dengan murid. Tekan <b>Log keluar</b> selepas menggunakan komputer bersama.</div>
+        <h3 style="margin-top:20px"><b>2</b>Masukkan senarai murid</h3>
+        <p>Dalam bahagian <b>Senarai murid</b>, taip nama kelas (contoh: 2 Bestari) dan tampal nama murid, <b>satu nama setiap baris</b>. Tekan <b>Tambah ke senarai</b>.</p>
+        <p>Murid akan memilih nama sendiri semasa mula bermain. Rekod daripada komputer atau telefon berlainan dicantum bagi murid yang sama. Murid yang belum bermain tetap muncul sebagai "Belum bermain".</p>
+      </div>
+      <figure class="skrin"><img src="/images/panduan/guru-rekod.jpg" alt="Halaman guru: rekod murid"><figcaption>Statistik &amp; rekod murid</figcaption></figure>
+    </div>
+
+    <div class="langkah">
+      <div>
+        <h3><b>3</b>Baca rekod murid</h3>
+        <p>Jadual <b>Rekod murid</b> menggabungkan kedua-dua permainan. Tapis mengikut <b>Kelas</b>.</p>
+        <ul>
+          <li><b>Game 1</b>: markah semakan akhir dan bilangan khazanah (contoh: 92% · 6/6 khazanah · sijil).</li>
+          <li><b>Game 2</b>: purata skor terbaik setiap tahap.</li>
+          <li><b>Status</b>: <span class="pil merah">Belum bermain</span> <span class="pil jingga">Sedang bermain</span> <span class="pil hijau">Selesai</span>. Selesai bermaksud sijil Game 1 dan enam tahap Game 2.</li>
+        </ul>
+        <p>Label <span class="pil jingga">tidak berdaftar</span> bermaksud murid menaip nama sendiri, bukan memilih dari senarai.</p>
+        <h3 style="margin-top:20px"><b>4</b>Game 1: kemajuan &amp; manuskrip</h3>
+        <p>Jadual <b>Kemajuan pemain</b> menunjukkan watak, topik, <b>ID isi</b> (contoh T1-01-I1), misi selesai, <b>markah komponen</b> (semasa membuka peti → semakan akhir, daripada 6), syiling, markah akhir dan sijil. Tekan <b>Manuskrip …</b> untuk membaca perenggan murid.</p>
+      </div>
+      <figure class="skrin"><img src="/images/panduan/guru-kemajuan.jpg" alt="Kemajuan Game 1 dan Game 2"><figcaption>Kemajuan Game 1 &amp; Game 2</figcaption></figure>
+    </div>
+
+    <div class="grid2" style="padding-top:22px">
+      <div>
+        <h3 style="color:var(--marun);font-size:22px;margin-bottom:8px">Ayat perlu disemak (Game 1)</h3>
+        <p>Jika penilai automatik tidak pasti (tiada penanda fungsi dan tiada kata tema), ayat masuk ke bahagian <b>Ayat perlu disemak</b> tanpa markah. Baca ayat itu, beri markah <b>0–100</b>, tulis ulasan (pilihan) dan tekan <b>Simpan</b>.</p>
+        <h3 style="color:var(--marun);font-size:22px;margin:18px 0 8px">Jawapan menunggu pengesahan (Game 2)</h3>
+        <p>Ayat yang sistem tidak pasti dan perenggan Tahap 3 dihantar ke sini. Masukkan <b>skor akhir</b>, tulis ulasan (pilihan) dan tekan <b>Sahkan</b>.</p>
+        <p>Tekan <b>Eksport Excel/CSV</b> untuk memuat turun rekod Game 2.</p>
+      </div>
+      <div>
+        <h3 style="color:var(--marun);font-size:22px;margin-bottom:8px">Peta penguasaan (Game 2)</h3>
+        <p>Dikira daripada percubaan pertama bagi setiap komponen (KE, M, B, A1 = contoh, R, A2 = penegasan):</p>
+        <div class="jadual"><table>
+          <tr><th>Warna</th><th>Maksud</th></tr>
+          <tr><td><span class="pil hijau">Hijau</span></td><td>80% ke atas: menguasai</td></tr>
+          <tr><td><span class="pil jingga">Jingga</span></td><td>50–79%: perlu latihan</td></tr>
+          <tr><td><span class="pil merah">Merah</span></td><td>Bawah 50%: perlu bimbingan</td></tr>
+          <tr><td><span class="pil kelabu">Kelabu</span></td><td>Belum ada bukti</td></tr>
+        </table></div>
+        <p>Kotak <b>Komponen paling lemah</b> di bahagian atas membantu memilih fokus PdP seterusnya.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="halaman">
+    <h3 style="color:var(--marun);font-size:24px;margin:6px 0 14px">Cadangan aliran PdP satu sesi</h3>
+    <div class="jadual"><table>
+      <tr><th>Fasa</th><th>Guru</th><th>Murid</th></tr>
+      <tr><td class="n"><b>Sebelum</b></td><td>Masukkan senarai kelas. Pilih tingkatan dan topik untuk kelas.</td><td>Buka laman di peranti masing-masing.</td></tr>
+      <tr><td class="n"><b>Set induksi</b></td><td>Terangkan formula KEMBARA menggunakan Bab II.</td><td>Baca contoh perenggan model.</td></tr>
+      <tr><td class="n"><b>Aktiviti 1</b></td><td>Pantau rekod murid secara langsung.</td><td>Game 2 Arena Tahap 1: kenal fungsi ayat.</td></tr>
+      <tr><td class="n"><b>Aktiviti 2</b></td><td>Semak ayat dalam "Ayat perlu disemak".</td><td>Game 1: satu isi bagi topik yang dipilih.</td></tr>
+      <tr><td class="n"><b>Penutup</b></td><td>Bincang komponen paling lemah bersama kelas.</td><td>Salin perenggan dan hantar kepada guru.</td></tr>
+      <tr><td class="n"><b>Susulan</b></td><td>Tetapkan isi 2 dan 3 sebagai kerja rumah.</td><td>Lengkapkan subtopik (18 markah).</td></tr>
+    </table></div>
+  </div>
+</div></section>
+
+<!-- BAB 6 -->
+<div class="bab-kepala" id="soalan"><div class="wrap"><span class="no">VI</span><div><h2>Soalan lazim</h2><p>Masalah biasa dan cara menyelesaikannya.</p></div><span class="untuk">Murid &amp; guru</span></div></div>
+<section class="isi"><div class="wrap">
+  <div class="halaman">
+    <details open><summary>Adakah kemajuan saya disimpan?</summary><p>Ya. Kemajuan disimpan dalam peranti anda dan dihantar ke pelayan. Tekan <b>Sambung</b> di menu utama untuk meneruskan. Jika anda bertukar peranti, pilih nama yang sama daripada senarai kelas.</p></details>
+    <details open><summary>Watak saya tidak bergerak.</summary><p>Klik sekali pada skrin permainan dahulu, kemudian tekan <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>. Di telefon, gunakan joystick di sudut kiri bawah.</p></details>
+    <details open><summary>Saya rasa ayat saya betul tetapi dapat 0 markah.</summary><p>Semak lima perkara: huruf besar di awal, penanda wacana langkah itu, kata kunci topik, sekurang-kurangnya 8 patah perkataan, dan noktah di akhir. Jawapan tidak boleh disemak semula, tetapi guru boleh melihat ayat anda dan menilainya bersama anda.</p></details>
+    <details open><summary>Boleh saya cuba semula soalan yang salah?</summary><p>Tidak. Setiap soalan dijawab sekali sahaja supaya markah menunjukkan kefahaman sebenar. Betul atau salah dipaparkan di laporan akhir bersama jawapan betul. Mainkan isi lain atau topik baharu untuk berlatih lagi.</p></details>
+    <details open><summary>Ayat saya betul dari segi bahasa, tetapi markah 0?</summary><p>Sistem turut menyemak <b>maksud</b> ayat. Ayat yang bertentangan dengan isi (contoh: "bersenam menyebabkan badan menjadi lemah" bagi isi meningkatkan kecergasan) diberi 0 markah. Pastikan ayat menyokong isi.</p></details>
+    <details open><summary>Bagaimana mematikan lagu?</summary><p>Tekan butang <b>🔊</b> di tepi kanan skrin untuk senyapkan lagu, dan tekan sekali lagi (<b>🔇</b>) untuk hidupkan semula. Lagu bermula selepas anda menyentuh atau menekan skrin buat kali pertama.</p></details>
+    <details open><summary>Laman lambat atau kosong.</summary><p>Tunggu sehingga satu minit pada kali pertama dibuka, kemudian muat semula halaman. Pastikan sambungan internet stabil.</p></details>
+    <details open><summary>Muncul "Mod offline".</summary><p>Permainan masih boleh dimainkan dan kemajuan disimpan dalam peranti, tetapi guru belum dapat melihatnya. Semak sambungan internet, kemudian muat semula halaman dan tekan <b>Sambung</b>.</p></details>
+    <details open><summary>Bagaimana mematikan bunyi?</summary><p>Game 1: tekan <b>Tetapan</b> dan matikan kesan bunyi atau muzik latar. Game 2: tekan butang <b>Bunyi</b>.</p></details>
+    <details open><summary>Saya guru, tetapi nama murid tiada dalam rekod.</summary><p>Murid mungkin menaip nama sendiri. Cari nama itu dengan label "tidak berdaftar". Minta murid memilih nama daripada senarai pada sesi seterusnya.</p></details>
+  </div>
+</div></section>
+
+<footer>
+  <div class="logo" aria-hidden="true">KEMBARA</div>
+  <div>Buku Panduan Murid &amp; Guru · Bahasa Melayu Tingkatan 1–3</div>
+  <div style="margin-top:6px"><a href="https://kembara.onrender.com" style="color:var(--emas2)">kembara.onrender.com</a></div>
+</footer>
+</body>
+</html>

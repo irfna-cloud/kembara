@@ -13,6 +13,21 @@ function petunjuk(cfg, bank, i, cubaan) {
     return p;
 }
 
+// salinan SentenceEvaluator::maknaNegatif
+function maknaNegatif(m, w) {
+    if (w.some((x) => m.syarat.includes(x))) return null;
+    for (let i = 0; i < w.length; i++) {
+        const dua = i + 1 < w.length ? `${w[i]} ${w[i + 1]}` : null;
+        const neg = m.negatif.includes(w[i]) ? w[i] : dua && m.negatif.includes(dua) ? dua : null;
+        if (neg && !w.slice(Math.max(0, i - 6), i).some((x) => m.pembatal.includes(x))) return neg;
+        if (m.penafi.includes(w[i])) {
+            const k = w.slice(i + 1, i + 3).find((x) => m.positif.includes(x));
+            if (k) return `${w[i]} ${k}`;
+        }
+    }
+    return null;
+}
+
 export function semakOffline(cfg, bank, i, ayatAsal, cubaan = 1) {
     const m = cfg.misi[i];
     const R = cfg.rubrik;
@@ -86,6 +101,13 @@ export function semakOffline(cfg, bank, i, ayatAsal, cubaan = 1) {
     if (norm(bank.misi[i].frasa.join(' ')) === teks) {
         markah = Math.min(markah, 70);
         isu.push('Ayat ini sama dengan frasa yang disusun. Bina ayat anda sendiri dengan menambah idea baharu.');
+    }
+    const rujukan = norm(bank.misi.map((x) => (x.frasa || []).join(' ')).join(' '));
+    const tanda = cfg.makna && rujukan ? maknaNegatif(cfg.makna, kata) : null;
+    if (tanda && !maknaNegatif(cfg.makna, rujukan.split(' '))) {
+        pecahan.tema = 0;
+        markah = Math.min(fungsi + tb + kj + ej, 45);
+        isu.push(`Maksud ayat bertentangan dengan isi ("${tanda}"). Ayat perlu menyokong isi, bukan menyatakan kesan buruk atau perbuatan yang berlawanan.`);
     }
     const status = markah >= 80 && fungsi && tema ? 'betul' : markah >= 50 ? 'hampir' : 'salah';
     return out(status, markah, pecahan, isu);

@@ -112,6 +112,7 @@ function skrinMenu() {
                 <button class="btn utama" data-bunyi data-m="mula">Mula Permainan</button>
                 <button class="btn" data-bunyi data-m="sambung" ${S.ada() ? '' : 'disabled'}>Sambung</button>
                 <button class="btn" data-bunyi data-m="cara">Cara Bermain</button>
+                <a class="btn" href="/panduan" target="_blank" rel="noopener">Buku Panduan</a>
                 <button class="btn" data-bunyi data-m="tetapan">Tetapan</button>
                 <a class="btn" href="/">Pilih Permainan Lain</a>
             </div>
@@ -136,13 +137,14 @@ function modalCara() {
             <li>Buka peta dan masuk ke lokasi yang terbuka.</li>
             <li>Bergerak dengan <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> atau joystick. <kbd>Shift</kbd> untuk lari, <kbd>Space</kbd> untuk lompat, <kbd>E</kbd> untuk interaksi. Seret skrin untuk pusing kamera.</li>
             <li>Hampiri peti bercahaya: cari kata kunci, susun frasa, kemudian bina ayat sendiri.</li>
-            <li>Setiap bahagian disemak <b>sekali sahaja</b>. Jawapan betul diberi markah, jawapan salah mendapat 0 markah dan anda terus ke soalan seterusnya.</li>
-            <li>Selepas ayat disemak, peti dibuka: anda dapat permata dan 100 syiling.</li>
+            <li>Setiap bahagian dijawab <b>sekali sahaja</b>. Jawapan terus direkod dan anda ke soalan seterusnya. Betul 1 markah, salah 0 markah. Markah dipaparkan di <b>laporan akhir</b>.</li>
+            <li>Selepas ayat dihantar, peti dibuka: anda dapat permata dan 100 syiling.</li>
             <li>Setiap lokasi ada dua peti bonus biru: +20 syiling setiap satu (sekali sahaja).</li>
             <li>Lengkapkan enam langkah <b>KE → M → B → A → R → A</b>: Kenal pasti isi, Mengapa, Bagaimana, Apa contoh, Reaksi/kesan, Akhiri dengan penegasan.</li>
             <li>Pergi ke Istana Agung untuk membuka Peti Agung, sunting perenggan, dan buat Semakan Akhir (sekali sahaja).</li>
             <li>Lihat markah anda dalam laporan, salin perenggan untuk semakan bersama guru, dan cetak sijil anda.</li>
         </ol>
+        <p class="kabur">Panduan penuh bergambar: <a href="/panduan" target="_blank" rel="noopener">Buku Panduan KEMBARA</a>.</p>
         <div class="baris-butang"><button class="btn utama" data-tutup>Faham</button></div>`);
     $('[data-tutup]', modal).onclick = () => { bunyi.klik(); tutupModal(); };
 }
@@ -487,7 +489,8 @@ function renderCabaran(i, langkah) {
             <p>Pilih <b>empat</b> kata kunci yang berkaitan dengan tema <b>${esc(bank.nama)}</b>.</p>
             <div class="cip-grup">${semua.map((k) => `<button class="cip" data-k="${esc(k)}">${esc(k)}</button>`).join('')}</div>
             <p class="maklum" id="maklum"></p>
-            <div class="baris-butang"><button class="btn utama" data-c="semak">Semak</button></div>`, 'cabaran');
+            <p class="nota-sekali">Jawapan dihantar <b>sekali sahaja</b>. Markah dipaparkan di laporan akhir.</p>
+            <div class="baris-butang"><button class="btn utama" data-c="semak">Hantar Jawapan</button></div>`, 'cabaran');
         $$('.cip', modal).forEach((c) => (c.onclick = () => { if (c.disabled) return; bunyi.klik(); c.classList.toggle('aktif'); }));
         const btn = $('[data-c=semak]', modal);
         btn.onclick = () => {
@@ -501,18 +504,12 @@ function renderCabaran(i, langkah) {
             const ok = tepat === 4;
             misi.kataKunci = true;
             misi.kataKunciBetul = ok;
+            misi.kataKunciPilih = dipilih;
             simpan();
-            $$('.cip', modal).forEach((c) => {
-                c.disabled = true;
-                if (betul.includes(c.dataset.k)) c.classList.add('jawapan-betul');
-                else if (c.classList.contains('aktif')) c.classList.add('silap');
-            });
-            if (ok) bunyi.betul(); else bunyi.salah();
-            $('#maklum').innerHTML = ok
-                ? '<span class="hijau">Betul! Keempat-empat kata kunci tepat.</span>'
-                : `<span class="merah">${tepat}/4 betul: 0 markah.</span> Kata kunci yang betul ditanda hijau. Teruskan ke langkah seterusnya.`;
-            btn.textContent = 'Teruskan';
-            btn.onclick = () => { bunyi.klik(); renderCabaran(i, 2); };
+            // satu cubaan: jawapan terus direkod, markah hanya dipaparkan di laporan akhir
+            bunyi.klik();
+            toast('Jawapan direkod.');
+            renderCabaran(i, 2);
         };
     } else if (langkah === 2) {
         const frasa = bank.misi[i].frasa;
@@ -523,7 +520,8 @@ function renderCabaran(i, langkah) {
             <div class="kotak-jawapan" id="jawapan"><span class="kabur">Tekan frasa di bawah mengikut urutan…</span></div>
             <div class="cip-grup" id="baki">${urutan.map((n) => `<button type="button" class="cip" data-f="${n}">${esc(frasa[n])}</button>`).join('')}</div>
             <p class="maklum" id="maklum"></p>
-            <div class="baris-butang"><button type="button" class="btn utama" data-c="semak">Semak</button></div>`, 'cabaran');
+            <p class="nota-sekali">Jawapan dihantar <b>sekali sahaja</b>. Markah dipaparkan di laporan akhir.</p>
+            <div class="baris-butang"><button type="button" class="btn utama" data-c="semak">Hantar Jawapan</button></div>`, 'cabaran');
         const kotakJ = $('#jawapan', modal), kotakB = $('#baki', modal), kabur = $('#jawapan .kabur', modal);
         let dikunci = false;
         // satu pendengar untuk semua frasa: lebih stabil pada iPhone/iPad berbanding lukis semula butang
@@ -546,16 +544,12 @@ function renderCabaran(i, langkah) {
             const ok = jawapan.every((x, n) => frasa[x] === frasa[n]);
             misi.frasa = true;
             misi.frasaBetul = ok;
+            misi.frasaJawapan = jawapan.map((x) => frasa[x]).join(' ');
             simpan();
             dikunci = true;
-            $$('.cip', modal).forEach((c) => (c.disabled = true));
-            kotakJ.classList.add(ok ? 'betul' : 'salah');
-            if (ok) bunyi.betul(); else bunyi.salah();
-            $('#maklum').innerHTML = ok
-                ? '<span class="hijau">Betul! Urutan frasa tepat.</span>'
-                : `<span class="merah">Urutan belum tepat: 0 markah.</span> Ayat yang betul: <b>${esc(frasa.join(' '))}</b>`;
-            btn.textContent = 'Teruskan';
-            btn.onclick = () => { bunyi.klik(); renderCabaran(i, 3); };
+            bunyi.klik();
+            toast('Jawapan direkod.');
+            renderCabaran(i, 3);
         };
     } else {
         const m = cfg.misi[i];
@@ -564,20 +558,13 @@ function renderCabaran(i, langkah) {
             <div class="rujukan">Kata kunci: ${kataUntukMisi(i).betul.map((k) => `<span>${esc(k)}</span>`).join('')}</div>
             <textarea id="ayat" rows="3" maxlength="600" placeholder="Taip ayat anda di sini…">${esc(misi.ayat)}</textarea>
             <div id="hasil"></div>
-            <div class="baris-butang"><button class="btn utama" data-c="semak">Semak Jawapan</button></div>`, 'cabaran');
+            <p class="nota-sekali">Ayat dihantar <b>sekali sahaja</b>. Peti akan dibuka dan markah dipaparkan di laporan akhir.</p>
+            <div class="baris-butang"><button class="btn utama" data-c="semak">Hantar Ayat</button></div>`, 'cabaran');
         $('#ayat').focus();
         $('[data-c=semak]', modal).onclick = () => semakAyat(i);
     }
     $('[data-c=tutup]', modal).onclick = () => { bunyi.klik(); tutupCabaran(); };
 }
-
-const LABEL_RUBRIK = { fungsi: 'Fungsi ayat', tema: 'Tema', tatabahasa: 'Tatabahasa', kejelasan: 'Kejelasan', ejaan: 'Ejaan & tanda baca' };
-const LABEL_STATUS = {
-    betul: ['Betul', 'Tahniah! Ayat anda tepat: +1 markah.'],
-    hampir: ['Hampir betul', 'Ayat belum tepat sepenuhnya: 0 markah. Baca catatan di bawah untuk soalan seterusnya.'],
-    salah: ['Belum tepat', 'Ayat belum tepat: 0 markah. Baca catatan di bawah untuk soalan seterusnya.'],
-    tidak_pasti: ['Tidak pasti', 'Sistem tidak pasti tentang ayat ini. Guru akan menyemaknya.'],
-};
 
 async function semakAyat(i) {
     const misi = D().misi[i];
@@ -589,38 +576,18 @@ async function semakAyat(i) {
     }
     btn.disabled = true;
     $('#ayat').readOnly = true;
-    btn.textContent = 'Menyemak…';
+    btn.textContent = 'Menghantar…';
     misi.cubaan += 1;
     misi.ayat = ayat;
     const payload = { tema: D().tema, isi: D().isiId ?? null, urutan: i, ayat, cubaan: misi.cubaan, token: D().token };
     const r = (await api.semak(payload)) || semakOffline(cfg, bank, i, ayat, misi.cubaan);
-    btn.disabled = false;
-    btn.textContent = 'Semak Jawapan';
     misi.markah = r.markah;
-    misi.pertama = r.status === 'betul'; // satu semakan sahaja: 1 markah jika betul, 0 jika salah
+    misi.pertama = r.status === 'betul'; // satu cubaan sahaja: 1 markah jika betul, 0 jika salah
+    misi.statusAyat = r.status;
+    misi.catatan = [...(r.isu || [])].slice(0, 3);
     simpan();
-
-    const [tajuk, ket] = LABEL_STATUS[r.status];
-    $('#hasil').innerHTML = `
-        <div class="hasil ${r.status}">
-            <div class="hasil-atas">
-                <div><b>${tajuk}</b><span>${ket}</span></div>
-                <div class="markah">${r.markah === null ? '—' : r.markah}<small>/100</small></div>
-            </div>
-            ${Object.keys(r.pecahan || {}).length ? `<div class="rubrik">${Object.entries(cfg.rubrik).map(([k, max]) => {
-                const v = r.pecahan[k] ?? 0;
-                return `<div class="rb"><span>${LABEL_RUBRIK[k]}</span><div class="bar"><i style="width:${(v / max) * 100}%"></i></div><b>${r.status === 'tidak_pasti' && (k === 'fungsi' || k === 'tema') ? '?' : v}/${max}</b></div>`;
-            }).join('')}</div>` : ''}
-            ${r.isu.length ? `<ul class="isu">${r.isu.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-            ${r.petunjuk.length ? `<ul class="petunjuk">${r.petunjuk.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-            ${r.offline ? '<p class="kabur">Disemak secara offline.</p>' : ''}
-        </div>`;
-
-    if (r.status === 'betul') bunyi.betul(); else bunyi.salah();
-    // betul atau salah, murid terus membuka peti dan ke soalan seterusnya
-    btn.textContent = 'Buka Peti';
-    btn.classList.add('berkilau');
-    btn.onclick = () => ganjaran(i);
+    // jawapan terus direkod; murid tidak melihat betul/salah sehingga laporan akhir
+    ganjaran(i);
 }
 
 async function ganjaran(i) {
@@ -643,7 +610,7 @@ async function ganjaran(i) {
             <div class="permata-besar" style="--w:${hex(WARNA_PERMATA[i])}"></div>
             <h2>Khazanah ${esc(m.permata)} diperoleh!</h2>
             <p>${pertama ? `+${cfg.syiling_per_misi} syiling` : 'Syiling hanya diberikan sekali.'} · Ayat ${m.huruf} telah disimpan.</p>
-            <p class="markah-komponen ${d.misi[i].pertama ? 'betul' : 'salah'}">${d.misi[i].pertama ? '✓ Ayat betul: +1 markah' : '✗ Ayat belum tepat: 0 markah'}</p>
+            <p class="markah-komponen">Jawapan anda telah direkod. Markah dipaparkan di laporan akhir.</p>
             <blockquote>${esc(d.misi[i].ayat)}</blockquote>
             ${S.bilSelesai() === cfg.misi.length ? '<p class="seterusnya-nota"><b>Semua khazanah dikumpul!</b> Tekan Seterusnya, kemudian pilih <b>Istana Agung</b> pada peta untuk membuka Peti Agung.</p>' : ''}
             <div class="baris-butang">
@@ -821,7 +788,7 @@ function skrinLaporan() {
             <h2>${esc(d.nama)}</h2>
             ${k ? `<p class="laporan-isi">${labelTingkatan(k.tingkatan)} · ${esc(k.id)} · ${esc(bank.tajuk)} · Isi: <b>${esc(k.isi.tajuk)}</b></p>` : ''}
             <div class="statistik">
-                ${k ? `<div><b>${rekod?.akhir ?? '-'}/6</b><span>Markah isi<br><small>1 markah setiap komponen · ${rekod?.pertama ?? markahPertama()}/6 betul pada cubaan pertama</small></span></div>
+                ${k ? `<div><b>${rekod?.akhir ?? '-'}/6</b><span>Markah isi<br><small>1 markah setiap komponen · ${rekod?.pertama ?? markahPertama()}/6 ayat betul semasa membuka peti</small></span></div>
                 <div><b>${sub.akhir}/18</b><span>Markah subtopik<br><small>${sub.siap}/3 isi selesai</small></span></div>` : ''}
                 <div><b>${d.akhir?.markah ?? '-'}</b><span>Markah keseluruhan</span></div>
                 <div><b>${cubaan}</b><span>Jumlah percubaan<br><small>${cubaanAyat} semakan ayat</small></span></div>
@@ -831,6 +798,7 @@ function skrinLaporan() {
             <div class="laporan-permata">${cfg.misi.map((m, i) => `<div class="slot ada" style="--w:${hex(WARNA_PERMATA[i])}"><span>${m.huruf}</span></div>`).join('')}</div>
             <div class="manu-pratonton"><b>Hasil penulisan — ${esc(bank.tajuk)}</b><p>${esc(d.manuskrip.join(' '))}</p>
                 ${d.akhir?.status ? `<ol class="komponen-hasil">${cfg.misi.map((m, i) => { const ok = d.akhir.status[i] === 'betul'; return `<li class="${ok ? 'betul' : 'salah'}"><span>${KOMPONEN[i] ?? m.huruf}</span><em class="teks">${esc((d.manuskrip[i] || '').trim() || '(kosong)')}</em><b>${ok ? '✓ 1' : '✗ 0'}</b></li>`; }).join('')}</ol>` : ''}</div>
+            ${d.akhir ? keputusanBahagian() : ''}
             ${k ? `<div class="manu-pratonton perenggan-model"><b>Perenggan lengkap (contoh model) — ${esc(k.isi.tajuk)}</b>
                 <ol class="komponen-model">${k.isi.ayat.map((a, i) => `<li><span>${KOMPONEN[i]}</span> ${esc(a)}</li>`).join('')}</ol>
                 <p>${esc(k.isi.ayat.join(' '))}</p>
@@ -855,6 +823,31 @@ function skrinLaporan() {
     butangAkhir();
     const s = $('[data-l=sijil]');
     if (s) s.onclick = () => { bunyi.klik(); skrinSijil(); };
+}
+
+// laporan akhir: markah setiap bahagian cabaran peti, dengan jawapan betul bagi yang salah
+function keputusanBahagian() {
+    const d = D();
+    const tanda = (ok) => `<b class="${ok ? 'ya' : 'tidak'}">${ok ? '✓ 1' : '✗ 0'}</b>`;
+    const jumlah = d.misi.reduce((s, m) => s + (m.kataKunciBetul ? 1 : 0) + (m.frasaBetul ? 1 : 0) + (m.pertama ? 1 : 0), 0);
+    return `<div class="manu-pratonton keputusan-bahagian">
+        <b>Markah cabaran peti: ${jumlah}/${d.misi.length * 3}</b>
+        <small>Setiap bahagian dijawab sekali. Betul 1 markah, salah 0 markah. Tekan setiap langkah untuk melihat jawapan.</small>
+        ${cfg.misi.map((m, i) => {
+            const x = d.misi[i];
+            const kata = kataUntukMisi(i).betul;
+            const frasa = bank.misi[i]?.frasa || [];
+            return `<details class="kb-misi"${i === 0 ? ' open' : ''}>
+                <summary><span class="manu-huruf" style="--w:${hex(WARNA_PERMATA[i])}">${m.huruf}</span><span class="kb-nama">${esc(m.fungsi)}</span>
+                    <span class="kb-ringkas">${tanda(x.kataKunciBetul)}${tanda(x.frasaBetul)}${tanda(x.pertama)}</span></summary>
+                <ul>
+                    <li>${tanda(x.kataKunciBetul)} <span>Kata kunci${x.kataKunciBetul ? '' : `. Jawapan betul: <em>${kata.map(esc).join(', ')}</em>`}</span></li>
+                    <li>${tanda(x.frasaBetul)} <span>Susun frasa${x.frasaBetul ? '' : `. Ayat betul: <em>${esc(frasa.join(' '))}</em>`}</span></li>
+                    <li>${tanda(x.pertama)} <span>Bina ayat: <em>${esc(x.ayat || '(kosong)')}</em>${!x.pertama && x.catatan?.length ? `<small>${x.catatan.map(esc).join(' ')}</small>` : ''}</span></li>
+                </ul>
+            </details>`;
+        }).join('')}
+    </div>`;
 }
 
 function butangAkhir() {

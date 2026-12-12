@@ -9,6 +9,7 @@
     @fonts
     <title>KEMBARA: Misteri Enam Khazanah</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <script src="/js/lagu.js?v=1" defer></script>
 </head>
 <body>
     <div id="latar" aria-hidden="true"></div>

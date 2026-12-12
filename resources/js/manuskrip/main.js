@@ -138,6 +138,7 @@ function utama() {
                 <button class="b utama" data-bunyi id="m-mula">Mula</button>
                 <button class="b" data-bunyi id="m-sambung" ${ada ? '' : 'disabled'}>Sambung</button>
                 <button class="b" data-bunyi id="m-cara">Cara Bermain</button>
+                <a class="b" href="/panduan" target="_blank" rel="noopener">Buku Panduan</a>
                 <button class="b" data-bunyi id="m-nota">Nota KEMBARA</button>
                 <button class="b" data-bunyi id="m-pasport" ${S.d.nama ? '' : 'disabled'}>Pasport</button>
                 <button class="b" id="m-bunyi" data-bunyi-togol>${bunyiAktif() ? 'Bunyi: Hidup' : 'Bunyi: Mati'}</button>
@@ -157,12 +158,14 @@ function utama() {
 function modalCara() {
     modal(`<h2>Cara Bermain</h2>
         <ol class="senarai">
-            <li><b>Balai Bahasa: Arena Susun Ayat.</b> Pilih kad ayat, kemudian tekan ruang untuk meletakkannya (atau seret kad). Tekan <i>Semak Jawapan</i>.</li>
-            <li><b>Istana Manuskrip: Misi Pulihkan Manuskrip.</b> Baca perenggan, bina ayat yang hilang, tekan <i>Semak Ayat</i>.</li>
-            <li>Setiap jawapan disemak <b>sekali sahaja</b>. Jawapan <span class="t-hijau">✔ Tepat</span> diberi markah. Jawapan <span class="t-merah">✘ salah</span> mendapat 0 markah, jawapan betul dipaparkan, dan kamu terus ke soalan seterusnya.</li>
+            <li><b>Balai Bahasa: Arena Susun Ayat.</b> Pilih kad ayat, kemudian tekan ruang untuk meletakkannya (atau seret kad). Tekan <i>Hantar Jawapan</i>.</li>
+            <li><b>Istana Manuskrip: Misi Pulihkan Manuskrip.</b> Baca perenggan, bina ayat yang hilang, tekan <i>Hantar Ayat</i>.</li>
+            <li>Setiap jawapan dihantar <b>sekali sahaja</b>. Jawapan terus direkod dan kamu ke soalan seterusnya. Betul diberi markah, salah 0 markah.</li>
+            <li>Markah dan jawapan betul dipaparkan di skrin <b>Keputusan</b> pada akhir setiap tahap (tekan <i>Lihat Kesalahan</i>).</li>
             <li>Tahap seterusnya dibuka selepas semua set diselesaikan. Tahap 3 tiada had masa.</li>
             <li><i>Petunjuk</i> menerangkan fungsi ayat, bukan jawapan. Bilangan petunjuk direkodkan.</li>
         </ol>
+        <p class="kecil">Panduan penuh bergambar: <a href="/panduan" target="_blank" rel="noopener">Buku Panduan KEMBARA</a>.</p>
         <div class="baris-butang"><button class="b utama" data-tutup>Faham</button></div>`, true);
 }
 
@@ -474,7 +477,7 @@ function lukisArena(sesi, seterusnya) {
 
     const bilBetul = s.kunci.filter(Boolean).length;
     const arahan = s.selesai ? (bilBetul === 6 ? 'Tahniah! Semua ruang tepat: 6/6 markah.' : `${bilBetul}/6 tepat. Ruang merah mendapat 0 markah; lihat jawapan betul, kemudian tekan Seterusnya.`)
-        : n === 1 ? 'Pilih kad ayat, kemudian tekan ruang berlabel fungsi yang sesuai. Jawapan disemak sekali sahaja.' : n === 2 ? 'Susun enam ayat mengikut urutan KEMBARA dengan anak panah atau seret kad. Jawapan disemak sekali sahaja.' : 'Pilih enam kad yang berkaitan dengan isi, kemudian susun dalam ruang 1–6. Jawapan disemak sekali sahaja.';
+        : (n === 1 ? 'Pilih kad ayat, kemudian tekan ruang berlabel fungsi yang sesuai.' : n === 2 ? 'Susun enam ayat mengikut urutan KEMBARA dengan anak panah atau seret kad.' : 'Pilih enam kad yang berkaitan dengan isi, kemudian susun dalam ruang 1–6.') + ' Jawapan dihantar sekali sahaja dan markah dipaparkan di akhir tahap.';
 
     $('#aktiviti').innerHTML = `
         <div class="kepala-set"><h2>${esc(s.tajuk)}</h2>${tokGuru(arahan, s.selesai ? (bilBetul === 6 ? 'gembira' : 'semangat') : 'senyum')}</div>
@@ -483,7 +486,7 @@ function lukisArena(sesi, seterusnya) {
         <div class="tindakan">
             ${s.selesai
                 ? `<button class="b" id="lihat-perenggan">Lihat Perenggan</button><button class="b" id="lihat-struktur">Lihat Struktur</button><button class="b utama" id="seterusnya">Seterusnya</button>`
-                : `<button class="b utama" id="semak" ${semuaDiisi ? '' : 'disabled'}>${n === 3 ? 'Semak Pemilihan dan Susunan' : 'Semak Jawapan'}</button>`}
+                : `<button class="b utama" id="semak" ${semuaDiisi ? '' : 'disabled'}>Hantar Jawapan</button>`}
         </div>`;
 
     const lukis = () => lukisArena(sesi, seterusnya);
@@ -537,7 +540,8 @@ function lukisArena(sesi, seterusnya) {
     };
     $$('[data-naik]').forEach((b) => (b.onclick = (e) => { e.stopPropagation(); gerak(+b.dataset.naik, -1); }));
     $$('[data-turun]').forEach((b) => (b.onclick = (e) => { e.stopPropagation(); gerak(+b.dataset.turun, 1); }));
-    $('#semak')?.addEventListener('click', () => { semakArena(sesi); lukis(); });
+    // satu cubaan: jawapan direkod tanpa dipaparkan betul/salah, terus ke set seterusnya
+    $('#semak')?.addEventListener('click', () => { semakArena(sesi, true); bunyi.klik(); toast('Jawapan direkod.'); seterusnya(); });
     $('#petunjuk')?.addEventListener('click', () => {
         const salah = s.tanda.map((x, j) => (x && !s.kunci[j] ? j : -1)).filter((j) => j >= 0);
         if (!salah.length) return toast('Tiada ruang salah untuk diberi petunjuk.');
@@ -598,7 +602,6 @@ function lukisPulih(sesi, seterusnya) {
     const huruf = DATA.misi.map((m) => m.huruf);
     const slot = s.ayat.filter((a) => !a.diberi);
     const lengkap = slot.every((a) => a.status);
-    const semuaTepat = slot.every((a) => a.status === 'tepat');
     const tahap3 = n === 3;
     const semuaDisemak = sesi.set.every((p) => p.ayat.every((a) => a.diberi || (a.teks.trim() && a.status)));
     const ikon = { tepat: '✔ Tepat', sebahagian: '⚠ Sebahagian tepat', salah: '✘ Salah', menunggu: '⏳ Menunggu semakan guru' };
@@ -607,18 +610,15 @@ function lukisPulih(sesi, seterusnya) {
         if (a.diberi) return `<div class="baris diberi"><span class="label">${huruf[j]}</span><p>${esc(a.teks)}</p></div>`;
         const kunci = !!a.status; // satu semakan sahaja
         const m = DATA.misi[j];
-        return `<div class="baris ruang-ayat ${a.status || ''}" data-j="${j}">
+        return `<div class="baris ruang-ayat ${a.status ? 'direkod' : ''}" data-j="${j}">
             <span class="label">${huruf[j]}</span>
             <div class="medan-ayat">
                 <label for="a${j}">${m.fungsi}: ${esc(m.soalan)}</label>
                 <textarea id="a${j}" rows="2" maxlength="600" ${kunci ? 'readonly' : ''} placeholder="Bina ayat ${m.fungsi.toLowerCase()} di sini…">${esc(a.teks)}</textarea>
-                <div class="meta-ayat"><span class="kira">${kiraKata(a.teks)} patah perkataan</span>${a.status ? `<span class="status ${a.status}">${ikon[a.status]}${a.jumlah !== null && a.jumlah !== undefined ? ` · ${a.jumlah}/4` : ''}</span>` : '<span class="status kosong">Belum dijawab</span>'}</div>
-                ${a.markah ? `<div class="rubrik">${['fungsi', 'relevansi', 'tatabahasa', 'kesinambungan'].map((k) => `<span class="${a.markah[k] ? 'ok' : 'tidak'}">${a.markah[k] ? '✔' : '✘'} ${k}</span>`).join('')}</div>` : ''}
-                ${a.status === 'salah' || a.status === 'sebahagian' ? `<p class="sifar">Markah ayat ini: ${a.jumlah ?? 0}/4</p>` : ''}
-                ${a.isu?.length && a.status !== 'tepat' ? `<ul class="isu">${a.isu.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+                <div class="meta-ayat"><span class="kira">${kiraKata(a.teks)} patah perkataan</span>${a.status ? '<span class="status direkod">✔ Direkod</span>' : '<span class="status kosong">Belum dijawab</span>'}</div>
                 ${a.petunjuk ? `<p class="petunjuk">💡 ${esc(a.teksPetunjuk || '')}</p>` : ''}
                 ${kunci ? '' : `<div class="butang-ayat">
-                    <button class="b kecil utama" data-semak="${j}">Semak Ayat</button>
+                    <button class="b kecil utama" data-semak="${j}">Hantar Ayat</button>
                     <button class="b kecil" data-petunjuk="${j}">Petunjuk</button>
                     <button class="b kecil" data-padam="${j}">Padam Ayat</button>
                 </div>`}
@@ -631,15 +631,15 @@ function lukisPulih(sesi, seterusnya) {
         return `<button class="${k === sesi.i ? 'aktif' : ''}" data-isi="${k}">Isi ${k + 1}${siapP ? ' ✔' : ''}</button>`;
     }).join('')}</div>` : '';
 
-    const arahan = lengkap ? (semuaTepat ? 'Hebat! Manuskrip ini telah dipulihkan.' : 'Semua ayat telah disemak. Ayat yang belum tepat mendapat markah rendah atau 0. Tekan Seterusnya.') : tahap3 ? `Isi utama: "${esc(s.isi)}". Bina enam ayat KEMBARA berdasarkan isi ini. Setiap ayat disemak sekali sahaja.` : 'Baca keseluruhan perenggan, kemudian bina ayat bagi ruang kosong dan tekan Semak Ayat. Setiap ayat disemak sekali sahaja.';
+    const arahan = lengkap ? 'Semua ayat telah direkod. Tekan Seterusnya. Markah dipaparkan di akhir tahap.' : tahap3 ? `Isi utama: "${esc(s.isi)}". Bina enam ayat KEMBARA berdasarkan isi ini. Setiap ayat dihantar sekali sahaja; markah dipaparkan di akhir tahap.` : 'Baca keseluruhan perenggan, bina ayat bagi ruang kosong dan tekan Hantar Ayat. Setiap ayat dihantar sekali sahaja; markah dipaparkan di akhir tahap.';
     $('#aktiviti').innerHTML = `
-        <div class="kepala-set"><h2>${esc(s.tajuk)}${tahap3 ? ` · Isi ${sesi.i + 1}: ${esc(s.isi)}` : ''}</h2>${tokGuru(arahan, lengkap ? (semuaTepat ? 'gembira' : 'semangat') : 'fikir')}</div>
+        <div class="kepala-set"><h2>${esc(s.tajuk)}${tahap3 ? ` · Isi ${sesi.i + 1}: ${esc(s.isi)}` : ''}</h2>${tokGuru(arahan, lengkap ? 'gembira' : 'fikir')}</div>
         ${tab}
-        <div class="manuskrip ${lengkap && semuaTepat ? 'bercahaya' : ''}">${s.ayat.map(ruang).join('')}</div>
+        <div class="manuskrip ${lengkap ? 'bercahaya' : ''}">${s.ayat.map(ruang).join('')}</div>
         ${s.pratonton ? `<div class="perenggan-akhir"><h3>Pratonton perenggan</h3><p>${s.ayat.map((a) => esc(a.teks.trim())).filter(Boolean).join(' ')}</p></div>` : ''}
         <div class="tindakan">
             <button class="b" id="pratonton">${s.pratonton ? 'Tutup Pratonton' : 'Pratonton Perenggan'}</button>
-            ${!lengkap ? '<button class="b" id="semak-semua">Semak Semua</button>' : ''}
+            ${!lengkap ? '<button class="b" id="semak-semua">Hantar Semua</button>' : ''}
             ${tahap3 ? `<button class="b" id="draf">Simpan Draf</button>
                 ${sesi.i < sesi.set.length - 1 ? '<button class="b" id="isi-seterusnya">Isi Seterusnya →</button>' : ''}
                 <button class="b utama" id="hantar" ${semuaDisemak ? '' : 'disabled'} title="Semua 18 ayat perlu disemak dahulu">Hantar kepada Guru</button>`
@@ -660,8 +660,8 @@ function lukisPulih(sesi, seterusnya) {
         };
     });
     $$('[data-semak]').forEach((b) => (b.onclick = async () => {
-        if (!s.ayat[+b.dataset.semak].teks.trim()) return toast('Tulis ayat dahulu sebelum menyemak.', 'amaran');
-        b.disabled = true; b.textContent = 'Menyemak…'; await semakAyat(sesi, s, +b.dataset.semak); lukis();
+        if (!s.ayat[+b.dataset.semak].teks.trim()) return toast('Tulis ayat dahulu sebelum menghantar.', 'amaran');
+        b.disabled = true; b.textContent = 'Menghantar…'; await semakAyat(sesi, s, +b.dataset.semak); lukis();
     }));
     $$('[data-petunjuk]').forEach((b) => (b.onclick = () => {
         const j = +b.dataset.petunjuk, m = DATA.misi[j], a = s.ayat[j];
@@ -685,14 +685,12 @@ function lukisPulih(sesi, seterusnya) {
     $('#draf')?.addEventListener('click', () => { simpanSesi(sesi); toast('Draf disimpan dalam peranti ini.'); });
     $('#semak-semua')?.addEventListener('click', async (e) => {
         e.target.disabled = true;
-        e.target.textContent = 'Menyemak…';
+        e.target.textContent = 'Menghantar…';
         for (const a of s.ayat) if (!a.diberi && a.teks.trim() && !a.status) await semakAyat(sesi, s, a.urutan, true);
-        const salah = s.ayat.filter((a) => !a.diberi && a.status && a.status !== 'tepat' && a.status !== 'menunggu').map((a) => DATA.misi[a.urutan].huruf);
         const kosong = s.ayat.filter((a) => !a.diberi && !a.teks.trim()).map((a) => DATA.misi[a.urutan].huruf);
         lukis();
-        if (kosong.length) toast(`Belum diisi: ${kosong.join(', ')}. Tulis ayat, kemudian semak.`, 'amaran');
-        else if (salah.length) toast(`Ayat ${salah.join(', ')} belum tepat (markah direkodkan). Tekan Seterusnya.`, 'amaran');
-        else toast('Semua ayat dalam perenggan ini tepat!');
+        if (kosong.length) toast(`Belum diisi: ${kosong.join(', ')}. Tulis ayat, kemudian hantar.`, 'amaran');
+        else toast('Semua ayat telah direkod. Tekan Seterusnya.');
     });
     $('#hantar')?.addEventListener('click', () => sahkan('Hantar tiga perenggan kepada guru? Selepas dihantar, jawapan tidak boleh diubah lagi.', () => tamatTahap(sesi), 'Hantar'));
     $('#seterusnya')?.addEventListener('click', seterusnya);
@@ -714,21 +712,17 @@ async function semakAyat(sesi, s, j, senyap = false) {
         a.markah = r.markah;
         a.isu = r.isu || [];
         if (a.pertama === undefined) { a.pertama = r.status === 'menunggu' ? null : r.jumlah; a.isuPertama = a.isu; }
-        if (!senyap) {
-            if (r.status === 'tepat') bunyi.betul();
-            else if (r.status === 'menunggu') toast('Ayat disimpan untuk semakan guru.');
-            else bunyi.salah();
-        }
+        if (!senyap) { bunyi.klik(); toast('Ayat direkod.'); }
         semakSelesai(s);
         simpanSesi(sesi);
     } catch {
-        toast('Tidak dapat menyemak: tiada sambungan internet. Jawapan disimpan, cuba lagi.', 'amaran');
+        toast('Tidak dapat menghantar: tiada sambungan internet. Jawapan disimpan, cuba lagi.', 'amaran');
     }
 }
 
 function semakSelesai(s) {
     const siap = s.ayat.every((a) => a.diberi || a.status);
-    if (siap && !s.selesai) { s.selesai = true; bunyi.peti(); }
+    if (siap && !s.selesai) s.selesai = true;
 }
 
 // ---------------------------------------------------------------- keputusan
@@ -791,8 +785,12 @@ function senaraiKesalahan(sesi) {
     const out = [];
     for (const s of sesi.set) {
         if (sesi.permainan === 'arena') {
-            (s.pertamaBetul || []).forEach((b, j) => { if (!b) out.push(`${s.tajuk}: ruang ${DATA.misi[j].huruf} salah pada semakan pertama.`); });
-            if (s.pengganggu) out.push(`${s.tajuk}: ${s.pengganggu} kad pengganggu dipilih pada semakan pertama.`);
+            (s.pertamaBetul || []).forEach((b, j) => {
+                if (b) return;
+                const betul = s.kad.find((k) => k.betul === j)?.teks;
+                out.push(`${s.tajuk}: ruang ${DATA.misi[j].huruf} salah (0 markah).${betul ? ` Jawapan betul: ${betul}` : ''}`);
+            });
+            if (s.pengganggu) out.push(`${s.tajuk}: ${s.pengganggu} kad pengganggu dipilih.`);
         } else {
             for (const a of s.ayat) if (!a.diberi && a.pertama !== null && a.pertama !== undefined && a.pertama < 4) out.push(`${s.tajuk} · ${DATA.misi[a.urutan].huruf}: ${(a.isuPertama || []).join(' ') || 'skor ' + a.pertama + '/4'}`);
         }
@@ -801,7 +799,7 @@ function senaraiKesalahan(sesi) {
 }
 
 function keputusan(r) {
-    const p1 = Math.round((r.skor_pertama / r.maks) * 100), p2 = Math.round((r.skor_akhir / r.maks) * 100);
+    const p2 = Math.round((r.skor_akhir / r.maks) * 100);
     const namaKod = { KE: 'KE', M: 'M', B: 'B', A1: 'A (contoh)', R: 'R', A2: 'A (penegasan)' };
     const status = r.status === 'disahkan' ? 'Disahkan guru' : r.status === 'menunggu' ? '⏳ Menunggu semakan guru' : 'Selesai';
     const ada = r.tahap < 3;
@@ -811,9 +809,7 @@ function keputusan(r) {
             <h2>Keputusan</h2>
             ${tokGuru(p2 >= 80 ? 'Syabas! Kamu menguasai tahap ini.' : 'Usaha yang baik! Teruskan berlatih untuk menguasai formula KEMBARA.', p2 >= 80 ? 'gembira' : 'semangat')}
             <table class="jadual-keputusan">
-                <tr><th>Skor pertama</th><td>${r.skor_pertama}/${r.maks} = ${p1}%</td></tr>
-                <tr><th>Skor akhir selepas pembetulan</th><td>${r.skor_akhir}/${r.maks} = ${p2}%${r.status === 'menunggu' ? ' (sementara)' : ''}</td></tr>
-                <tr><th>Percubaan semakan</th><td>${r.percubaan}</td></tr>
+                <tr><th>Markah</th><td><b>${r.skor_akhir}/${r.maks} = ${p2}%</b>${r.status === 'menunggu' ? ' (sementara)' : ''}</td></tr>
                 <tr><th>Masa menjawab</th><td>${masaTeks(r.masa)}${r.tamat_masa ? ' (masa tamat)' : ''}</td></tr>
                 <tr><th>Komponen lemah</th><td>${senaraiDan(r.lemah.slice(0, 3).map((k) => namaKod[k])) || 'Tiada'}${r.lemah.length > 3 ? ` (+${r.lemah.length - 3} lagi)` : ''}</td></tr>
                 <tr><th>Bantuan digunakan</th><td>${r.bantuan} petunjuk/nota</td></tr>
@@ -830,7 +826,7 @@ function keputusan(r) {
                 <button class="b" id="peta">Kembali ke Peta</button>
             </div>
         </div>`, 'skrin-panel');
-    $('#kesalahan').onclick = () => modal(`<h2>Kesalahan pada semakan pertama</h2>${r.kesalahan?.length ? `<ul class="senarai">${r.kesalahan.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p>Tiada kesalahan. Hebat!</p>'}<div class="baris-butang"><button class="b utama" data-tutup>Tutup</button></div>`, true);
+    $('#kesalahan').onclick = () => modal(`<h2>Jawapan yang salah</h2>${r.kesalahan?.length ? `<ul class="senarai">${r.kesalahan.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p>Tiada kesalahan. Hebat!</p>'}<div class="baris-butang"><button class="b utama" data-tutup>Tutup</button></div>`, true);
     $('#perenggan').onclick = () => modal(`<h2>Perenggan</h2>${r.jawapan.set.map((s) => `<h3>${esc(s.tajuk)}${s.isi ? ' · ' + esc(s.isi) : ''}</h3><p class="perenggan">${s.ayat.map((a) => esc(a.teks)).join(' ')}</p>`).join('')}<div class="baris-butang"><button class="b utama" data-tutup>Tutup</button></div>`, true);
     $('#semula').onclick = () => skrinTahap(r.permainan, r.tahap);
     $('#tahap-seterusnya')?.addEventListener('click', () => skrinTahap(r.permainan, r.tahap + 1));

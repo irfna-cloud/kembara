@@ -322,3 +322,23 @@ h1, h2, h3 { margin: 0 0 0.5rem; }
 /* butang tindakan tidak terpotong di telefon */
 .tindakan { flex-wrap: wrap; }
 @media (max-width: 520px) { .tindakan .b { flex: 1 1 auto; } .tindakan .b.utama { flex-basis: 100%; order: 9; } }
+/* pautan buku panduan di halaman pilih */
+.pilih footer { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; }
+.pautan-panduan { display: inline-block; padding: 0.55rem 1.2rem; border-radius: 999px; text-decoration: none; font-weight: 700; color: #3d1220; background: linear-gradient(#f7d27a, #e0a93a); border: 2px solid #3d1220; box-shadow: 0 3px 0 #3d1220; }
+.pautan-panduan:hover { filter: brightness(1.05); }
+.pautan-panduan:focus-visible, .pautan-guru:focus-visible { outline: 3px solid #f3c35a; outline-offset: 3px; }
+.pilih footer a.pautan-panduan { color: #3d1220; border: 2px solid #3d1220; text-shadow: none; opacity: 1; }
+.status.direkod { color: var(--biru); } .ruang-ayat.direkod { border-color: rgb(43 94 140 / 0.45); }
+/* kad buku panduan di halaman utama */
+.kad-panduan { display: flex; align-items: center; gap: 1rem; max-width: 760px; margin: 1.4rem auto 1.6rem; padding: 0.9rem 1.2rem; border-radius: 18px; text-decoration: none; text-align: left; color: #3d1220; background: linear-gradient(135deg, #fff3cf, #f3d58a); border: 3px solid #3d1220; box-shadow: 0 5px 0 #3d1220, 0 14px 30px rgb(0 0 0 / 0.35); transition: transform 0.15s; }
+.kad-panduan:hover { transform: translateY(-3px); }
+.kad-panduan:focus-visible { outline: 3px solid #f3c35a; outline-offset: 4px; }
+.kad-panduan .buku { flex: none; display: grid; place-items: center; width: 3.2rem; height: 3.2rem; border-radius: 12px; background: #8f1c36; font-size: 1.8rem; }
+.kad-panduan .teks { flex: 1; min-width: 0; display: grid; gap: 0.15rem; }
+.kad-panduan b { font-size: 1.15rem; }
+.kad-panduan small { font-size: 0.9rem; opacity: 0.85; }
+.kad-panduan em { flex: none; font-style: normal; font-weight: 800; padding: 0.45rem 0.9rem; border-radius: 999px; background: #8f1c36; color: #fff3cf; }
+@media (max-width: 560px) {
+    .kad-panduan { flex-wrap: wrap; }
+    .kad-panduan em { flex-basis: 100%; text-align: center; }
+}

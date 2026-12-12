@@ -149,6 +149,15 @@ class SentenceEvaluator
             $isu[] = 'Ayat ini sama dengan frasa yang disusun. Bina ayat anda sendiri dengan menambah idea baharu.';
         }
 
+        // Makna bertentangan: contoh "bersenam menyebabkan badan menjadi lemah" bagi isi meningkatkan kecergasan
+        // rujukan = keseluruhan isi (semua ayat contoh), supaya isi tentang kesan buruk tidak tersilap ditanda
+        $rujukan = $this->normalise(implode(' ', $theme->missions->map(fn ($m) => implode(' ', $m->frasa ?? []))->all()));
+        if ($rujukan !== '' && ($tanda = $this->maknaNegatif($perkataan)) && ! $this->maknaNegatif($this->words($rujukan))) {
+            $pecahan['tema'] = 0;
+            $markah = min(array_sum($pecahan), 45);
+            $isu[] = "Maksud ayat bertentangan dengan isi (\"{$tanda}\"). Ayat perlu menyokong isi, bukan menyatakan kesan buruk atau perbuatan yang berlawanan.";
+        }
+
         $status = match (true) {
             $markah >= config('kembara.status.betul') && $fungsi > 0 && $tema > 0 => 'betul',
             $markah >= config('kembara.status.hampir') => 'hampir',
@@ -237,6 +246,38 @@ class SentenceEvaluator
         }
 
         return count($jumpa);
+    }
+
+    /**
+     * Pulangkan frasa yang memberi makna negatif dalam ayat, atau null.
+     * Kesan buruk yang dinafikan ("mengurangkan risiko penyakit") dan ayat bersyarat diabaikan.
+     */
+    private function maknaNegatif(array $w): ?string
+    {
+        $m = config('kembara.makna');
+        if (array_intersect($w, $m['syarat'])) {
+            return null;
+        }
+        $n = count($w);
+        for ($i = 0; $i < $n; $i++) {
+            $dua = $i + 1 < $n ? $w[$i].' '.$w[$i + 1] : null;
+            $neg = in_array($w[$i], $m['negatif'], true) ? $w[$i] : ($dua && in_array($dua, $m['negatif'], true) ? $dua : null);
+            if ($neg) {
+                $sebelum = array_slice($w, max(0, $i - 6), min(6, $i));
+                if (! array_intersect($sebelum, $m['pembatal'])) {
+                    return $neg;
+                }
+            }
+            if (in_array($w[$i], $m['penafi'], true)) {
+                foreach (array_slice($w, $i + 1, 2) as $k) {
+                    if (in_array($k, $m['positif'], true)) {
+                        return $w[$i].' '.$k;
+                    }
+                }
+            }
+        }
+
+        return null;
     }
 
     private function hasVerb(array $perkataan): bool
