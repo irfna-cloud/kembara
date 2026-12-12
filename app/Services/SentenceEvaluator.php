@@ -149,10 +149,17 @@ class SentenceEvaluator
             $isu[] = 'Ayat ini sama dengan frasa yang disusun. Bina ayat anda sendiri dengan menambah idea baharu.';
         }
 
+        // Ayat untuk isi lain: contoh menulis tentang "semangat berpasukan" bagi isi "Meningkatkan kecergasan"
+        if (($ik = $theme->isiKandungan) && ($lain = $this->isiLain($ik, $perkataan))) {
+            $pecahan['tema'] = 0;
+            $markah = min(array_sum($pecahan), 45);
+            $isu[] = "Ayat ini lebih sesuai untuk isi lain (\"{$lain}\"). Tulis ayat tentang isi \"{$ik['tajuk']}\".";
+        }
+
         // Makna bertentangan: contoh "bersenam menyebabkan badan menjadi lemah" bagi isi meningkatkan kecergasan
         // rujukan = keseluruhan isi (semua ayat contoh), supaya isi tentang kesan buruk tidak tersilap ditanda
         $rujukan = $this->normalise(implode(' ', $theme->missions->map(fn ($m) => implode(' ', $m->frasa ?? []))->all()));
-        if ($rujukan !== '' && ($tanda = $this->maknaNegatif($perkataan)) && ! $this->maknaNegatif($this->words($rujukan))) {
+        if ($rujukan !== '' && ! $this->konteksNegatif($rujukan) && ($tanda = $this->maknaNegatif($perkataan)) && ! $this->maknaNegatif($this->words($rujukan))) {
             $pecahan['tema'] = 0;
             $markah = min(array_sum($pecahan), 45);
             $isu[] = "Maksud ayat bertentangan dengan isi (\"{$tanda}\"). Ayat perlu menyokong isi, bukan menyatakan kesan buruk atau perbuatan yang berlawanan.";
@@ -278,6 +285,33 @@ class SentenceEvaluator
         }
 
         return null;
+    }
+
+    /** Tajuk isi lain jika ayat hanya memuatkan kata khusus isi lain (tiada kata khusus isi ini). */
+    private function isiLain(array $ik, array $perkataan): ?string
+    {
+        $ada = fn (array $senarai) => count(array_filter($senarai, fn ($k) => mb_strlen($k) >= 5 && in_array($k, $perkataan, true)));
+        if ($ada($ik['sendiri']) > 0) {
+            return null;
+        }
+        foreach ($ik['lain'] as $tajuk => $kata) {
+            if ($ada($kata) >= 2) {
+                return $tajuk;
+            }
+        }
+
+        return null;
+    }
+
+    private function konteksNegatif(string $teks): bool
+    {
+        foreach (config('kembara.makna.konteks') as $k) {
+            if ($this->contains($teks, $k) || str_contains($teks, ' '.$k)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private function hasVerb(array $perkataan): bool

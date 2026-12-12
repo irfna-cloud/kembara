@@ -106,6 +106,13 @@ return [
             'menghindarkan', 'terhindar', 'dijauhi', 'menjauhi', 'jauh', 'mengurangkan', 'menurunkan', 'melawan',
             'bebas', 'risiko', 'merawat', 'membantu', 'menolong', 'menziarahi', 'melawat', 'ketika', 'semasa', 'tentang', 'mengenai', 'kesedaran', 'menyedari', 'sedar', 'memahami', 'daripada', 'mengatasi', 'menangani', 'menghalang', 'kurang',
         ],
+        // isi yang memang membincangkan perkara negatif: semakan makna tidak dijalankan
+        'konteks' => [
+            'keburukan', 'mengganggu', 'gangguan', 'ketagihan', 'penipuan', 'risiko', 'masalah', 'gejala', 'buli',
+            'obesiti', 'pencemaran', 'punca', 'bahaya', 'ancaman', 'jenayah', 'rokok', 'dadah', 'vape', 'tekanan',
+            'negatif', 'kesan buruk', 'menangani', 'mengatasi', 'membanteras', 'mencegah', 'kemalangan', 'penyakit',
+            'stres', 'tertekan', 'pembaziran', 'hutang', 'kemiskinan', 'ponteng', 'vandalisme', 'lemah', 'merosot',
+        ],
         // ayat bersyarat ("Jika tidak bersenam, badan menjadi lemah") ialah kontras yang sah
         'syarat' => ['jika', 'sekiranya', 'kalau', 'andai', 'andainya', 'seandainya', 'jikalau', 'tanpanya'],
     ],

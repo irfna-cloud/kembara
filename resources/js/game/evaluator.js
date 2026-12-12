@@ -103,7 +103,8 @@ export function semakOffline(cfg, bank, i, ayatAsal, cubaan = 1) {
         isu.push('Ayat ini sama dengan frasa yang disusun. Bina ayat anda sendiri dengan menambah idea baharu.');
     }
     const rujukan = norm(bank.misi.map((x) => (x.frasa || []).join(' ')).join(' '));
-    const tanda = cfg.makna && rujukan ? maknaNegatif(cfg.makna, kata) : null;
+    const konteks = cfg.makna?.konteks?.some((k) => has(rujukan, k) || rujukan.includes(' ' + k));
+    const tanda = cfg.makna && rujukan && !konteks ? maknaNegatif(cfg.makna, kata) : null;
     if (tanda && !maknaNegatif(cfg.makna, rujukan.split(' '))) {
         pecahan.tema = 0;
         markah = Math.min(fungsi + tb + kj + ej, 45);

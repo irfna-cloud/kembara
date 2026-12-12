@@ -45,7 +45,22 @@ class BankKandungan
         if (! $cari || $cari[0]['tema'] !== $theme->slug) {
             return $theme;
         }
-        [, $isi] = $cari;
+        [$topik, $isi] = $cari;
+        // kata khusus setiap isi: tidak dikongsi dengan isi lain dalam topik yang sama dan bukan kata tema umum
+        $umum = array_map('mb_strtolower', $theme->kata_tema ?? []);
+        $kata = fn ($x) => array_values(array_unique(array_map('mb_strtolower', $x['kata'] ?? [])));
+        $lain = [];
+        foreach ($topik['isi'] as $x) {
+            if ($x['id'] !== $isi['id']) {
+                $lain[$x['tajuk']] = $kata($x);
+            }
+        }
+        $semuaLain = array_merge([], ...array_values($lain));
+        $theme->isiKandungan = [
+            'tajuk' => $isi['tajuk'],
+            'sendiri' => array_values(array_diff($kata($isi), $semuaLain, $umum)),
+            'lain' => array_map(fn ($k) => array_values(array_diff($k, $kata($isi), $umum)), $lain),
+        ];
         $theme->kata_tema = array_values(array_unique(array_merge($theme->kata_tema ?? [], $isi['kata'])));
         foreach ($theme->missions as $m) {
             if (isset($isi['frasa'][$m->urutan])) {

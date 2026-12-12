@@ -32,6 +32,30 @@ class MaknaAyatTest extends TestCase
         $this->assertNotSame('betul', $r['status']);
     }
 
+    public function test_ayat_untuk_isi_lain_tidak_betul(): void
+    {
+        // isi dipilih: Meningkatkan kecergasan; ayat tentang isi Mengeratkan persahabatan
+        $r = $this->semak(1, 'Hal ini dikatakan demikian kerana sukan memberi peluang kepada murid untuk bekerjasama dan mengeratkan persahabatan.');
+        $this->assertNotSame('betul', $r['status']);
+        $this->assertStringContainsString('isi lain', implode(' ', $r['isu']));
+    }
+
+    public function test_semua_ayat_model_tidak_ditanda_isi_lain_atau_bertentangan(): void
+    {
+        foreach (\App\Support\BankKandungan::semua() as $topik) {
+            foreach ($topik as $t) {
+                foreach ($t['isi'] as $isi) {
+                    foreach ($isi['ayat'] as $j => $a) {
+                        $r = $this->postJson('/api/semak', ['tema' => $t['tema'], 'isi' => $isi['id'], 'urutan' => $j, 'ayat' => $a])->json();
+                        $isu = implode(' ', $r['isu']);
+                        $this->assertStringNotContainsString('isi lain', $isu, "{$isi['id']}[$j]");
+                        $this->assertStringNotContainsString('bertentangan', $isu, "{$isi['id']}[$j]");
+                    }
+                }
+            }
+        }
+    }
+
     public function test_ayat_menyokong_isi_masih_betul(): void
     {
         $this->assertSame('betul', $this->semak(1, 'Hal ini dikatakan demikian kerana bersenam boleh menguatkan otot dan menjadikan jantung lebih sihat.')['status']);

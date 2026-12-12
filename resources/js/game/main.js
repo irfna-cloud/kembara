@@ -5,7 +5,7 @@ import { bunyi, kemaskini as kemaskiniAudio } from './audio.js';
 import * as S from './store.js';
 import { semakOffline, semakanAkhirOffline } from './evaluator.js';
 import { WARNA_PERMATA, WATAK, idWatak } from './builders.js';
-import { TINGKATAN, KOMPONEN, topikTingkatan, cariIsi, terapIsi, labelTingkatan } from './kandungan.js';
+import { TINGKATAN, KOMPONEN, topikTingkatan, cariIsi, terapIsi, labelTingkatan, kataKunciIsi } from './kandungan.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -444,11 +444,17 @@ function masukLokasi(i) {
 
 // ------------------------------------------------------------------ cabaran
 function kataUntukMisi(i) {
-    const k = bank.kata_kunci;
     const p = bank.pengganggu;
-    const betul = [0, 1, 2, 3].map((n) => k[(i * 3 + n) % k.length]);
-    const salah = [0, 1, 2].map((n) => p[(i * 2 + n) % p.length]);
-    return { betul, semua: kocak([...betul, ...salah]) };
+    // isi daripada bank kandungan: kata kunci diambil daripada isi dan komponen itu sendiri
+    let betul = bank.kandungan ? kataKunciIsi(bank.kandungan.isi, i) : [];
+    if (betul.length < 4) {
+        const k = bank.kata_kunci;
+        betul = [...new Set([...betul, ...[0, 1, 2, 3, 4, 5, 6, 7].map((n) => k[(i * 3 + n) % k.length])])].slice(0, 4);
+    }
+    const kecil = new Set(betul.map((x) => x.toLowerCase()));
+    const salah = [0, 1, 2, 3, 4, 5].map((n) => p[(i * 2 + n) % p.length]).filter((x) => !kecil.has(x.toLowerCase())).slice(0, 3);
+    // susunan tetap bagi setiap isi dan komponen supaya pilihan tidak berubah apabila peti dibuka semula
+    return { betul, semua: [...betul, ...salah].sort((a, b) => a.localeCompare(b, 'ms')) };
 }
 
 function bukaCabaran(i) {
@@ -486,7 +492,7 @@ function renderCabaran(i, langkah) {
     if (langkah === 1) {
         const { betul, semua } = kataUntukMisi(i);
         bukaModal(`${kepalaCabaran(i, 1)}
-            <p>Pilih <b>empat</b> kata kunci yang berkaitan dengan tema <b>${esc(bank.nama)}</b>.</p>
+            <p>Pilih <b>empat</b> kata kunci yang berkaitan dengan ${bank.kandungan ? `isi <b>${esc(bank.kandungan.isi.tajuk)}</b> bagi soalan <b>"${esc(cfg.misi[i].soalan)}"</b>` : `tema <b>${esc(bank.nama)}</b>`}.</p>
             <div class="cip-grup">${semua.map((k) => `<button class="cip" data-k="${esc(k)}">${esc(k)}</button>`).join('')}</div>
             <p class="maklum" id="maklum"></p>
             <p class="nota-sekali">Jawapan dihantar <b>sekali sahaja</b>. Markah dipaparkan di laporan akhir.</p>

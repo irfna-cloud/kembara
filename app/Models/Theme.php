@@ -9,6 +9,12 @@ class Theme extends Model
 {
     protected $fillable = ['slug', 'nama', 'tajuk', 'kata_tema', 'kata_kunci', 'pengganggu'];
 
+    /**
+     * Isi Bank Kandungan yang sedang dinilai (dalam memori sahaja, tidak disimpan):
+     * ['tajuk' => ..., 'sendiri' => kata khusus isi ini, 'lain' => [tajuk isi lain => kata khususnya]].
+     */
+    public ?array $isiKandungan = null;
+
     protected function casts(): array
     {
         return [
