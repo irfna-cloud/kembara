@@ -59,13 +59,18 @@ class GameController extends Controller
             'tema' => 'required|exists:themes,slug',
             'murid_id' => 'nullable|integer|exists:murid,id',
             'kelas' => 'nullable|string|max:30',
+            // token dijana dalam peranti supaya pemain boleh mula bermain secara offline
+            'token' => 'nullable|uuid',
         ]);
+        if (! empty($data['token']) && ($ada = Player::where('token', $data['token'])->first())) {
+            return response()->json(['token' => $ada->token]);
+        }
         // murid dalam senarai guru: kelas diambil daripada senarai
         if (! empty($data['murid_id'])) {
             $data['kelas'] = Murid::find($data['murid_id'])?->kelas ?? ($data['kelas'] ?? null);
         }
 
-        $player = Player::create($data + ['token' => (string) Str::uuid()]);
+        $player = Player::create(['token' => $data['token'] ?? (string) Str::uuid()] + $data);
 
         return response()->json(['token' => $player->token]);
     }

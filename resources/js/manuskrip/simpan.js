@@ -1,6 +1,7 @@
 // Simpanan game kedua dalam peranti + penyegerakan rekod ke pelayan (Supabase) tanpa rekod berganda.
+import { minta } from '../minta.js';
+
 const KUNCI = 'kembara.manuskrip.v1';
-const csrf = () => document.querySelector('meta[name="csrf-token"]')?.content;
 
 export const uid = () =>
     (crypto.randomUUID?.() || 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2)).slice(0, 40);
@@ -25,15 +26,10 @@ export function simpan() {
     } catch {}
 }
 
-export async function req(method, url, body) {
-    const res = await fetch(url, {
-        method,
-        headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': csrf() },
-        body: body ? JSON.stringify(body) : undefined,
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return res.json();
-}
+export const req = minta;
+
+/** Dipasang oleh main.js: semak semula ayat yang direkod semasa offline sebelum keputusan dihantar. */
+export const kait = { nilaiSemula: null };
 
 let sedang = false;
 /** Hantar rekod yang belum disegerakkan. Pelayan guna `kid` supaya hantar semula tidak menduplikasi. */
@@ -42,6 +38,14 @@ export async function segerak(kemas) {
     sedang = true;
     try {
         for (const r of S.d.rekod.filter((x) => !x.segerak)) {
+            if (r.luar) {
+                if (!kait.nilaiSemula) break;
+                try {
+                    await kait.nilaiSemula(r);
+                } catch {
+                    break; // masih offline
+                }
+            }
             const hantar = (murid_id) => req('POST', '/api/manuskrip/keputusan', {
                     kid: r.kid, murid_id, peranti: S.d.peranti, nama: S.d.nama || 'Murid', kelas: S.d.kelas || null, watak: S.d.watak,
                     permainan: r.permainan, tahap: r.tahap, skor_pertama: r.skor_pertama, skor_akhir: r.skor_akhir,

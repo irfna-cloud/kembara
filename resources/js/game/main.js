@@ -4,6 +4,7 @@ import { api } from './api.js';
 import { bunyi, kemaskini as kemaskiniAudio } from './audio.js';
 import * as S from './store.js';
 import { semakOffline, semakanAkhirOffline } from './evaluator.js';
+import { uuid } from '../minta.js';
 import { WARNA_PERMATA, WATAK, idWatak } from './builders.js';
 import { TINGKATAN, KOMPONEN, topikTingkatan, cariIsi, terapIsi, labelTingkatan, kataKunciIsi } from './kandungan.js';
 
@@ -75,22 +76,42 @@ function kawalan(papar) {
     $('#kawalan').hidden = !papar;
 }
 
-let ciptaSemula = null;
+// ---- penyegerakan (mod online/offline)
+// Token pemain dijana dalam peranti, jadi permainan boleh bermula tanpa internet. Apabila online:
+// cipta rekod pemain di pelayan (jika belum), hantar kemajuan, kemudian hantar jawapan yang tertunda.
+let segerakJalan = null, segerakLagi = false;
+async function pastikanPemain(d) {
+    if (d.dicipta !== false) return true;
+    const t = await api.cipta(d.nama, d.watak, d.tema, d.murid_id ?? null, d.kelas ?? null, d.token);
+    if (!t) return false;
+    d.dicipta = true;
+    if (D() === d) S.simpan();
+    return true;
+}
+async function segerakSekali() {
+    const d = D();
+    if (!d.token || !d.nama || !d.tema || !api.online) return;
+    if (!(await pastikanPemain(d))) return;
+    const r = await api.simpan(d.token, d, d.syiling);
+    if (r === 'hilang') {
+        // rekod pemain telah dipadam di pelayan: cipta semula supaya kemajuan kembali kelihatan kepada guru
+        d.dicipta = false;
+        if (!(await pastikanPemain(d))) return;
+        await api.simpan(d.token, d, d.syiling);
+    }
+    if (r !== 'gagal') await api.hantarAntrian();
+}
+function segerak() {
+    if (segerakJalan) { segerakLagi = true; return segerakJalan; }
+    segerakJalan = segerakSekali().catch(() => {}).finally(() => {
+        segerakJalan = null;
+        if (segerakLagi) { segerakLagi = false; segerak(); }
+    });
+    return segerakJalan;
+}
 function simpan() {
     S.simpan();
-    api.simpan(D().token, D(), D().syiling).then(async (r) => {
-        if (r !== 'hilang' || ciptaSemula) return;
-        // rekod pemain telah dipadam di pelayan: cipta rekod baharu supaya kemajuan kembali kelihatan kepada guru
-        const d = D();
-        ciptaSemula = api.cipta(d.nama, d.watak, d.tema, d.murid_id ?? null, d.kelas ?? null);
-        const token = await ciptaSemula;
-        ciptaSemula = null;
-        if (token && D() === d) {
-            d.token = token;
-            S.simpan();
-            api.simpan(token, d, d.syiling);
-        }
-    });
+    segerak();
 }
 
 // Gambar latar 2D di belakang kanvas (kanvas lutsinar dalam mod latar)
@@ -129,7 +150,7 @@ function skrinMenu() {
                 <button class="btn" data-bunyi data-m="tetapan">Tetapan</button>
                 <a class="btn" href="/">Pilih Permainan Lain</a>
             </div>
-            <div class="menu-kaki">${api.online ? '' : 'Mod offline: kemajuan disimpan dalam peranti ini.'}</div>
+            <div class="menu-kaki">${api.online ? '' : 'Mod offline: kemajuan disimpan dalam peranti ini dan dihantar kepada guru apabila online.'}</div>
         </div>`, 'tengah');
     $('[data-m=mula]').onclick = async () => {
         bunyi.mula();
@@ -320,8 +341,9 @@ async function mulaIsi(isiId, btn = null) {
     }
     bank = terapIsi(asas, isiId);
     const { nama, watak, murid_id, kelas, rekodIsi } = D();
-    const token = await api.cipta(nama, watak, c.topik.tema, murid_id ?? null, kelas ?? null);
-    S.reset({ nama, watak, murid_id: murid_id ?? null, kelas: kelas ?? null, tema: c.topik.tema, tingkatan: c.tingkatan, isiId, rekodIsi: rekodIsi || {}, token });
+    // token dijana dalam peranti: rekod pemain dicipta di pelayan sekarang (online) atau kemudian (offline)
+    S.reset({ nama, watak, murid_id: murid_id ?? null, kelas: kelas ?? null, tema: c.topik.tema, tingkatan: c.tingkatan, isiId, rekodIsi: rekodIsi || {}, token: uuid(), dicipta: false });
+    segerak();
     skrinPenjaga();
 }
 
@@ -599,6 +621,7 @@ async function semakAyat(i) {
     btn.textContent = 'Menghantar…';
     misi.cubaan += 1;
     misi.ayat = ayat;
+    if (api.online) await segerak(); // pastikan rekod pemain wujud supaya jawapan sampai kepada guru
     const payload = { tema: D().tema, isi: D().isiId ?? null, urutan: i, ayat, cubaan: misi.cubaan, token: D().token };
     const r = (await api.semak(payload)) || semakOffline(cfg, bank, i, ayat, misi.cubaan);
     misi.markah = r.markah;
@@ -696,6 +719,7 @@ function skrinManuskrip(hasil = null) {
         btn.disabled = true;
         btn.textContent = 'Menyemak…';
         const ayat = d.manuskrip.map((s) => s.trim());
+        if (api.online) await segerak();
         const r = (await api.semakanAkhir({ tema: d.tema, isi: d.isiId ?? null, ayat, token: d.token })) || semakanAkhirOffline(cfg, bank, ayat);
         const betul = r.ayat.filter((a) => a.status === 'betul').length;
         d.akhir = { markah: r.markah, lulus: r.lulus, betul, status: r.ayat.map((a) => a.status), tarikh: new Date().toISOString() };
@@ -1002,11 +1026,18 @@ async function mula() {
     world = new World($('#kanvas'));
     cfg = await api.config();
     if (!cfg) {
-        tunjuk('<div class="panel"><h2>Tidak dapat memuatkan permainan</h2><p>Semak sambungan internet dan muat semula halaman.</p></div>', 'tengah');
+        tunjuk('<div class="panel"><h2>Tidak dapat memuatkan permainan</h2><p>Semak sambungan internet dan muat semula halaman. Selepas permainan dibuka sekali secara online, ia boleh dimainkan offline.</p></div>', 'tengah');
         return;
     }
     sediaKawalanSentuh();
-    if (S.ada()) S.muat();
+    if (S.ada()) {
+        S.muat();
+        // simpanan lama yang dimulakan offline (tiada token): jana token supaya boleh disegerakkan
+        if (!D().token) { D().token = uuid(); D().dicipta = false; S.simpan(); }
+    }
+    segerak();
+    window.addEventListener('online', () => segerak());
+    setInterval(() => { if (api.tertunda() || D().dicipta === false) segerak(); }, 60000);
     $('#memuat').remove();
     skrinMenu();
 }

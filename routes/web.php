@@ -11,11 +11,13 @@ Route::view('/', 'pilih');
 Route::get('/panduan', fn () => response()->file(resource_path('panduan/index.html'), ['Content-Type' => 'text/html; charset=UTF-8']));
 // Game 1: pengembaraan 3D | Game 2: Arena Susun Ayat & Pulihkan Manuskrip
 Route::get('/pengembaraan', [GameController::class, 'index']);
+Route::get('/sw.js', [\App\Http\Controllers\TalianController::class, 'sw']);
 Route::get('/manuskrip', [ManuskripController::class, 'index']);
 
 // 600 seminit: satu kelas (30+ murid) biasanya berkongsi satu IP wifi sekolah
 Route::prefix('api')->middleware('throttle:600,1')->group(function () {
     Route::get('/config', [GameController::class, 'config']);
+    Route::get('/csrf', [\App\Http\Controllers\TalianController::class, 'csrf']);
     Route::get('/tema/{slug}', [GameController::class, 'bank']);
     Route::get('/murid', [ManuskripController::class, 'senaraiMurid']);
     Route::post('/pemain', [GameController::class, 'createPlayer']);

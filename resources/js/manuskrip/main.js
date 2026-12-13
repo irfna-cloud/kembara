@@ -1,7 +1,8 @@
 // KEMBARA Permainan 2: Balai Bahasa (Arena Susun Ayat) & Istana Manuskrip (Misi Pulihkan Manuskrip).
 // Ikut papan cerita: tiga tahap setiap permainan, semak → kunci yang tepat → betulkan yang salah,
 // skor pertama dan skor akhir diasingkan, pemasa (kecuali Tahap 3), Pasport KEMBARA.
-import { S, muat, simpan, req, segerak, tarikStatus, uid } from './simpan.js';
+import { S, muat, simpan, req, segerak, tarikStatus, uid, kait } from './simpan.js';
+import { ditolak } from '../minta.js';
 import { bunyi, kemaskini as kemaskiniAudio } from '../game/audio.js';
 import { tetapan, simpanTetapan } from '../game/store.js';
 import { muatMurid, htmlPilihMurid, sediaPilihMurid } from '../pilih-murid.js';
@@ -222,7 +223,7 @@ function peta() {
             <div class="senarai-tahap">
                 ${TAHAP[g].map((t, i) => {
                     const n = i + 1, buka = n <= S.d.buka[g], r = terbaik(g, n);
-                    const st = !buka ? '🔒 Berkunci' : r ? (r.status === 'menunggu' ? '⏳ Menunggu semakan guru' : `✔ ${Math.round((r.skor_akhir / r.maks) * 100)}%`) : 'Belum dimain';
+                    const st = !buka ? '🔒 Berkunci' : r ? (r.luar ? '📶 Menunggu internet' : r.status === 'menunggu' ? '⏳ Menunggu semakan guru' : `✔ ${Math.round((r.skor_akhir / r.maks) * 100)}%`) : 'Belum dimain';
                     return `<button class="tahap ${buka ? '' : 'kunci'} ${r ? 'siap' : ''}" data-g="${g}" data-t="${n}" ${buka ? '' : 'disabled'}><b>Tahap ${n}</b><span>${t.nama}</span><em>${st}</em></button>`;
                 }).join('')}
             </div>
@@ -714,12 +715,20 @@ async function semakAyat(sesi, s, j, senyap = false) {
         a.jumlah = r.jumlah;
         a.markah = r.markah;
         a.isu = r.isu || [];
-        if (a.pertama === undefined) { a.pertama = r.status === 'menunggu' ? null : r.jumlah; a.isuPertama = a.isu; }
+        if (a.pertama === undefined || a.luar) { a.pertama = r.status === 'menunggu' ? null : r.jumlah; a.isuPertama = a.isu; a.luar = false; }
         if (!senyap) { bunyi.klik(); toast('Ayat direkod.'); }
         semakSelesai(s);
         simpanSesi(sesi);
-    } catch {
-        toast('Tidak dapat menghantar: tiada sambungan internet. Jawapan disimpan, cuba lagi.', 'amaran');
+    } catch (e) {
+        if (ditolak(e)) return toast('Ayat tidak dapat dihantar. Semak ayat dan cuba lagi.', 'amaran');
+        if (a.status && !a.luar) return; // sudah direkod
+        // mod offline: ayat direkod dalam peranti dan disemak oleh pelayan apabila internet kembali
+        a.status = 'luar'; a.luar = true; a.jumlah = null; a.markah = null;
+        a.isu = ['Ayat direkod semasa offline dan akan disemak apabila internet kembali.'];
+        if (a.pertama === undefined) a.pertama = null;
+        if (!senyap) { bunyi.klik(); toast('Ayat direkod (offline). Ia akan disemak apabila internet kembali.'); }
+        semakSelesai(s);
+        simpanSesi(sesi);
     }
 }
 
@@ -732,7 +741,7 @@ function semakSelesai(s) {
 function kiraKeputusan(sesi) {
     const g = sesi.permainan;
     const komp = Object.fromEntries(KOD.map((k) => [k, [0, 0]]));
-    let pertama = 0, akhir = 0, maks = 0, menunggu = false;
+    let pertama = 0, akhir = 0, maks = 0, menunggu = false, luar = false;
     const jawapan = { set: [] };
     if (g === 'arena') {
         for (const s of sesi.set) {
@@ -749,18 +758,23 @@ function kiraKeputusan(sesi) {
                 maks += 4;
                 if (a.pertama !== null && a.pertama !== undefined) { pertama += a.pertama; komp[KOD[a.urutan]][0] += a.pertama; komp[KOD[a.urutan]][1] += 4; }
                 if (a.status === 'menunggu') menunggu = true;
+                else if (a.status === 'luar') luar = true;
                 else akhir += a.jumlah ?? 0;
             }
-            jawapan.set.push({ tajuk: s.tajuk, isi: s.isi, ayat: s.ayat.map((a, j) => ({ huruf: DATA.misi[j].huruf, teks: a.teks, diberi: a.diberi, status: a.status, jumlah: a.jumlah })) });
+            jawapan.set.push({ tema: s.tema, tajuk: s.tajuk, isi: s.isi, ayat: s.ayat.map((a, j) => ({ huruf: DATA.misi[j].huruf, teks: a.teks, diberi: a.diberi, status: a.status, jumlah: a.jumlah })) });
         }
         if (sesi.tahap === 3) menunggu = true; // Tahap 3 sentiasa disahkan oleh guru
     }
     const lemah = KOD.filter((k) => komp[k][1] && komp[k][0] / komp[k][1] < 0.8).sort((a, b) => komp[a][0] / komp[a][1] - komp[b][0] / komp[b][1]);
-    return { pertama, akhir, maks, komp, lemah, menunggu, jawapan };
+    return { pertama, akhir, maks, komp, lemah, menunggu, luar, jawapan };
 }
 
-function tamatTahap(sesi) {
+async function tamatTahap(sesi) {
     henti();
+    // internet sudah kembali: semak dahulu ayat yang direkod semasa offline
+    if (sesi.permainan === 'pulih' && navigator.onLine !== false) {
+        for (const s of sesi.set) for (const a of s.ayat) if (a.status === 'luar') await semakAyat(sesi, s, a.urutan, true);
+    }
     const g = sesi.permainan, n = sesi.tahap, k = kiraKeputusan(sesi);
     if (sesi.latihan) {
         modal(`<h2>Latihan selesai</h2><p>Bagus! Latihan tidak diberi markah. Sekarang mulakan permainan sebenar.</p><div class="baris-butang"><button class="b" data-tutup id="ke-tahap">Kembali</button><button class="b utama" id="mula-sebenar">Mula sebenar</button></div>`);
@@ -772,7 +786,7 @@ function tamatTahap(sesi) {
         kid: sesi.kid, murid_id: S.d.murid_id ?? null, permainan: g, tahap: n, skor_pertama: k.pertama, skor_akhir: k.akhir, maks: k.maks,
         komponen: Object.fromEntries(Object.entries(k.komp).filter(([, v]) => v[1])), lemah: k.lemah,
         masa: sesi.saat, percubaan: sesi.percubaan, bantuan: sesi.bantuan, tamat_masa: sesi.tamatMasa,
-        status: k.menunggu ? 'menunggu' : 'selesai', jawapan: k.jawapan, tarikh: new Date().toISOString(), segerak: false,
+        status: k.menunggu ? 'menunggu' : 'selesai', luar: k.luar, jawapan: k.jawapan, tarikh: new Date().toISOString(), segerak: false,
         kesalahan: senaraiKesalahan(sesi),
     };
     if (!S.d.rekod.some((r) => r.kid === rekod.kid)) S.d.rekod.push(rekod); // percubaan baharu tidak memadam rekod lama
@@ -804,20 +818,20 @@ function senaraiKesalahan(sesi) {
 function keputusan(r) {
     const p2 = Math.round((r.skor_akhir / r.maks) * 100);
     const namaKod = { KE: 'KE', M: 'M', B: 'B', A1: 'A (contoh)', R: 'R', A2: 'A (penegasan)' };
-    const status = r.status === 'disahkan' ? 'Disahkan guru' : r.status === 'menunggu' ? '⏳ Menunggu semakan guru' : 'Selesai';
+    const status = r.luar ? '📶 Sebahagian ayat akan disemak apabila internet kembali' : r.status === 'disahkan' ? 'Disahkan guru' : r.status === 'menunggu' ? '⏳ Menunggu semakan guru' : 'Selesai';
     const ada = r.tahap < 3;
     tukar(`
         <div class="panel keputusan">
             <p class="kecil">${NAMA_GAME[r.permainan]} · Tahap ${r.tahap}: ${TAHAP[r.permainan][r.tahap - 1].nama}</p>
             <h2>Keputusan</h2>
-            ${tokGuru(p2 >= 80 ? 'Syabas! Kamu menguasai tahap ini.' : 'Usaha yang baik! Teruskan berlatih untuk menguasai formula KEMBARA.', p2 >= 80 ? 'gembira' : 'semangat')}
+            ${tokGuru(r.luar ? 'Jawapan kamu telah direkod dalam peranti. Markah akan dikira apabila internet kembali.' : p2 >= 80 ? 'Syabas! Kamu menguasai tahap ini.' : 'Usaha yang baik! Teruskan berlatih untuk menguasai formula KEMBARA.', r.luar ? 'semangat' : p2 >= 80 ? 'gembira' : 'semangat')}
             <table class="jadual-keputusan">
-                <tr><th>Markah</th><td><b>${r.skor_akhir}/${r.maks} = ${p2}%</b>${r.status === 'menunggu' ? ' (sementara)' : ''}</td></tr>
+                <tr><th>Markah</th><td>${r.luar ? '<b>Belum dikira</b> (ayat disemak apabila internet kembali)' : `<b>${r.skor_akhir}/${r.maks} = ${p2}%</b>${r.status === 'menunggu' ? ' (sementara)' : ''}`}</td></tr>
                 <tr><th>Masa menjawab</th><td>${masaTeks(r.masa)}${r.tamat_masa ? ' (masa tamat)' : ''}</td></tr>
                 <tr><th>Komponen lemah</th><td>${senaraiDan(r.lemah.slice(0, 3).map((k) => namaKod[k])) || 'Tiada'}${r.lemah.length > 3 ? ` (+${r.lemah.length - 3} lagi)` : ''}</td></tr>
                 <tr><th>Bantuan digunakan</th><td>${r.bantuan} petunjuk/nota</td></tr>
                 <tr><th>Status</th><td>${status}</td></tr>
-                <tr><th>Kategori</th><td>${kategori(p2)}</td></tr>
+                <tr><th>Kategori</th><td>${r.luar ? '—' : kategori(p2)}</td></tr>
             </table>
             <p class="nota-kecil">Ganjaran tidak menambah markah. Kategori ini bukan TP rasmi PBD.</p>
             <div class="baris-butang">
@@ -865,6 +879,41 @@ async function pasport() {
     if (await tarikStatus()) lukis();
 }
 
+// ---------------------------------------------------------------- mod offline
+// Rekod tahap yang mengandungi ayat offline: semak setiap ayat di pelayan, kemas kini markah, kemudian rekod dihantar.
+kait.nilaiSemula = async (r) => {
+    for (const set of r.jawapan?.set || []) {
+        const teks = set.ayat.map((x) => x.teks || '');
+        for (let j = 0; j < set.ayat.length; j++) {
+            const ay = set.ayat[j];
+            if (ay.status !== 'luar') continue;
+            let h;
+            try {
+                h = await req('POST', '/api/manuskrip/semak', { tema: set.tema, urutan: j, ayat: ay.teks, konteks: teks.filter((t, k) => k !== j && t.trim()), isi: set.isi, cubaan: 1 });
+            } catch (e) {
+                if (!ditolak(e)) throw e; // masih offline: cuba lagi kemudian
+                h = { status: 'menunggu', jumlah: null }; // tidak dapat dinilai: serahkan kepada guru
+            }
+            ay.status = h.status;
+            ay.jumlah = h.jumlah;
+            if (h.status === 'menunggu') r.status = 'menunggu';
+            else {
+                r.skor_akhir += h.jumlah;
+                r.skor_pertama += h.jumlah;
+                const k = (r.komponen[KOD[j]] ||= [0, 0]);
+                k[0] += h.jumlah;
+                k[1] += 4;
+                if (h.jumlah < 4) (r.kesalahan ||= []).push(`${set.tajuk} · ${DATA.misi[j].huruf}: ${(h.isu || []).join(' ') || 'skor ' + h.jumlah + '/4'}`);
+            }
+            simpan(); // simpan selepas setiap ayat supaya markah tidak dikira dua kali
+        }
+    }
+    r.lemah = KOD.filter((k) => r.komponen[k]?.[1] && r.komponen[k][0] / r.komponen[k][1] < 0.8)
+        .sort((a, b) => r.komponen[a][0] / r.komponen[a][1] - r.komponen[b][0] / r.komponen[b][1]);
+    r.luar = false;
+    simpan();
+};
+
 // ---------------------------------------------------------------- mula
 async function init() {
     muat();
@@ -872,7 +921,7 @@ async function init() {
     try {
         DATA = await req('GET', '/api/manuskrip/data');
     } catch {
-        apl().innerHTML = `<div class="panel"><h2>Tidak dapat menyambung</h2><p>Permainan ini memerlukan internet untuk menyemak ayat. Semak sambungan dan cuba lagi.</p><div class="baris-butang"><button class="b utama" onclick="location.reload()">Cuba lagi</button><a class="b" href="/">Pilih Permainan</a></div></div>`;
+        apl().innerHTML = `<div class="panel"><h2>Tidak dapat menyambung</h2><p>Buka permainan ini sekali semasa ada internet. Selepas itu ia boleh dimainkan offline. Semak sambungan dan cuba lagi.</p><div class="baris-butang"><button class="b utama" onclick="location.reload()">Cuba lagi</button><a class="b" href="/">Pilih Permainan</a></div></div>`;
         return;
     }
     utama();
