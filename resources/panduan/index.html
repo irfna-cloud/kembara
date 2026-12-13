@@ -74,6 +74,13 @@ section.isi{padding:clamp(24px,4vw,52px) 0}
 .langkah li{margin-bottom:4px}
 .skrin{margin:0;background:var(--gelap);border-radius:20px;padding:8px;box-shadow:0 14px 30px -16px rgb(61 18 32/.7)}
 .skrin img{border-radius:13px;width:100%}
+.talian-contoh{background:linear-gradient(#5a1b2c,#3d1220);border-radius:20px;padding:18px 0 18px 18px;display:grid;gap:14px;box-shadow:0 14px 30px -16px rgb(61 18 32/.7)}
+.talian-contoh .baris{display:flex;align-items:center;gap:14px;color:#f6e3c6;font:500 14px/1.3 Fredoka,sans-serif}
+.talian-contoh .baris span{flex:1}
+.talian-contoh i{flex:none;width:58px;padding:7px 0 6px;border:2px solid #1d0a10;border-right:0;border-radius:10px 0 0 10px;background:#fff7e6;display:grid;justify-items:center;gap:2px;font:700 11px/1.1 Fredoka,sans-serif;font-style:normal;color:#3d1220}
+.talian-contoh i::before{content:"";width:11px;height:11px;border-radius:50%;background:#2e9e4f;box-shadow:0 0 0 2px #c9ecd3}
+.talian-contoh i.luar{background:#fde7c8}.talian-contoh i.luar::before{background:#e07a12;box-shadow:0 0 0 2px #f8d3a6}
+.talian-contoh i small{font-size:9px;font-weight:600;color:#2e7d45}.talian-contoh i small.belum{color:#8a5a2b}
 .skrin figcaption{color:#f6e3c6;font-size:13px;text-align:center;padding:6px 4px 2px}
 .tip{background:#fff;border:1px solid var(--garis);border-left:5px solid var(--emas);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:16px}
 .tip b:first-child{color:var(--marun)}
@@ -175,6 +182,35 @@ footer .logo{font-size:44px;margin:0 0 6px}
         <div class="tip"><b>Telefon:</b> Kedua-dua permainan boleh dimainkan di telefon. Game 1 menggunakan joystick dan butang di skrin.</div>
       </div>
       <figure class="skrin"><img src="/images/panduan/pilih.jpg" alt="Halaman Pilih Permainan"><figcaption>Halaman Pilih Permainan</figcaption></figure>
+    </div>
+    <div class="langkah">
+      <div>
+        <h3><b>2</b>Mod online &amp; offline</h3>
+        <p>KEMBARA boleh dimainkan <b>tanpa internet</b>. Tab kecil di tepi kanan skrin (di bawah butang lagu) menunjukkan mod semasa. Tekan tab itu untuk penerangan.</p>
+        <ul>
+          <li><b>Online</b>: jawapan terus dihantar kepada guru.</li>
+          <li><b>Offline</b>: teruskan bermain. Jawapan disimpan dalam peranti dan dihantar <b>automatik</b> apabila internet kembali. Tiada apa-apa yang perlu ditekan.</li>
+        </ul>
+        <p><b>Sediakan peranti untuk offline (sekali sahaja):</b></p>
+        <ol>
+          <li>Sambung internet dan buka <b>kembara.onrender.com</b>.</li>
+          <li>Buka <b>Game 1</b> dan <b>Game 2</b> sekali setiap satu.</li>
+          <li>Tunggu sehingga tab di tepi kanan menunjukkan <b>✓ Sedia</b> (biasanya kurang daripada seminit). Mesej "Kini boleh dimainkan offline" akan muncul.</li>
+        </ol>
+        <p>Semasa offline:</p>
+        <ul>
+          <li><b>Game 1</b>: ayat disemak dalam peranti, jadi markah yang dipaparkan ialah anggaran. Ayat itu disemak semula oleh pelayan apabila online, dan markah yang dilihat guru mungkin berbeza sedikit.</li>
+          <li><b>Game 2 (Pulih Manuskrip)</b>: skrin Keputusan memaparkan <b>"Belum dikira"</b>. Markah dikira oleh pelayan apabila internet kembali, kemudian dipaparkan di Peta dan Pasport.</li>
+          <li>Halaman <b>guru</b> masih memerlukan internet.</li>
+        </ul>
+        <div class="tip amaran"><b>Penting:</b> Jika peranti offline sebelum tanda <b>✓ Sedia</b> muncul, sebahagian permainan (contohnya gambar atau tahap tertentu) mungkin tidak dapat dibuka. Sambung semula internet dan tunggu tanda itu.</div>
+        <div class="tip"><b>Jangan padam</b> data pelayar (sejarah, kuki atau data laman) sebelum peranti kembali online. Jawapan yang belum dihantar akan hilang.</div>
+      </div>
+      <figure class="talian-contoh" aria-label="Contoh tab mod online dan offline">
+        <div class="baris"><span>Sudah sedia untuk offline</span><i>Online<small>✓ Sedia</small></i></div>
+        <div class="baris"><span>Sedang menyimpan, tunggu sebentar</span><i>Online<small class="belum">Simpan…</small></i></div>
+        <div class="baris"><span>Tiada internet: teruskan bermain</span><i class="luar">Offline<small>✓ Sedia</small></i></div>
+      </figure>
     </div>
   </div>
 </div></section>
@@ -398,6 +434,7 @@ footer .logo{font-size:44px;margin:0 0 6px}
       <div>
         <h3><b>3</b>Baca rekod murid</h3>
         <p>Jadual <b>Rekod murid</b> menggabungkan kedua-dua permainan. Lajur <b>Kelas</b> menunjukkan kelas daripada senarai guru, atau kelas yang ditaip murid. Tapis mengikut <b>Kelas</b>.</p>
+        <div class="tip"><b>Murid bermain offline?</b> Rekod mereka muncul di sini hanya selepas peranti murid kembali online dan KEMBARA dibuka semula. Markah Pulih Manuskrip yang dimainkan offline dikira oleh pelayan pada masa itu.</div>
         <ul>
           <li><b>Game 1</b>: markah semakan akhir dan bilangan khazanah (contoh: 92% · 6/6 khazanah · sijil).</li>
           <li><b>Game 2</b>: purata skor terbaik setiap tahap.</li>
@@ -458,7 +495,9 @@ footer .logo{font-size:44px;margin:0 0 6px}
     <details open><summary>Ayat saya betul dari segi bahasa, tetapi markah 0?</summary><p>Sistem turut menyemak <b>maksud</b> ayat. Ayat yang bertentangan dengan isi (contoh: "bersenam menyebabkan badan menjadi lemah" bagi isi meningkatkan kecergasan) diberi 0 markah. Pastikan ayat menyokong isi.</p></details>
     <details open><summary>Bagaimana mematikan lagu?</summary><p>Tekan butang <b>🔊</b> di tepi kanan skrin untuk senyapkan lagu, dan tekan sekali lagi (<b>🔇</b>) untuk hidupkan semula. Lagu bermula selepas anda menyentuh atau menekan skrin buat kali pertama.</p></details>
     <details open><summary>Laman lambat atau kosong.</summary><p>Tunggu sehingga satu minit pada kali pertama dibuka, kemudian muat semula halaman. Pastikan sambungan internet stabil.</p></details>
-    <details open><summary>Muncul "Mod offline".</summary><p>Permainan masih boleh dimainkan dan kemajuan disimpan dalam peranti, tetapi guru belum dapat melihatnya. Semak sambungan internet, kemudian muat semula halaman dan tekan <b>Sambung</b>.</p></details>
+    <details open><summary>Tab di tepi kanan menunjukkan "Offline".</summary><p>Teruskan bermain. Jawapan disimpan dalam peranti dan dihantar kepada guru secara automatik apabila internet kembali. Guru hanya dapat melihatnya selepas peranti online semula, jadi buka KEMBARA sekali lagi semasa ada internet.</p></details>
+    <details open><summary>Offline: muncul "Tahap ini belum disimpan dalam peranti" atau gambar tidak keluar.</summary><p>Peranti belum siap menyimpan KEMBARA sebelum internet terputus. Sambung internet, buka Game 1 dan Game 2, dan tunggu tanda <b>✓ Sedia</b> pada tab di tepi kanan. Selepas itu permainan boleh dimainkan offline.</p></details>
+    <details open><summary>Markah Game 2 tertulis "Belum dikira".</summary><p>Ayat Pulih Manuskrip yang dihantar semasa offline akan disemak oleh pelayan apabila internet kembali. Buka Istana Manuskrip semasa online, dan markah akan dipaparkan di Peta dan Pasport.</p></details>
     <details open><summary>Bagaimana mematikan bunyi?</summary><p>Game 1: tekan <b>Tetapan</b> dan matikan kesan bunyi atau muzik latar. Game 2: tekan butang <b>Bunyi</b>.</p></details>
     <details open><summary>Saya guru, tetapi nama murid tiada dalam rekod.</summary><p>Murid mungkin menaip nama sendiri. Cari nama itu dengan label "tidak berdaftar". Minta murid memilih nama daripada senarai pada sesi seterusnya.</p></details>
   </div>
