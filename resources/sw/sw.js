@@ -31,7 +31,7 @@ self.addEventListener('activate', (e) => {
         for (const c of await self.clients.matchAll()) c.postMessage({ jenis: 'sedia', versi: KEMBARA.versi });
         // lagu (4.5 MB) dimuat turun selepas permainan sudah sedia offline, supaya tidak melambatkan
         const l = await caches.open(LAGU);
-        if (!(await l.match(KEMBARA.lagu))) await l.add(KEMBARA.lagu).catch(() => null);
+        if (!(await l.match(KEMBARA.lagu, { ignoreVary: true }))) await l.add(KEMBARA.lagu).catch(() => null);
     })());
 });
 
@@ -63,9 +63,9 @@ async function rangkaianDahulu(req, halaman) {
         if (res.ok) c.put(req, res.clone());
         return res;
     } catch {
-        const ada = await c.match(req, { ignoreSearch: halaman });
+        const ada = await c.match(req, { ignoreSearch: halaman, ignoreVary: true });
         if (ada) return ada;
-        if (halaman) return (await c.match('/')) || Response.error();
+        if (halaman) return (await c.match('/', { ignoreVary: true })) || Response.error();
         return new Response(JSON.stringify({ offline: true }), { status: 503, headers: { 'Content-Type': 'application/json' } });
     }
 }
@@ -73,7 +73,7 @@ async function rangkaianDahulu(req, halaman) {
 /** Aset bernama hash (JS, CSS, gambar): simpanan dahulu, internet jika tiada. */
 async function cacheDahulu(req) {
     const c = await caches.open(CACHE);
-    const ada = await c.match(req);
+    const ada = await c.match(req, { ignoreVary: true });
     if (ada) return ada;
     const res = await fetch(req);
     if (res.ok) c.put(req, res.clone());
@@ -83,7 +83,7 @@ async function cacheDahulu(req) {
 /** Lagu dari simpanan, termasuk permintaan julat bait (audio melompat ke kedudukan tertentu). */
 async function lagu(req) {
     const c = await caches.open(LAGU);
-    const ada = await c.match(KEMBARA.lagu);
+    const ada = await c.match(KEMBARA.lagu, { ignoreVary: true });
     if (!ada) {
         const res = await fetch(req);
         if (res.status === 200) c.put(KEMBARA.lagu, res.clone());

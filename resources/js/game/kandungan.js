@@ -10,6 +10,9 @@ export function topikTingkatan(t) {
 }
 
 /** Cari isi mengikut ID (T1-01-I1). Pulangkan { tingkatan, topik, isi } atau null. */
+/** Semua slug tema bank (untuk disimpan dalam peranti bagi mod offline). */
+export const semuaTema = () => [...new Set(Object.values(data).flat().map((t) => t.tema))];
+
 export function cariIsi(id) {
     const m = /^(T[1-3])-\d{2}-I[1-3]$/.exec(id || '');
     if (!m) return null;

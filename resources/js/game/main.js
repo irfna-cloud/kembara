@@ -6,7 +6,7 @@ import * as S from './store.js';
 import { semakOffline, semakanAkhirOffline } from './evaluator.js';
 import { uuid } from '../minta.js';
 import { WARNA_PERMATA, WATAK, idWatak } from './builders.js';
-import { TINGKATAN, KOMPONEN, topikTingkatan, cariIsi, terapIsi, labelTingkatan, kataKunciIsi } from './kandungan.js';
+import { TINGKATAN, KOMPONEN, topikTingkatan, cariIsi, terapIsi, labelTingkatan, kataKunciIsi, semuaTema } from './kandungan.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -621,7 +621,7 @@ async function semakAyat(i) {
     btn.textContent = 'Menghantar…';
     misi.cubaan += 1;
     misi.ayat = ayat;
-    if (api.online) await segerak(); // pastikan rekod pemain wujud supaya jawapan sampai kepada guru
+    if (api.online && D().dicipta === false) await segerak(); // pastikan rekod pemain wujud supaya jawapan sampai kepada guru
     const payload = { tema: D().tema, isi: D().isiId ?? null, urutan: i, ayat, cubaan: misi.cubaan, token: D().token };
     const r = (await api.semak(payload)) || semakOffline(cfg, bank, i, ayat, misi.cubaan);
     misi.markah = r.markah;
@@ -719,7 +719,7 @@ function skrinManuskrip(hasil = null) {
         btn.disabled = true;
         btn.textContent = 'Menyemak…';
         const ayat = d.manuskrip.map((s) => s.trim());
-        if (api.online) await segerak();
+        if (api.online && d.dicipta === false) await segerak();
         const r = (await api.semakanAkhir({ tema: d.tema, isi: d.isiId ?? null, ayat, token: d.token })) || semakanAkhirOffline(cfg, bank, ayat);
         const betul = r.ayat.filter((a) => a.status === 'betul').length;
         d.akhir = { markah: r.markah, lulus: r.lulus, betul, status: r.ayat.map((a) => a.status), tarikh: new Date().toISOString() };
@@ -1037,6 +1037,8 @@ async function mula() {
     }
     segerak();
     window.addEventListener('online', () => segerak());
+    // simpan bank soalan semua topik dalam peranti supaya mana-mana topik boleh dimainkan offline
+    (async () => { for (const t of semuaTema()) if (api.online && !api.adaBank(t)) await api.bank(t); })();
     setInterval(() => { if (api.tertunda() || D().dicipta === false) segerak(); }, 60000);
     $('#memuat').remove();
     skrinMenu();

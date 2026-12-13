@@ -46,6 +46,10 @@ export const api = {
         }
     },
 
+    adaBank(slug) {
+        return !!localStorage.getItem('kembara.cache.bank.' + slug);
+    },
+
     async bank(slug) {
         try {
             return cache('bank.' + slug, await minta('GET', '/api/tema/' + slug));
