@@ -46,7 +46,7 @@
                 <em>Main sekarang →</em>
             </a>
         </div>
-        <footer><a class="pautan-panduan" href="/panduan">Buku panduan cara bermain</a><a class="pautan-guru" href="/guru">Halaman guru</a></footer>
+        <footer><a class="pautan-guru" href="/guru">Halaman guru</a></footer>
     </main>
 </body>
 </html>
