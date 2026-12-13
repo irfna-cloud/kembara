@@ -43,7 +43,7 @@ export async function segerak(kemas) {
     try {
         for (const r of S.d.rekod.filter((x) => !x.segerak)) {
             const hantar = (murid_id) => req('POST', '/api/manuskrip/keputusan', {
-                    kid: r.kid, murid_id, peranti: S.d.peranti, nama: S.d.nama || 'Murid', watak: S.d.watak,
+                    kid: r.kid, murid_id, peranti: S.d.peranti, nama: S.d.nama || 'Murid', kelas: S.d.kelas || null, watak: S.d.watak,
                     permainan: r.permainan, tahap: r.tahap, skor_pertama: r.skor_pertama, skor_akhir: r.skor_akhir,
                     maks: r.maks, komponen: r.komponen, masa_saat: r.masa, percubaan: r.percubaan, bantuan: r.bantuan,
                     tamat_masa: !!r.tamat_masa, status: r.status === 'menunggu' ? 'menunggu' : 'selesai', jawapan: r.jawapan,

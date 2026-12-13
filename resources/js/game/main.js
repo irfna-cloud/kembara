@@ -82,7 +82,7 @@ function simpan() {
         if (r !== 'hilang' || ciptaSemula) return;
         // rekod pemain telah dipadam di pelayan: cipta rekod baharu supaya kemajuan kembali kelihatan kepada guru
         const d = D();
-        ciptaSemula = api.cipta(d.nama, d.watak, d.tema, d.murid_id ?? null);
+        ciptaSemula = api.cipta(d.nama, d.watak, d.tema, d.murid_id ?? null, d.kelas ?? null);
         const token = await ciptaSemula;
         ciptaSemula = null;
         if (token && D() === d) {
@@ -199,7 +199,7 @@ async function skrinWatak() {
         <div class="panel panel-kanan panel-watak">
             <div class="langkah">Langkah 1 / 3</div>
             <h2>Siapakah anda, wahai pengembara?</h2>
-            ${htmlPilihMurid(senarai, { muridId: d.murid_id ?? null, nama: d.nama })}
+            ${htmlPilihMurid(senarai, { muridId: d.murid_id ?? null, nama: d.nama, kelas: d.kelas || '' })}
             <div class="pilih-watak">
                 ${Object.entries(WATAK).map(([id, w]) => `
                     <button class="kad-watak" data-w="${id}" title="${esc(w.ket)}">
@@ -238,6 +238,7 @@ async function skrinWatak() {
         }
         d.nama = r.nama;
         d.murid_id = r.murid_id;
+        d.kelas = r.kelas || null;
         d.watak = jenis;
         skrinTema();
     };
@@ -318,9 +319,9 @@ async function mulaIsi(isiId, btn = null) {
         return;
     }
     bank = terapIsi(asas, isiId);
-    const { nama, watak, murid_id, rekodIsi } = D();
-    const token = await api.cipta(nama, watak, c.topik.tema, murid_id ?? null);
-    S.reset({ nama, watak, murid_id: murid_id ?? null, tema: c.topik.tema, tingkatan: c.tingkatan, isiId, rekodIsi: rekodIsi || {}, token });
+    const { nama, watak, murid_id, kelas, rekodIsi } = D();
+    const token = await api.cipta(nama, watak, c.topik.tema, murid_id ?? null, kelas ?? null);
+    S.reset({ nama, watak, murid_id: murid_id ?? null, kelas: kelas ?? null, tema: c.topik.tema, tingkatan: c.tingkatan, isiId, rekodIsi: rekodIsi || {}, token });
     skrinPenjaga();
 }
 
@@ -886,8 +887,8 @@ function butangAkhir() {
         mulaIsi(sub.seterusnya.id);
     });
     pada('baharu', () => {
-        const { nama, watak, murid_id, tingkatan, rekodIsi } = D();
-        S.reset({ nama, watak, murid_id: murid_id ?? null, tingkatan, rekodIsi: rekodIsi || {} });
+        const { nama, watak, murid_id, kelas, tingkatan, rekodIsi } = D();
+        S.reset({ nama, watak, murid_id: murid_id ?? null, kelas: kelas ?? null, tingkatan, rekodIsi: rekodIsi || {} });
         tutupModal();
         hud(false);
         kawalan(false);

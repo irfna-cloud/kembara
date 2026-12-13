@@ -9,7 +9,7 @@ class ManuskripKeputusan extends Model
     protected $table = 'manuskrip_keputusan';
 
     protected $fillable = [
-        'kid', 'murid_id', 'peranti', 'nama', 'watak', 'permainan', 'tahap', 'skor_pertama', 'skor_akhir', 'maks',
+        'kid', 'murid_id', 'peranti', 'nama', 'kelas', 'watak', 'permainan', 'tahap', 'skor_pertama', 'skor_akhir', 'maks',
         'komponen', 'masa_saat', 'percubaan', 'bantuan', 'tamat_masa', 'status', 'jawapan',
         'ulasan_guru', 'disahkan_pada',
     ];
@@ -45,7 +45,7 @@ class ManuskripKeputusan extends Model
     {
         return match (true) {
             $peratus >= 80 => 'Menguasai',
-            $peratus >= 50 => 'Sedang menguasai',
+            $peratus >= 50 => 'Sederhana',
             default => 'Perlu bimbingan',
         };
     }

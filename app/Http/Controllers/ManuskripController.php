@@ -170,6 +170,7 @@ class ManuskripController extends Controller
             'murid_id' => 'nullable|integer|exists:murid,id',
             'peranti' => 'required|string|max:40',
             'nama' => 'required|string|max:60',
+            'kelas' => 'nullable|string|max:30',
             'watak' => 'nullable|string|max:20',
             'permainan' => 'required|in:arena,pulih',
             'tahap' => 'required|integer|between:1,3',

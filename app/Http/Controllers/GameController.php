@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Murid;
 use App\Models\Player;
 use App\Models\Theme;
 use App\Services\SentenceEvaluator;
@@ -57,7 +58,12 @@ class GameController extends Controller
             'watak' => 'required|in:adi,iskandar,aisyah,melati',
             'tema' => 'required|exists:themes,slug',
             'murid_id' => 'nullable|integer|exists:murid,id',
+            'kelas' => 'nullable|string|max:30',
         ]);
+        // murid dalam senarai guru: kelas diambil daripada senarai
+        if (! empty($data['murid_id'])) {
+            $data['kelas'] = Murid::find($data['murid_id'])?->kelas ?? ($data['kelas'] ?? null);
+        }
 
         $player = Player::create($data + ['token' => (string) Str::uuid()]);
 

@@ -51,12 +51,12 @@ export const api = {
         }
     },
 
-    async cipta(nama, watak, tema, murid_id = null) {
+    async cipta(nama, watak, tema, murid_id = null, kelas = null) {
         try {
-            return (await req('POST', '/api/pemain', { nama, watak, tema, murid_id })).token;
+            return (await req('POST', '/api/pemain', { nama, watak, tema, murid_id, kelas })).token;
         } catch (e) {
             // nama telah dipadam guru daripada senarai: cipta sebagai tidak berdaftar
-            if (murid_id && String(e.message).includes('422')) return this.cipta(nama, watak, tema, null);
+            if (murid_id && String(e.message).includes('422')) return this.cipta(nama, watak, tema, null, kelas);
             return null;
         }
     },

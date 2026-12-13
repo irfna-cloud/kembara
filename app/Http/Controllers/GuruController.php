@@ -53,7 +53,10 @@ class GuruController extends Controller
             'pemain' => $pemain,
             'game2' => $this->game2(),
             'gabungan' => $this->gabungan($request->query('kelas')),
-            'senaraiKelas' => Murid::whereNotNull('kelas')->distinct()->orderBy('kelas')->pluck('kelas'),
+            'senaraiKelas' => Murid::whereNotNull('kelas')->pluck('kelas')
+                ->merge(Player::whereNotNull('kelas')->distinct()->pluck('kelas'))
+                ->merge(ManuskripKeputusan::whereNotNull('kelas')->distinct()->pluck('kelas'))
+                ->unique(fn ($k) => mb_strtolower(trim($k)))->sort(SORT_NATURAL | SORT_FLAG_CASE)->values(),
             'kelasDipilih' => $request->query('kelas'),
             'muridSemua' => Murid::orderBy('kelas')->orderBy('nama')->get(),
             'jumlah' => [
@@ -126,8 +129,8 @@ class GuruController extends Controller
     private function gabungan(?string $kelas): Collection
     {
         $kunci = fn (?string $n) => mb_strtolower(trim(preg_replace('/\s+/u', ' ', (string) $n)));
-        $pemain = Player::latest('updated_at')->limit(2000)->get(['murid_id', 'nama', 'kemajuan', 'markah_akhir', 'sijil', 'updated_at']);
-        $rekod = ManuskripKeputusan::latest()->limit(3000)->get(['murid_id', 'nama', 'permainan', 'tahap', 'skor_akhir', 'maks', 'status', 'created_at']);
+        $pemain = Player::latest('updated_at')->limit(2000)->get(['murid_id', 'nama', 'kelas', 'kemajuan', 'markah_akhir', 'sijil', 'updated_at']);
+        $rekod = ManuskripKeputusan::latest()->limit(3000)->get(['murid_id', 'nama', 'kelas', 'permainan', 'tahap', 'skor_akhir', 'maks', 'status', 'created_at']);
 
         $baris = function (string $nama, ?string $kls, bool $daftar, Collection $p, Collection $r) {
             $terbaik = fn (string $g) => $r->where('permainan', $g)->groupBy('tahap')->map(fn ($x) => $x->max(fn ($k) => $k->peratus()));
@@ -160,14 +163,16 @@ class GuruController extends Controller
         $hasil = $senarai->map(fn (Murid $m) => $baris($m->nama, $m->kelas, true,
             $pemain->where('murid_id', $m->id), $rekod->where('murid_id', $m->id)));
 
-        if (! $kelas) {
-            $p0 = $pemain->whereNull('murid_id')->groupBy(fn ($x) => $kunci($x->nama));
-            $r0 = $rekod->whereNull('murid_id')->groupBy(fn ($x) => $kunci($x->nama));
-            foreach ($p0->keys()->merge($r0->keys())->unique() as $k) {
-                $p = $p0->get($k, collect());
-                $r = $r0->get($k, collect());
-                $hasil->push($baris(($p->first() ?? $r->first())->nama, null, false, $p, $r));
-            }
+        // tidak berdaftar: dikumpul ikut nama + kelas yang ditaip murid; ditapis ikut kelas jika dipilih
+        $sama = fn ($x) => ! $kelas || $kunci($x->kelas) === $kunci($kelas);
+        $kumpul = fn ($x) => $kunci($x->nama).'|'.$kunci($x->kelas);
+        $p0 = $pemain->whereNull('murid_id')->filter($sama)->groupBy($kumpul);
+        $r0 = $rekod->whereNull('murid_id')->filter($sama)->groupBy($kumpul);
+        foreach ($p0->keys()->merge($r0->keys())->unique() as $k) {
+            $p = $p0->get($k, collect());
+            $r = $r0->get($k, collect());
+            $pertama = $p->first() ?? $r->first();
+            $hasil->push($baris($pertama->nama, $pertama->kelas, false, $p, $r));
         }
 
         return $hasil->values();

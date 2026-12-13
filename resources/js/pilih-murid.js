@@ -15,9 +15,13 @@ export async function muatMurid() {
 const kelasDari = (senarai) => [...new Set(senarai.map((m) => m.kelas || TANPA))];
 
 /** HTML medan nama. `kelasMedan` = kelas CSS label medan dalam permainan itu. */
-export function htmlPilihMurid(senarai, { muridId = null, nama = '', kelasMedan = 'medan', placeholder = 'Tulis nama anda' } = {}) {
-    const bebas = `<label class="${kelasMedan}" id="pm-bebas" ${senarai.length ? 'hidden' : ''}>${senarai.length ? 'Tulis nama penuh' : 'Nama'}
-        <input id="nama" maxlength="40" value="${esc(muridId ? '' : nama)}" placeholder="${esc(placeholder)}" autocomplete="off"></label>`;
+export function htmlPilihMurid(senarai, { muridId = null, nama = '', kelas: kelasAwal = '', kelasMedan = 'medan', placeholder = 'Tulis nama anda' } = {}) {
+    const bebas = `<div class="pm-bebas" id="pm-bebas" ${senarai.length ? 'hidden' : ''}>
+        <label class="${kelasMedan}">${senarai.length ? 'Tulis nama penuh' : 'Nama'}
+            <input id="nama" maxlength="40" value="${esc(muridId ? '' : nama)}" placeholder="${esc(placeholder)}" autocomplete="off"></label>
+        <label class="${kelasMedan}">Kelas
+            <input id="kelas-murid" maxlength="30" value="${esc(muridId ? '' : kelasAwal)}" placeholder="Contoh: 1 Amanah" autocomplete="off"></label>
+    </div>`;
     if (!senarai.length) return bebas;
     const kelas = kelasDari(senarai);
     const pilihan = senarai.find((m) => m.id === muridId);
@@ -30,14 +34,22 @@ export function htmlPilihMurid(senarai, { muridId = null, nama = '', kelasMedan 
     </div>`;
 }
 
-/** Pasang tingkah laku; pulangkan fungsi yang memberi { murid_id, nama } atau { ralat }. */
+// "1 amanah" -> "1 Amanah": ejaan kelas seragam supaya rekod dikumpul dengan betul di halaman guru
+export const kemasKelas = (k) => String(k ?? '').trim().replace(/\s+/g, ' ').replace(/(^|\s)(\p{Ll})/gu, (m, s, h) => s + h.toUpperCase());
+
+function bacaBebas($, mesejNama) {
+    const nama = $('#nama').value.trim().replace(/\s+/g, ' ');
+    const kelas = kemasKelas($('#kelas-murid').value);
+    if (nama.length < 2) return { ralat: mesejNama };
+    if (!kelas) return { ralat: 'Sila tulis kelas kamu (contoh: 1 Amanah).' };
+    return { murid_id: null, nama, kelas };
+}
+
+/** Pasang tingkah laku; pulangkan fungsi yang memberi { murid_id, nama, kelas } atau { ralat }. */
 export function sediaPilihMurid(senarai, { muridId = null } = {}) {
     const $ = (s) => document.querySelector(s);
     if (!senarai.length) {
-        return () => {
-            const nama = $('#nama').value.trim().replace(/\s+/g, ' ');
-            return nama.length < 2 ? { ralat: 'Sila masukkan nama (sekurang-kurangnya 2 huruf).' } : { murid_id: null, nama };
-        };
+        return () => bacaBebas($, 'Sila masukkan nama (sekurang-kurangnya 2 huruf).');
     }
     const selKelas = $('#pm-kelas'), selNama = $('#pm-nama'), tiada = $('#pm-tiada'), bebas = $('#pm-bebas');
     const isi = () => {
@@ -57,11 +69,8 @@ export function sediaPilihMurid(senarai, { muridId = null } = {}) {
     });
     isi();
     return () => {
-        if (tiada.checked) {
-            const nama = $('#nama').value.trim().replace(/\s+/g, ' ');
-            return nama.length < 2 ? { ralat: 'Sila tulis nama penuh (sekurang-kurangnya 2 huruf).' } : { murid_id: null, nama };
-        }
+        if (tiada.checked) return bacaBebas($, 'Sila tulis nama penuh (sekurang-kurangnya 2 huruf).');
         const m = senarai.find((x) => String(x.id) === selNama.value);
-        return m ? { murid_id: m.id, nama: m.nama } : { ralat: 'Sila pilih nama kamu daripada senarai.' };
+        return m ? { murid_id: m.id, nama: m.nama, kelas: m.kelas || null } : { ralat: 'Sila pilih nama kamu daripada senarai.' };
     };
 }

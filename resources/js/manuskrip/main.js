@@ -13,7 +13,7 @@ const kocok = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 const KOD = ['KE', 'M', 'B', 'A1', 'R', 'A2']; // A1 = Apa contoh, A2 = penegasan
 const masaTeks = (s) => `${Math.floor(s / 60)} minit ${s % 60} saat`;
 const jam = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-const kategori = (p) => (p >= 80 ? 'Menguasai' : p >= 50 ? 'Sedang menguasai' : 'Perlu bimbingan');
+const kategori = (p) => (p >= 80 ? 'Menguasai' : p >= 50 ? 'Sederhana' : 'Perlu bimbingan');
 const senaraiDan = (a) => (a.length > 1 ? a.slice(0, -1).join(', ') + ' dan ' + a.at(-1) : a[0] || '');
 const kiraKata = (t) => (t.trim() ? t.trim().split(/\s+/).length : 0);
 
@@ -185,7 +185,7 @@ async function daftar() {
     tukar(`
         <div class="panel">
             ${tokGuru('Selamat datang ke Istana Manuskrip! Siapakah nama kamu?')}
-            ${htmlPilihMurid(senarai, { muridId: S.d.murid_id, nama: S.d.nama, placeholder: 'Contoh: Aisyah binti Ali' })}
+            ${htmlPilihMurid(senarai, { muridId: S.d.murid_id, nama: S.d.nama, kelas: S.d.kelas || '', placeholder: 'Contoh: Aisyah binti Ali' })}
             <h2>Pilih watak</h2>
             <div class="grid-watak">
                 ${WATAK.map((w) => `<button class="watak ${S.d.watak === w.id ? 'aktif' : ''}" data-w="${w.id}"><img src="/images/watak/sprite/${w.id}-depan.webp" alt=""><b>${w.nama}</b><span>${w.jenis}</span></button>`).join('')}
@@ -200,6 +200,7 @@ async function daftar() {
         if (r.ralat) return toast(r.ralat, 'amaran');
         S.d.nama = r.nama;
         S.d.murid_id = r.murid_id;
+        S.d.kelas = r.kelas || null;
         simpan();
         peta();
     };
@@ -213,6 +214,8 @@ function terbaik(g, t) {
 }
 
 function peta() {
+    // pemain lama yang mendaftar sebelum medan Kelas wujud: minta kelas dahulu
+    if (!S.d.murid_id && !S.d.kelas) return daftar();
     const kad = (g, img) => `
         <section class="bangunan" style="--gambar:url('/images/lokasi/${img}.jpg')">
             <header><span class="lok">${LOKASI[g]}</span><h2>${NAMA_GAME[g]}</h2></header>

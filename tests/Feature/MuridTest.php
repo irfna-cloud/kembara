@@ -79,4 +79,25 @@ class MuridTest extends TestCase
         $this->assertNull(ManuskripKeputusan::first()->murid_id);
         $this->postJson('/api/pemain', ['nama' => 'X', 'watak' => 'adi', 'tema' => 'membaca', 'murid_id' => 999])->assertStatus(422);
     }
+
+    public function test_kelas_ditaip_murid_tidak_berdaftar_dipapar_dan_ditapis(): void
+    {
+        $this->postJson('/api/pemain', ['nama' => 'Amir', 'watak' => 'adi', 'tema' => 'membaca', 'kelas' => '1 Amanah'])->assertOk();
+        $this->postJson('/api/manuskrip/keputusan', [
+            'kid' => 'kk1', 'peranti' => 'p-9', 'nama' => 'Siti', 'kelas' => '2 Cemerlang', 'permainan' => 'arena', 'tahap' => 1,
+            'skor_pertama' => 9, 'skor_akhir' => 9, 'maks' => 18, 'status' => 'selesai',
+        ])->assertOk();
+        $m = Murid::create(['nama' => 'Hana', 'kelas' => '3 Bestari']);
+        $this->postJson('/api/pemain', ['nama' => 'Hana', 'watak' => 'aisyah', 'tema' => 'membaca', 'murid_id' => $m->id])->assertOk();
+        $this->assertSame('3 Bestari', Player::where('nama', 'Hana')->value('kelas'));
+
+        $this->guru();
+        $g = $this->get('/guru')->assertOk()->viewData('gabungan');
+        $this->assertSame('1 Amanah', $g->firstWhere('nama', 'Amir')['kelas']);
+        $this->assertSame('2 Cemerlang', $g->firstWhere('nama', 'Siti')['kelas']);
+
+        $tapis = $this->get('/guru?kelas=1%20Amanah')->assertOk();
+        $this->assertSame(['Amir'], $tapis->viewData('gabungan')->pluck('nama')->all());
+        $this->assertContains('2 Cemerlang', $tapis->viewData('senaraiKelas')->all());
+    }
 }
