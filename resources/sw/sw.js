@@ -21,8 +21,6 @@ self.addEventListener('install', (e) => {
         await Promise.all(Array.from({ length: 6 }, async () => {
             while (baki.length) await ambil(baki.shift());
         }));
-        const l = await caches.open(LAGU);
-        if (!(await l.match(KEMBARA.lagu))) await l.add(KEMBARA.lagu).catch(() => null);
     })());
 });
 
@@ -31,6 +29,9 @@ self.addEventListener('activate', (e) => {
         for (const k of await caches.keys()) if (k !== CACHE && k !== LAGU) await caches.delete(k);
         await self.clients.claim();
         for (const c of await self.clients.matchAll()) c.postMessage({ jenis: 'sedia', versi: KEMBARA.versi });
+        // lagu (4.5 MB) dimuat turun selepas permainan sudah sedia offline, supaya tidak melambatkan
+        const l = await caches.open(LAGU);
+        if (!(await l.match(KEMBARA.lagu))) await l.add(KEMBARA.lagu).catch(() => null);
     })());
 });
 

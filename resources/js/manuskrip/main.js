@@ -302,10 +302,10 @@ async function mulaTahap(g, n, latihan) {
     } else {
         tukar(`<div class="panel"><p>Menyediakan ${t.unit}…</p></div>`, 'skrin-panel');
         try {
-            const d = await req('GET', `/api/manuskrip/${g}?tahap=${n}`);
+            const d = await ambilSet(g, n);
             set = d.set.map((x) => (g === 'arena' ? setArena(x, n) : setPulih(x)));
         } catch {
-            modal(`<p class="soalan">Tidak dapat menyambung ke pelayan. Semak internet dan cuba lagi.</p><div class="baris-butang"><button class="b utama" data-tutup>OK</button></div>`);
+            modal(`<p class="soalan">Tahap ini belum disimpan dalam peranti dan tiada internet. Sambung internet dan buka Istana Manuskrip sekali; selepas itu tahap ini boleh dimainkan offline.</p><div class="baris-butang"><button class="b utama" data-tutup>OK</button></div>`);
             return skrinTahap(g, n);
         }
     }
@@ -914,17 +914,45 @@ kait.nilaiSemula = async (r) => {
     simpan();
 };
 
+// Set soalan setiap tahap juga disimpan dalam peranti (localStorage), supaya boleh dimainkan offline
+// walaupun simpanan service worker belum siap.
+const KUNCI_SET = 'kembara.manuskrip.set.';
+const SET_TAHAP = [['arena', 1], ['arena', 2], ['arena', 3], ['pulih', 1], ['pulih', 2]];
+function simpanLocal(k, d) {
+    try { localStorage.setItem(k, JSON.stringify(d)); } catch {}
+    return d;
+}
+function bacaLocal(k) {
+    try { return JSON.parse(localStorage.getItem(k)); } catch { return null; }
+}
+async function ambilSet(g, n) {
+    try {
+        return simpanLocal(KUNCI_SET + g + n, await req('GET', `/api/manuskrip/${g}?tahap=${n}`));
+    } catch (e) {
+        const d = bacaLocal(KUNCI_SET + g + n);
+        if (d) return d;
+        throw e;
+    }
+}
+async function simpanSemuaSet() {
+    for (const [g, n] of SET_TAHAP) if (!bacaLocal(KUNCI_SET + g + n)) await ambilSet(g, n).catch(() => null);
+}
+
 // ---------------------------------------------------------------- mula
 async function init() {
     muat();
     kemaskiniAudio();
     try {
-        DATA = await req('GET', '/api/manuskrip/data');
+        DATA = simpanLocal(KUNCI_SET + 'data', await req('GET', '/api/manuskrip/data'));
     } catch {
+        DATA = bacaLocal(KUNCI_SET + 'data');
+    }
+    if (!DATA) {
         apl().innerHTML = `<div class="panel"><h2>Tidak dapat menyambung</h2><p>Buka permainan ini sekali semasa ada internet. Selepas itu ia boleh dimainkan offline. Semak sambungan dan cuba lagi.</p><div class="baris-butang"><button class="b utama" onclick="location.reload()">Cuba lagi</button><a class="b" href="/">Pilih Permainan</a></div></div>`;
         return;
     }
     utama();
+    simpanSemuaSet(); // sediakan semua tahap untuk mod offline
     kemasSegerak();
     segerak(kemasSegerak);
     setInterval(() => segerak(kemasSegerak), 30000);
