@@ -10,7 +10,7 @@
     <title>KEMBARA · Balai Bahasa &amp; Istana Manuskrip</title>
     @vite(['resources/css/manuskrip.css', 'resources/js/manuskrip/main.js'])
     <script src="/js/lagu.js?v=1" defer></script>
-    <script src="/js/talian.js?v=2" defer></script>
+    <script src="/js/talian.js?v=3" defer></script>
 </head>
 <body class="halaman-manuskrip">
     <div id="apl" aria-live="polite">

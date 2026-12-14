@@ -39,7 +39,7 @@
         var on = online();
         tab.classList.toggle('luar', !on);
         tab.querySelector('.talian-teks').textContent = on ? 'Online' : 'Offline';
-        tab.querySelector('.talian-sedia').textContent = sedia() ? '✓ Sedia' : on ? 'Simpan…' : '';
+        tab.querySelector('.talian-sedia').textContent = !sedia() && on ? 'Simpan…' : '';
         tab.classList.toggle('belum', !sedia());
         tab.setAttribute('aria-label', on ? 'Mod online. Tekan untuk penerangan' : 'Mod offline. Tekan untuk penerangan');
         tab.title = on ? 'Mod online' : 'Mod offline';
@@ -52,7 +52,7 @@
         } else if (sedia()) {
             tunjuk('Mod OFFLINE: anda masih boleh bermain. Jawapan disimpan dalam peranti dan dihantar automatik apabila internet kembali.', 8);
         } else {
-            tunjuk('Mod OFFLINE: peranti ini belum siap menyimpan KEMBARA, jadi sebahagian permainan mungkin tidak dapat dibuka. Sambung internet, buka KEMBARA dan tunggu tanda ✓ Sedia pada tab ini.', 10);
+            tunjuk('Mod OFFLINE: peranti ini belum siap menyimpan KEMBARA, jadi sebahagian permainan mungkin tidak dapat dibuka. Sambung internet, buka KEMBARA dan tunggu sehingga mesej "Kini boleh dimainkan offline" muncul.', 10);
         }
     }
 

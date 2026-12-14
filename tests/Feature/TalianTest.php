@@ -25,7 +25,7 @@ class TalianTest extends TestCase
         $this->assertStringContainsString('"/pengembaraan"', $js);
         $this->assertStringContainsString('"/api/manuskrip/data"', $js);
         $this->assertMatchesRegularExpression('#"/api/tema/[a-z0-9-]+"#', $js);
-        $this->assertStringContainsString('"/js/talian.js?v=2"', $js);
+        $this->assertStringContainsString('"/js/talian.js?v=3"', $js);
         $this->assertStringContainsString("addEventListener('fetch'", $js);
     }
 
