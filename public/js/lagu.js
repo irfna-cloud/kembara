@@ -95,6 +95,39 @@
     }
     if (document.body) pasang(); else document.addEventListener('DOMContentLoaded', pasang);
 
+    // ---------------------------------------------------------------- bunyi tekan
+    // Bunyi "tik" lembut setiap kali butang, pautan atau kad ditekan (ikut tetapan Bunyi).
+    // Dijana dengan Web Audio: tiada fail audio, berfungsi offline.
+    var KLIK = 'button, a[href], summary, select, [role="button"], input[type="checkbox"], input[type="radio"], .kad, .tahap, .ruang, .cip, .watak, .kad-watak';
+    var actx = null;
+    function tik() {
+        var t = tetapan();
+        if (t.audio === false) return;
+        try {
+            if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+            if (actx.state === 'suspended') actx.resume();
+            var mula = actx.currentTime, vol = 0.18 * (typeof t.volum === 'number' ? t.volum : 0.6);
+            [[880, 0], [1320, 0.045]].forEach(function (n) {
+                var o = actx.createOscillator(), g = actx.createGain(), w = mula + n[1];
+                o.type = 'triangle';
+                o.frequency.setValueAtTime(n[0], w);
+                g.gain.setValueAtTime(0.0001, w);
+                g.gain.exponentialRampToValueAtTime(vol, w + 0.008);
+                g.gain.exponentialRampToValueAtTime(0.0001, w + 0.09);
+                o.connect(g);
+                g.connect(actx.destination);
+                o.start(w);
+                o.stop(w + 0.12);
+            });
+        } catch (e) { /* pelayar tanpa Web Audio */ }
+    }
+    document.addEventListener('click', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest(KLIK) : null;
+        if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true') return;
+        if (el.closest('#kawalan')) return; // kawalan 3D (lari/lompat/interaksi) ada bunyi sendiri
+        tik();
+    }, true);
+
     // dipanggil oleh tetapan permainan apabila Muzik latar / Bunyi ditukar
-    window.KembaraLagu = { segerak: function () { main(); lukis(); }, hidup: hidup };
+    window.KembaraLagu = { segerak: function () { main(); lukis(); }, hidup: hidup, tik: tik };
 })();

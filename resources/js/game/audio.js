@@ -41,7 +41,7 @@ export const bunyi = {
         if (ctx.state === 'suspended') ctx.resume();
     },
     klik() {
-        if (tetapan().audio) nada(660, 0.08, 'triangle', 0.12);
+        // bunyi tekan kini dimainkan secara global oleh public/js/lagu.js untuk semua butang
     },
     betul() {
         if (!tetapan().audio) return;
