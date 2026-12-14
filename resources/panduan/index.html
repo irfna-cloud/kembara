@@ -74,6 +74,11 @@ section.isi{padding:clamp(24px,4vw,52px) 0}
 .langkah li{margin-bottom:4px}
 .skrin{margin:0;background:var(--gelap);border-radius:20px;padding:8px;box-shadow:0 14px 30px -16px rgb(61 18 32/.7)}
 .skrin img{border-radius:13px;width:100%}
+.home-contoh{background:linear-gradient(#5a1b2c,#3d1220);border-radius:20px;padding:22px 18px;display:grid;place-items:center;box-shadow:0 14px 30px -16px rgb(61 18 32/.7)}
+.home-contoh .kotak{width:100%;max-width:330px;background:#fdf6e3;border:3px solid #d4af37;border-radius:16px;padding:16px;text-align:center;font:500 13.5px/1.4 Fredoka,sans-serif;color:#3d1220}
+.home-contoh .kotak b.tajuk{display:block;font:400 20px/1.2 Rye,Georgia,serif;color:#7a1f2b;margin-bottom:6px}
+.home-contoh .kotak span{display:block;margin-top:9px;padding:9px;border-radius:10px;border:2px solid #3d1220;font-weight:700;background:#fff7e6;color:#7a1f2b}
+.home-contoh .kotak span.utama{background:linear-gradient(#f7d27a,#e0a93a);color:#3d1220}
 .talian-contoh{background:linear-gradient(#5a1b2c,#3d1220);border-radius:20px;padding:18px 0 18px 18px;display:grid;gap:14px;box-shadow:0 14px 30px -16px rgb(61 18 32/.7)}
 .talian-contoh .baris{display:flex;align-items:center;gap:14px;color:#f6e3c6;font:500 14px/1.3 Fredoka,sans-serif}
 .talian-contoh .baris span{flex:1}
@@ -210,6 +215,22 @@ footer .logo{font-size:44px;margin:0 0 6px}
         <div class="baris"><span>Sudah sedia untuk offline</span><i>Online</i></div>
         <div class="baris"><span>Sedang menyimpan, tunggu sebentar</span><i>Online<small class="belum">Simpan…</small></i></div>
         <div class="baris"><span>Tiada internet: teruskan bermain</span><i class="luar">Offline</i></div>
+      </figure>
+    </div>
+    <div class="langkah">
+      <div>
+        <h3><b>3</b>Butang Home, simpan automatik &amp; Sambung</h3>
+        <p>Butang <b>🏠 Home</b> di tepi kanan skrin (di atas butang lagu) membawa anda kembali ke laman <b>KEMBARA</b> di Google Sites.</p>
+        <ul>
+          <li><b>Simpan automatik:</b> kemajuan, jawapan, markah dan bahagian terakhir disimpan secara automatik, dalam peranti dan di pelayan. Anda boleh berhenti pada bila-bila masa.</li>
+          <li><b>Sebelum keluar:</b> jika anda menekan Home semasa bermain, pilih <b>Simpan dan Keluar</b> untuk keluar, atau <b>Teruskan Permainan</b> untuk kembali bermain.</li>
+          <li><b>Sambung permainan:</b> tekan <b>Sambung</b> di menu utama permainan, masukkan <b>nama dan kelas</b> yang sama seperti semasa mendaftar, kemudian tekan <b>Sambung</b>. Permainan disambung dari bahagian terakhir, walaupun dengan peranti lain.</li>
+        </ul>
+        <div class="tip"><b>Tip:</b> Tulis nama dan kelas sama seperti semasa mendaftar. Huruf besar atau kecil tidak penting, tetapi ejaan mesti sama (contoh: <b>1 Amanah</b>). Jika nama anda dalam senarai guru, pilih kelas dan nama yang sama daripada senarai.</div>
+        <div class="tip amaran"><b>Bertukar peranti?</b> Peranti asal perlu online sekurang-kurangnya sekali selepas bermain supaya kemajuan sampai ke pelayan. Kemajuan yang dibuat semasa offline hanya ada dalam peranti itu sehingga ia online semula.</div>
+      </div>
+      <figure class="home-contoh" aria-label="Contoh pilihan sebelum keluar">
+        <div class="kotak"><b class="tajuk">Keluar dari permainan?</b>Kemajuan, jawapan dan markah anda disimpan. Untuk menyambung nanti, tekan Sambung dan masukkan nama serta kelas anda.<span>Simpan dan Keluar</span><span class="utama">Teruskan Permainan</span></div>
       </figure>
     </div>
   </div>
@@ -359,7 +380,7 @@ footer .logo{font-size:44px;margin:0 0 6px}
     <div class="langkah">
       <div>
         <h3><b>1</b>Daftar &amp; pilih tahap</h3>
-        <p>Tekan <b>Mula</b>, pilih atau taip nama dan kelas anda, kemudian pilih watak (<b>Wira</b> atau <b>Srikandi</b>). Tok Guru akan menunjukkan dua permainan, setiap satu dengan tiga tahap.</p>
+        <p>Tekan <b>Mula</b>, pilih atau taip nama dan kelas anda, kemudian pilih watak (<b>Wira</b> atau <b>Srikandi</b>). Jika nama dan kelas itu pernah bermain, kemajuan lama disambung secara automatik. Tok Guru akan menunjukkan dua permainan, setiap satu dengan tiga tahap.</p>
         <p>Mulakan dengan <b>Tahap 1</b>. Tahap seterusnya terbuka selepas semua set diselesaikan.</p>
         <div class="jadual"><table>
           <tr><th>Tahap</th><th>Tugasan</th><th>Masa</th></tr>
@@ -396,7 +417,7 @@ footer .logo{font-size:44px;margin:0 0 6px}
         <h3><b>3</b>Misi Pulihkan Manuskrip</h3>
         <p>Baca keseluruhan perenggan. Pada ruang kosong, tulis ayat yang sesuai dengan fungsinya, kemudian tekan <b>Hantar Ayat</b>.</p>
         <p>Tulis ayat, kemudian tekan <b>Hantar Ayat</b>. Setiap ayat dihantar <b>sekali sahaja</b> dan ditanda <b>✔ Direkod</b>. Ayat dinilai daripada 4 (<b>fungsi</b>, <b>relevansi</b>, <b>tatabahasa</b>, <b>kesinambungan</b>), tetapi markah hanya dipaparkan di skrin Keputusan. Gunakan <b>Pratonton Perenggan</b> untuk membaca perenggan penuh sebelum menghantar.</p>
-        <p>Perlu berhenti? Tekan <b>Simpan dan Keluar</b>, kemudian <b>Sambung</b> dari menu utama.</p>
+        <p>Perlu berhenti? Tekan <b>Simpan dan Keluar</b> (atau butang <b>🏠 Home</b>). Untuk meneruskan, tekan <b>Sambung</b> di menu utama dan masukkan nama serta kelas anda.</p>
       </div>
       <figure class="skrin"><img src="/images/panduan/g2-pulih.jpg" alt="Misi Pulihkan Manuskrip"><figcaption>Bina ayat yang hilang</figcaption></figure>
     </div>
@@ -494,7 +515,9 @@ footer .logo{font-size:44px;margin:0 0 6px}
 <div class="bab-kepala" id="soalan"><div class="wrap"><span class="no">VI</span><div><h2>Soalan lazim</h2><p>Masalah biasa dan cara menyelesaikannya.</p></div><span class="untuk">Murid &amp; guru</span></div></div>
 <section class="isi"><div class="wrap">
   <div class="halaman">
-    <details open><summary>Adakah kemajuan saya disimpan?</summary><p>Ya. Kemajuan disimpan dalam peranti anda dan dihantar ke pelayan. Tekan <b>Sambung</b> di menu utama untuk meneruskan. Jika anda bertukar peranti, pilih nama yang sama daripada senarai kelas.</p></details>
+    <details open><summary>Adakah kemajuan saya disimpan?</summary><p>Ya, secara automatik. Kemajuan, jawapan dan markah disimpan dalam peranti anda dan di pelayan, jadi anda boleh berhenti bila-bila masa. Untuk meneruskan, tekan <b>Sambung</b> di menu utama dan masukkan nama serta kelas yang sama seperti semasa mendaftar.</p></details>
+    <details open><summary>Sambung: muncul "Rekod tidak dijumpai".</summary><p>Semak ejaan nama dan kelas: mesti sama seperti semasa mendaftar (huruf besar atau kecil tidak penting). Jika anda bermain di peranti lain secara offline, buka KEMBARA di peranti itu semasa online dahulu supaya kemajuan dihantar ke pelayan.</p></details>
+    <details open><summary>Dua murid berkongsi satu peranti?</summary><p>Boleh. Setiap murid tekan <b>Mula</b> atau <b>Sambung</b> dan masukkan nama serta kelas sendiri. Kemajuan setiap murid disimpan berasingan.</p></details>
     <details open><summary>Watak saya tidak bergerak.</summary><p>Klik sekali pada skrin permainan dahulu, kemudian tekan <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>. Di telefon, gunakan joystick di sudut kiri bawah.</p></details>
     <details open><summary>Saya rasa ayat saya betul tetapi dapat 0 markah.</summary><p>Semak lima perkara: huruf besar di awal, penanda wacana langkah itu, kata kunci topik, sekurang-kurangnya 8 patah perkataan, dan noktah di akhir. Jawapan tidak boleh disemak semula, tetapi guru boleh melihat ayat anda dan menilainya bersama anda.</p></details>
     <details open><summary>Boleh saya cuba semula soalan yang salah?</summary><p>Tidak. Setiap soalan dijawab sekali sahaja supaya markah menunjukkan kefahaman sebenar. Betul atau salah dipaparkan di laporan akhir bersama jawapan betul. Mainkan isi lain atau topik baharu untuk berlatih lagi.</p></details>
