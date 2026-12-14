@@ -75,6 +75,27 @@ class GameController extends Controller
         return response()->json(['token' => $player->token]);
     }
 
+    /** Sambung Game 1 dengan nama + kelas: kemajuan terkini pemain itu (dari mana-mana peranti). */
+    public function sambung(Request $request): JsonResponse
+    {
+        $d = $request->validate([
+            'nama' => 'required|string|max:60',
+            'kelas' => 'nullable|string|max:30',
+            'murid_id' => 'nullable|integer',
+        ]);
+        $kelas = $d['kelas'] ?? null;
+        if (! empty($d['murid_id']) && ($m = Murid::find($d['murid_id']))) {
+            $kelas = $m->kelas ?? $kelas;
+        }
+        $kunci = \App\Support\KunciPemain::buat($d['nama'], $kelas);
+        $p = $kunci ? Player::where('kunci', $kunci)->whereNotNull('kemajuan')->orderByDesc('updated_at')->first() : null;
+        if (! $p) {
+            return response()->json(['ada' => false], 404);
+        }
+
+        return response()->json(['ada' => true, 'token' => $p->token, 'kemajuan' => $p->kemajuan, 'dikemaskini' => $p->updated_at?->toIso8601String()]);
+    }
+
     public function showPlayer(string $token): JsonResponse
     {
         $player = Player::where('token', $token)->firstOrFail();

@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\ManuskripKeputusan;
+use App\Models\ManuskripSimpanan;
+use App\Models\Murid;
 use App\Models\Theme;
 use App\Services\SentenceEvaluator;
 use Illuminate\Http\JsonResponse;
@@ -189,6 +191,55 @@ class ManuskripController extends Controller
         $k = ManuskripKeputusan::firstOrCreate(['kid' => $d['kid']], $d);
 
         return response()->json(['ok' => true, 'id' => $k->id]);
+    }
+
+    /** Simpan automatik kemajuan penuh Game 2 (satu simpanan bagi setiap nama + kelas). */
+    public function simpanan(Request $request): JsonResponse
+    {
+        $d = $request->validate([
+            'nama' => 'required|string|max:60',
+            'kelas' => 'required|string|max:30',
+            'murid_id' => 'nullable|integer|exists:murid,id',
+            'data' => 'required|array',
+            'dikemaskini' => 'nullable|date',
+        ]);
+        if (strlen(json_encode($d['data'])) > 2_000_000) {
+            return response()->json(['ok' => false, 'ralat' => 'Simpanan terlalu besar.'], 413);
+        }
+        $kunci = \App\Support\KunciPemain::buat($d['nama'], $d['kelas']);
+        $masa = isset($d['dikemaskini']) ? \Illuminate\Support\Carbon::parse($d['dikemaskini']) : now();
+        $ada = ManuskripSimpanan::where('kunci', $kunci)->first();
+        // simpanan dari peranti yang ketinggalan tidak menimpa kemajuan yang lebih baharu
+        if ($ada && $ada->dikemaskini && $ada->dikemaskini->gt($masa)) {
+            return response()->json(['ok' => false, 'lama' => true]);
+        }
+        ManuskripSimpanan::updateOrCreate(['kunci' => $kunci], [
+            'nama' => $d['nama'], 'kelas' => $d['kelas'], 'murid_id' => $d['murid_id'] ?? null,
+            'data' => $d['data'], 'dikemaskini' => $masa,
+        ]);
+
+        return response()->json(['ok' => true]);
+    }
+
+    /** Sambung Game 2 dengan nama + kelas. */
+    public function sambung(Request $request): JsonResponse
+    {
+        $d = $request->validate([
+            'nama' => 'required|string|max:60',
+            'kelas' => 'nullable|string|max:30',
+            'murid_id' => 'nullable|integer',
+        ]);
+        $kelas = $d['kelas'] ?? null;
+        if (! empty($d['murid_id']) && ($m = Murid::find($d['murid_id']))) {
+            $kelas = $m->kelas ?? $kelas;
+        }
+        $kunci = \App\Support\KunciPemain::buat($d['nama'], $kelas);
+        $s = $kunci ? ManuskripSimpanan::where('kunci', $kunci)->first() : null;
+        if (! $s) {
+            return response()->json(['ada' => false], 404);
+        }
+
+        return response()->json(['ada' => true, 'data' => $s->data, 'dikemaskini' => $s->dikemaskini?->toIso8601String()]);
     }
 
     /** Senarai nama murid yang dimasukkan guru (untuk dipilih semasa daftar). */

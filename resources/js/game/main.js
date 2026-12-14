@@ -5,6 +5,7 @@ import { bunyi, kemaskini as kemaskiniAudio } from './audio.js';
 import * as S from './store.js';
 import { semakOffline, semakanAkhirOffline } from './evaluator.js';
 import { uuid } from '../minta.js';
+import { kunciPemain, simpanPemainLain, ambilPemainLain, buangPemainLain, terbaharu } from '../sambung.js';
 import { WARNA_PERMATA, WATAK, idWatak } from './builders.js';
 import { TINGKATAN, KOMPONEN, topikTingkatan, cariIsi, terapIsi, labelTingkatan, kataKunciIsi, semuaTema } from './kandungan.js';
 
@@ -144,7 +145,7 @@ function skrinMenu() {
             </div>
             <div class="menu-butang">
                 <button class="btn utama" data-bunyi data-m="mula">Mula Permainan</button>
-                <button class="btn" data-bunyi data-m="sambung" ${S.ada() ? '' : 'disabled'}>Sambung</button>
+                <button class="btn" data-bunyi data-m="sambung">Sambung</button>
                 <button class="btn" data-bunyi data-m="cara">Cara Bermain</button>
                 <a class="btn" href="/panduan" target="_blank" rel="noopener">Buku Panduan</a>
                 <button class="btn" data-bunyi data-m="tetapan">Tetapan</button>
@@ -157,7 +158,7 @@ function skrinMenu() {
         kemaskiniAudio();
         skrinWatak();
     };
-    $('[data-m=sambung]').onclick = () => { bunyi.mula(); kemaskiniAudio(); sambung(); };
+    $('[data-m=sambung]').onclick = () => { bunyi.mula(); kemaskiniAudio(); skrinSambung(); };
     $('[data-m=cara]').onclick = modalCara;
     $('[data-m=tetapan]').onclick = modalTetapan;
 }
@@ -341,8 +342,13 @@ async function mulaIsi(isiId, btn = null) {
     }
     bank = terapIsi(asas, isiId);
     const { nama, watak, murid_id, kelas, rekodIsi } = D();
+    // murid lain bermain di peranti ini: simpan kemajuan murid sebelumnya secara berasingan (tidak hilang)
+    const lama = S.mentah();
+    const muridSama = lama && kunciPemain(lama.nama, lama.kelas) === kunciPemain(nama, kelas);
+    if (lama?.nama && !muridSama) simpanPemainLain(AWALAN, lama);
     // token dijana dalam peranti: rekod pemain dicipta di pelayan sekarang (online) atau kemudian (offline)
-    S.reset({ nama, watak, murid_id: murid_id ?? null, kelas: kelas ?? null, tema: c.topik.tema, tingkatan: c.tingkatan, isiId, rekodIsi: rekodIsi || {}, token: uuid(), dicipta: false });
+    S.reset({ nama, watak, murid_id: murid_id ?? null, kelas: kelas ?? null, tema: c.topik.tema, tingkatan: c.tingkatan, isiId, rekodIsi: (muridSama && rekodIsi) || {}, token: uuid(), dicipta: false });
+    buangPemainLain(AWALAN, kunciPemain(nama, kelas));
     segerak();
     skrinPenjaga();
 }
@@ -960,6 +966,69 @@ function skrinSijil() {
 }
 
 // ------------------------------------------------------------------ sambung
+const AWALAN = 'kembara.simpanan';
+
+// Sambung Permainan: murid masukkan semula nama dan kelas; kemajuan terkini dicari dalam peranti dan di pelayan
+async function skrinSambung() {
+    const semasa = S.ada() ? S.muat() : null;
+    tutupModal();
+    world.modLatar();
+    latar('kampung');
+    const senarai = await muatMurid();
+    tunjuk(`
+        <div class="panel panel-kanan panel-watak">
+            <h2>Sambung Permainan</h2>
+            <p>Masukkan nama dan kelas yang anda daftarkan. Permainan akan disambung dari bahagian terakhir.</p>
+            ${htmlPilihMurid(senarai, { muridId: semasa?.murid_id ?? null, nama: semasa?.nama || '', kelas: semasa?.kelas || '' })}
+            <p class="ralat" id="ralat"></p>
+            <div class="baris-butang">
+                <button class="btn" data-bunyi data-k="kembali">Kembali</button>
+                <button class="btn utama" data-bunyi data-k="sambung">Sambung</button>
+            </div>
+        </div>`, 'tengah');
+    const bacaNama = sediaPilihMurid(senarai, { muridId: semasa?.murid_id ?? null });
+    if (!senarai.length && !semasa) $('#nama')?.focus();
+    $('[data-k=kembali]').onclick = skrinMenu;
+    $('[data-k=sambung]').onclick = async (e) => {
+        const btn = e.currentTarget;
+        const r = bacaNama();
+        if (r.ralat) return ($('#ralat').textContent = r.ralat);
+        const k = kunciPemain(r.nama, r.kelas);
+        btn.disabled = true;
+        btn.textContent = 'Mencari rekod…';
+        $('#ralat').textContent = '';
+        const calon = [];
+        if (semasa && kunciPemain(semasa.nama, semasa.kelas) === k) calon.push({ d: semasa, sini: true });
+        const lain = ambilPemainLain(AWALAN, k);
+        if (lain) calon.push({ d: lain });
+        const pelayan = api.online ? await api.cariSimpanan(r.nama, r.kelas, r.murid_id) : null;
+        if (pelayan?.kemajuan) calon.push({ d: { ...pelayan.kemajuan, token: pelayan.token, dicipta: true }, masa: pelayan.kemajuan.dikemaskini || pelayan.dikemaskini });
+        const pilih = terbaharu(calon.filter((c) => c.d.tema && c.d.nama));
+        if (!pilih) {
+            btn.disabled = false;
+            btn.textContent = 'Sambung';
+            $('#ralat').textContent = api.online
+                ? 'Rekod tidak dijumpai untuk nama dan kelas ini. Semak ejaan nama dan kelas, atau tekan Kembali dan pilih Mula Permainan.'
+                : 'Tiada rekod dalam peranti ini untuk nama dan kelas ini. Sambung ke internet untuk mencari rekod anda di pelayan.';
+            return;
+        }
+        if (!pilih.sini) {
+            if (semasa?.nama) {
+                await segerak(); // hantar dahulu kemajuan murid sebelumnya
+                if (kunciPemain(semasa.nama, semasa.kelas) !== k) simpanPemainLain(AWALAN, S.mentah() || semasa);
+            }
+            S.ganti(pilih.d);
+            if (!D().token) { D().token = uuid(); D().dicipta = false; S.simpan(); }
+        }
+        buangPemainLain(AWALAN, k);
+        segerak();
+        btn.textContent = 'Memuatkan…';
+        await sambung();
+        if ($('[data-k=sambung]')) { btn.disabled = false; btn.textContent = 'Sambung'; }
+        else toast(`Selamat kembali, ${D().nama}! Permainan disambung dari bahagian terakhir.`);
+    };
+}
+
 async function sambung() {
     const d = S.muat();
     bank = terapIsi(await api.bank(d.tema), d.isiId);
@@ -1022,6 +1091,13 @@ function sediaKawalanSentuh() {
 }
 
 // ------------------------------------------------------------------ mula
+// Butang Home (talian.js): simpan sekarang sebelum keluar
+window.KembaraSimpan = async () => {
+    if (!D()?.nama || !D().tema) return;
+    S.simpan();
+    await segerak();
+};
+
 async function mula() {
     world = new World($('#kanvas'));
     cfg = await api.config();

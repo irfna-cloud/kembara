@@ -1,7 +1,8 @@
 // KEMBARA Permainan 2: Balai Bahasa (Arena Susun Ayat) & Istana Manuskrip (Misi Pulihkan Manuskrip).
 // Ikut papan cerita: tiga tahap setiap permainan, semak → kunci yang tepat → betulkan yang salah,
 // skor pertama dan skor akhir diasingkan, pemasa (kecuali Tahap 3), Pasport KEMBARA.
-import { S, muat, simpan, req, segerak, tarikStatus, uid, kait } from './simpan.js';
+import { S, muat, simpan, req, segerak, tarikStatus, uid, kait, kosong, mentah, ganti, hantarPelayan, cariPelayan } from './simpan.js';
+import { kunciPemain, simpanPemainLain, ambilPemainLain, buangPemainLain, terbaharu } from '../sambung.js';
 import { ditolak } from '../minta.js';
 import { bunyi, kemaskini as kemaskiniAudio } from '../game/audio.js';
 import { tetapan, simpanTetapan } from '../game/store.js';
@@ -130,14 +131,13 @@ function togolBunyi() {
 
 // ---------------------------------------------------------------- skrin utama
 function utama() {
-    const ada = !!S.d.sesi;
     tukar(`
         <div class="layar-utama">
             <div class="logo"><p class="kecil">Permainan 2</p><h1>KEMBARA</h1><p class="sub">Balai Bahasa &amp; Istana Manuskrip</p></div>
             <div class="wira">${WATAK.filter((w) => w.id === 'adi' || w.id === 'aisyah').map((w) => `<img src="/images/watak/sprite/${w.id}-depan.webp" alt="${w.jenis}">`).join('')}</div>
             <div class="menu">
                 <button class="b utama" data-bunyi id="m-mula">Mula</button>
-                <button class="b" data-bunyi id="m-sambung" ${ada ? '' : 'disabled'}>Sambung</button>
+                <button class="b" data-bunyi id="m-sambung">Sambung</button>
                 <button class="b" data-bunyi id="m-cara">Cara Bermain</button>
                 <a class="b" href="/panduan" target="_blank" rel="noopener">Buku Panduan</a>
                 <button class="b" data-bunyi id="m-nota">Nota KEMBARA</button>
@@ -148,8 +148,8 @@ function utama() {
             </div>
             <p class="kredit">Papan cerita KEMBARA · murid Tingkatan 1–3</p>
         </div>`, 'skrin-utama');
-    $('#m-mula').onclick = () => { bunyi.mula(); kemaskiniAudio(); S.d.nama ? peta() : daftar(); };
-    $('#m-sambung').onclick = () => { bunyi.mula(); sambungSesi(); };
+    $('#m-mula').onclick = () => { bunyi.mula(); kemaskiniAudio(); daftar(); };
+    $('#m-sambung').onclick = () => { bunyi.mula(); kemaskiniAudio(); skrinSambung(); };
     $('#m-cara').onclick = modalCara;
     $('#m-nota').onclick = modalNota;
     $('#m-pasport').onclick = pasport;
@@ -196,14 +196,98 @@ async function daftar() {
     $$('.watak').forEach((b) => (b.onclick = () => { S.d.watak = b.dataset.w; $$('.watak').forEach((x) => x.classList.toggle('aktif', x === b)); }));
     const bacaNama = sediaPilihMurid(senarai, { muridId: S.d.murid_id });
     $('#kembali').onclick = utama;
-    $('#seterusnya').onclick = () => {
+    $('#seterusnya').onclick = async (e) => {
         const r = bacaNama();
         if (r.ralat) return toast(r.ralat, 'amaran');
+        const watak = S.d.watak;
+        const k = kunciPemain(r.nama, r.kelas);
+        // murid lain di peranti ini: simpan kemajuan murid sebelumnya, kemudian cari rekod murid ini
+        if (S.d.nama && kunciPemain(S.d.nama, S.d.kelas) !== k) {
+            e.currentTarget.disabled = true;
+            e.currentTarget.textContent = 'Menyemak rekod…';
+            await tukarPemain(r, k);
+        }
         S.d.nama = r.nama;
         S.d.murid_id = r.murid_id;
         S.d.kelas = r.kelas || null;
+        S.d.watak = watak;
         simpan();
         peta();
+    };
+}
+
+const AWALAN = 'kembara.manuskrip';
+
+/** Tukar ke murid lain: simpan murid semasa, kemudian muat rekod murid baharu (peranti atau pelayan) jika ada. */
+async function tukarPemain(r, k) {
+    const lama = mentah();
+    if (lama?.nama) {
+        await segerak(kemasSegerak);
+        await hantarPelayan();
+        simpanPemainLain(AWALAN, mentah() || lama);
+    }
+    const calon = [];
+    const lain = ambilPemainLain(AWALAN, k);
+    if (lain) calon.push({ d: lain });
+    const pelayan = navigator.onLine !== false ? await cariPelayan(r.nama, r.kelas, r.murid_id) : null;
+    if (pelayan?.data) calon.push({ d: pelayan.data, masa: pelayan.data.dikemaskini || pelayan.dikemaskini });
+    const pilih = terbaharu(calon);
+    if (pilih) {
+        ganti(pilih.d);
+        toast('Rekod kamu dijumpai. Kemajuan disambung.');
+    } else {
+        ganti({ ...kosong(), nama: r.nama, kelas: r.kelas || null, murid_id: r.murid_id ?? null });
+    }
+    buangPemainLain(AWALAN, k);
+    return !!pilih;
+}
+
+// Sambung Permainan: murid masukkan semula nama dan kelas; permainan disambung dari bahagian terakhir
+async function skrinSambung() {
+    tukar(`<div class="panel"><p>Memuatkan senarai murid…</p></div>`, 'skrin-panel');
+    const senarai = await muatMurid();
+    const semasa = S.d.nama ? S.d : null;
+    tukar(`
+        <div class="panel">
+            ${tokGuru('Selamat kembali! Masukkan nama dan kelas yang kamu daftarkan untuk menyambung permainan.')}
+            <h2>Sambung Permainan</h2>
+            ${htmlPilihMurid(senarai, { muridId: semasa?.murid_id ?? null, nama: semasa?.nama || '', kelas: semasa?.kelas || '', placeholder: 'Contoh: Aisyah binti Ali' })}
+            <p class="t-merah" id="ralat-sambung" role="alert"></p>
+            <div class="baris-butang"><button class="b" data-bunyi id="kembali">Kembali</button><button class="b utama" data-bunyi id="sambung-cari">Sambung</button></div>
+        </div>`, 'skrin-panel');
+    const bacaNama = sediaPilihMurid(senarai, { muridId: semasa?.murid_id ?? null });
+    $('#kembali').onclick = utama;
+    $('#sambung-cari').onclick = async (e) => {
+        const btn = e.currentTarget;
+        const r = bacaNama();
+        if (r.ralat) return toast(r.ralat, 'amaran');
+        const k = kunciPemain(r.nama, r.kelas);
+        btn.disabled = true;
+        btn.textContent = 'Mencari rekod…';
+        $('#ralat-sambung').textContent = '';
+        const sama = semasa && kunciPemain(semasa.nama, semasa.kelas) === k;
+        let ada = sama;
+        if (sama) {
+            // peranti yang sama: semak juga jika ada kemajuan lebih baharu dari peranti lain
+            const pelayan = navigator.onLine !== false ? await cariPelayan(r.nama, r.kelas, r.murid_id) : null;
+            const pilih = terbaharu([{ d: mentah() || S.d, sini: true }, pelayan?.data && { d: pelayan.data, masa: pelayan.data.dikemaskini || pelayan.dikemaskini }]);
+            if (pilih && !pilih.sini) ganti(pilih.d);
+        } else {
+            ada = await tukarPemain(r, k);
+        }
+        if (!ada) {
+            // tiada rekod: jangan cipta murid baharu dari skrin Sambung
+            ganti(semasa || kosong());
+            btn.disabled = false;
+            btn.textContent = 'Sambung';
+            $('#ralat-sambung').textContent = navigator.onLine !== false
+                ? 'Rekod tidak dijumpai untuk nama dan kelas ini. Semak ejaan, atau tekan Kembali dan pilih Mula.'
+                : 'Tiada rekod dalam peranti ini untuk nama dan kelas ini. Sambung ke internet untuk mencari rekod kamu di pelayan.';
+            return;
+        }
+        simpan();
+        if (S.d.sesi) sambungSesi();
+        else { peta(); toast(`Selamat kembali, ${S.d.nama}! Permainan disambung.`); }
     };
 }
 
@@ -369,7 +453,18 @@ function simpanSesi(sesi) {
 }
 
 // ---------------------------------------------------------------- aktiviti (bingkai bersama)
+let sesiKini = null;
+
+// Butang Home (talian.js): simpan sekarang (termasuk sesi yang sedang dimainkan) sebelum keluar
+window.KembaraSimpan = async () => {
+    if (!S.d.nama) return;
+    if (sesiKini && !sesiKini.tamat && !sesiKini.latihan && S.d.sesi?.kid === sesiKini.kid) S.d.sesi = sesiKini;
+    simpan();
+    await Promise.all([segerak(kemasSegerak), hantarPelayan()]);
+};
+
 function main(sesi) {
+    sesiKini = sesi;
     const g = sesi.permainan, n = sesi.tahap, t = TAHAP[g][n - 1], set = sesi.set[sesi.i];
     const bil = sesi.set.length;
     const labelSet = g === 'pulih' && n === 3 ? `Isi ${sesi.i + 1}/${bil}` : `Set ${sesi.i + 1}/${bil}`;

@@ -6,7 +6,7 @@ const KUNCI = 'kembara.manuskrip.v1';
 export const uid = () =>
     (crypto.randomUUID?.() || 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2)).slice(0, 40);
 
-function kosong() {
+export function kosong() {
     return { peranti: uid(), murid_id: null, nama: '', watak: 'aisyah', buka: { arena: 1, pulih: 1 }, rekod: [], sesi: null };
 }
 
@@ -21,9 +21,67 @@ export function muat() {
 }
 
 export function simpan() {
+    S.d.dikemaskini = new Date().toISOString();
     try {
         localStorage.setItem(KUNCI, JSON.stringify(S.d));
     } catch {}
+    jadualPelayan();
+}
+
+/** Simpanan dalam peranti seperti yang tersimpan. */
+export function mentah() {
+    try {
+        return JSON.parse(localStorage.getItem(KUNCI));
+    } catch {
+        return null;
+    }
+}
+
+/** Gantikan simpanan semasa (kemajuan yang ditemui melalui Sambung, atau murid baharu). */
+export function ganti(d) {
+    S.d = { ...kosong(), ...d, buka: { arena: 1, pulih: 1, ...(d.buka || {}) } };
+    try {
+        localStorage.setItem(KUNCI, JSON.stringify(S.d));
+    } catch {}
+}
+
+// ---------------------------------------------------------------- simpan automatik ke pelayan
+// Kemajuan penuh (tahap dibuka, rekod, sesi yang belum tamat) disimpan di pelayan mengikut nama + kelas
+// supaya murid boleh menyambung dari peranti lain. Dihantar paling kerap sekali setiap 8 saat.
+let pemasaPelayan = null;
+let kotor = false;
+function jadualPelayan() {
+    if (!S.d.nama || !S.d.kelas) return;
+    kotor = true;
+    if (!pemasaPelayan) pemasaPelayan = setTimeout(hantarPelayan, 8000);
+}
+
+export async function hantarPelayan() {
+    clearTimeout(pemasaPelayan);
+    pemasaPelayan = null;
+    if (!kotor || !S.d.nama || !S.d.kelas) return;
+    if (navigator.onLine === false) return; // dihantar apabila internet kembali
+    kotor = false;
+    try {
+        await req('POST', '/api/manuskrip/simpanan', { nama: S.d.nama, kelas: S.d.kelas, murid_id: S.d.murid_id ?? null, data: S.d, dikemaskini: S.d.dikemaskini });
+    } catch (e) {
+        kotor = true;
+        // nama telah dipadam guru daripada senarai: simpan sebagai tidak berdaftar
+        if (String(e.message).includes('422') && S.d.murid_id) {
+            S.d.murid_id = null;
+            jadualPelayan();
+        }
+    }
+}
+window.addEventListener('online', () => { if (kotor) hantarPelayan(); });
+
+/** Cari kemajuan di pelayan dengan nama + kelas. null jika tiada rekod atau tiada internet. */
+export async function cariPelayan(nama, kelas, murid_id = null) {
+    try {
+        return await req('POST', '/api/manuskrip/sambung', { nama, kelas, murid_id });
+    } catch {
+        return null;
+    }
 }
 
 export const req = minta;

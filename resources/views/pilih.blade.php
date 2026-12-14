@@ -9,7 +9,7 @@
     <title>KEMBARA · Pilih Permainan</title>
     @vite(['resources/css/manuskrip.css'])
     <script src="/js/lagu.js?v=3" defer></script>
-    <script src="/js/talian.js?v=3" defer></script>
+    <script src="/js/talian.js?v=4" defer></script>
 </head>
 <body class="halaman-pilih">
     <main class="pilih">

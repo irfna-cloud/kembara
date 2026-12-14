@@ -21,6 +21,7 @@ Route::prefix('api')->middleware('throttle:600,1')->group(function () {
     Route::get('/tema/{slug}', [GameController::class, 'bank']);
     Route::get('/murid', [ManuskripController::class, 'senaraiMurid']);
     Route::post('/pemain', [GameController::class, 'createPlayer']);
+    Route::post('/pemain/sambung', [GameController::class, 'sambung']);
     Route::get('/pemain/{token}', [GameController::class, 'showPlayer'])->whereUuid('token');
     Route::post('/pemain/{token}/kemajuan', [GameController::class, 'saveProgress'])->whereUuid('token');
     Route::post('/semak', [GameController::class, 'evaluate']);
@@ -32,6 +33,8 @@ Route::prefix('api')->middleware('throttle:600,1')->group(function () {
     Route::get('/manuskrip/pulih', [ManuskripController::class, 'pulih']);
     Route::post('/manuskrip/semak', [ManuskripController::class, 'semak']);
     Route::post('/manuskrip/keputusan', [ManuskripController::class, 'keputusan']);
+    Route::post('/manuskrip/simpanan', [ManuskripController::class, 'simpanan']);
+    Route::post('/manuskrip/sambung', [ManuskripController::class, 'sambung']);
     Route::get('/manuskrip/rekod/{peranti}', [ManuskripController::class, 'rekod'])->where('peranti', '[A-Za-z0-9-]{8,40}');
 });
 

@@ -10,7 +10,7 @@
     <title>KEMBARA: Misteri Enam Khazanah</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <script src="/js/lagu.js?v=3" defer></script>
-    <script src="/js/talian.js?v=3" defer></script>
+    <script src="/js/talian.js?v=4" defer></script>
 </head>
 <body>
     <div id="latar" aria-hidden="true"></div>

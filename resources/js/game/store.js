@@ -66,6 +66,21 @@ export function simpan() {
     localStorage.setItem(KEY, JSON.stringify(state.data));
 }
 
+/** Simpanan dalam peranti seperti yang tersimpan (bukan salinan dalam memori yang mungkin sedang diubah). */
+export function mentah() {
+    try {
+        return JSON.parse(localStorage.getItem(KEY));
+    } catch {
+        return null;
+    }
+}
+
+/** Gantikan simpanan semasa (contohnya kemajuan yang ditemui melalui Sambung). */
+export function ganti(d) {
+    state.data = { ...kosong(), ...d };
+    localStorage.setItem(KEY, JSON.stringify(state.data));
+}
+
 export function reset(keep = {}) {
     state.data = { ...kosong(), ...keep };
     simpan();

@@ -69,6 +69,15 @@ export const api = {
         }
     },
 
+    /** Cari kemajuan terkini dengan nama + kelas. null jika tiada rekod atau tiada internet. */
+    async cariSimpanan(nama, kelas, murid_id = null) {
+        try {
+            return await minta('POST', '/api/pemain/sambung', { nama, kelas, murid_id });
+        } catch {
+            return null;
+        }
+    },
+
     /** 'ok', 'hilang' (rekod pemain tiada di pelayan) atau 'gagal' (tiada internet). */
     async simpan(token, kemajuan, syiling) {
         if (!token) return 'gagal';
