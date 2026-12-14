@@ -749,7 +749,7 @@ function kiraKeputusan(sesi) {
             akhir += s.kunci.filter(Boolean).length;
             maks += 6;
             (s.pertamaBetul || Array(6).fill(false)).forEach((b, j) => { komp[KOD[j]][0] += b ? 1 : 0; komp[KOD[j]][1] += 1; });
-            jawapan.set.push({ tajuk: s.tajuk, pertama: s.pertama, pengganggu_dipilih: s.pengganggu, ayat: urutanArena(s).map((id, j) => ({ huruf: DATA.misi[j].huruf, teks: s.kad.find((k) => k.id === id)?.teks || '', status: s.kunci[j] ? 'tepat' : 'salah', diberi: false })) });
+            jawapan.set.push({ tajuk: s.tajuk, pertama: s.pertama, pengganggu_dipilih: s.pengganggu, ayat: urutanArena(s).map((id, j) => ({ huruf: DATA.misi[j].huruf, teks: s.kad.find((k) => k.id === id)?.teks || '', status: s.kunci[j] ? 'tepat' : 'salah', diberi: false, betul: s.kunci[j] ? undefined : s.kad.find((k) => k.betul === j)?.teks })) });
         }
     } else {
         for (const s of sesi.set) {
@@ -761,7 +761,7 @@ function kiraKeputusan(sesi) {
                 else if (a.status === 'luar') luar = true;
                 else akhir += a.jumlah ?? 0;
             }
-            jawapan.set.push({ tema: s.tema, tajuk: s.tajuk, isi: s.isi, ayat: s.ayat.map((a, j) => ({ huruf: DATA.misi[j].huruf, teks: a.teks, diberi: a.diberi, status: a.status, jumlah: a.jumlah })) });
+            jawapan.set.push({ tema: s.tema, tajuk: s.tajuk, isi: s.isi, ayat: s.ayat.map((a, j) => ({ huruf: DATA.misi[j].huruf, teks: a.teks, diberi: a.diberi, status: a.status, jumlah: a.jumlah, isu: a.diberi ? undefined : a.isuPertama || a.isu })) });
         }
         if (sesi.tahap === 3) menunggu = true; // Tahap 3 sentiasa disahkan oleh guru
     }
@@ -843,12 +843,48 @@ function keputusan(r) {
                 <button class="b" id="peta">Kembali ke Peta</button>
             </div>
         </div>`, 'skrin-panel');
-    $('#kesalahan').onclick = () => modal(`<h2>Jawapan yang salah</h2>${r.kesalahan?.length ? `<ul class="senarai">${r.kesalahan.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p>Tiada kesalahan. Hebat!</p>'}<div class="baris-butang"><button class="b utama" data-tutup>Tutup</button></div>`, true);
+    $('#kesalahan').onclick = () => modal(`<h2>Jawapan yang salah</h2>${htmlKesalahan(r)}<div class="baris-butang"><button class="b utama" data-tutup>Tutup</button></div>`, true);
     $('#perenggan').onclick = () => modal(`<h2>Perenggan</h2>${r.jawapan.set.map((s) => `<h3>${esc(s.tajuk)}${s.isi ? ' · ' + esc(s.isi) : ''}</h3><p class="perenggan">${s.ayat.map((a) => esc(a.teks)).join(' ')}</p>`).join('')}<div class="baris-butang"><button class="b utama" data-tutup>Tutup</button></div>`, true);
     $('#semula').onclick = () => skrinTahap(r.permainan, r.tahap);
     $('#tahap-seterusnya')?.addEventListener('click', () => skrinTahap(r.permainan, r.tahap + 1));
     $('#pasport').onclick = pasport;
     $('#peta').onclick = peta;
+}
+
+/** Perenggan penuh murid; ayat yang salah ditanda merah, diikuti pembetulan. */
+function htmlKesalahan(r) {
+    const sets = r.jawapan?.set || [];
+    if (!sets.length) return r.kesalahan?.length ? `<ul class="senarai">${r.kesalahan.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p>Tiada kesalahan. Hebat!</p>';
+    const arena = r.permainan === 'arena';
+    const salah = (a) => !a.diberi && (arena ? a.status === 'salah' : a.status !== 'menunggu' && a.status !== 'luar' && a.jumlah !== null && a.jumlah !== undefined && a.jumlah < 4);
+    const tunggu = (a) => !arena && !a.diberi && (a.status === 'menunggu' || a.status === 'luar');
+    let ada = false;
+    const bah = sets.map((s) => {
+        const ayat = s.ayat || [];
+        const silap = ayat.filter(salah);
+        if (silap.length || ayat.some(tunggu)) ada = true;
+        const perenggan = ayat.map((a) => {
+            const teks = a.teks ? esc(a.teks) : '<i>(ruang kosong)</i>';
+            if (salah(a)) return `<mark class="ayat-salah">${teks}<sup>${esc(a.huruf)}</sup></mark>`;
+            if (tunggu(a)) return `<mark class="ayat-tunggu">${teks}<sup>${esc(a.huruf)}</sup></mark>`;
+            return `<span>${teks}</span>`;
+        }).join(' ');
+        // rekod lama tanpa data pembetulan: guna senarai kesalahan asal
+        const lama = arena && silap.some((a) => a.betul === undefined);
+        const betul = lama
+            ? (r.kesalahan || []).filter((x) => x.startsWith(s.tajuk + ':')).map((x) => `<li>${esc(x.slice(s.tajuk.length + 1).trim())}</li>`)
+            : silap.map((a) => `<li><b class="huruf-salah">${esc(a.huruf)}</b> ${arena
+                ? (a.betul ? `Jawapan betul: <span class="t-hijau">${esc(a.betul)}</span>` : 'Ruang ini sepatutnya diisi.')
+                : esc((a.isu || []).join(' ') || `Skor ${a.jumlah}/4.`)}</li>`);
+        if (arena && s.pengganggu_dipilih) betul.push(`<li>${s.pengganggu_dipilih} kad pengganggu dipilih.</li>`);
+        ayat.filter(tunggu).forEach((a) => betul.push(`<li><b class="huruf-tunggu">${esc(a.huruf)}</b> ${a.status === 'luar' ? 'Akan disemak apabila internet kembali.' : 'Menunggu semakan guru.'}</li>`));
+        return `<h3 class="tajuk-salah">${esc(s.tajuk)}${s.isi ? ' · ' + esc(s.isi) : ''}</h3>
+            <p class="perenggan perenggan-semak">${perenggan}</p>
+            ${betul.length ? `<ul class="senarai pembetulan">${betul.join('')}</ul>` : '<p class="t-hijau">✔ Semua ayat betul.</p>'}`;
+    }).join('');
+    if (!ada) return '<p>Tiada kesalahan. Hebat!</p>';
+    const petunjuk = `<p class="petunjuk-salah"><mark class="ayat-salah">Merah</mark> = ayat yang salah${arena ? '' : ' · <mark class="ayat-tunggu">Kuning</mark> = menunggu semakan'}</p>`;
+    return petunjuk + bah;
 }
 
 // ---------------------------------------------------------------- pasport
@@ -896,6 +932,7 @@ kait.nilaiSemula = async (r) => {
             }
             ay.status = h.status;
             ay.jumlah = h.jumlah;
+            ay.isu = h.isu || [];
             if (h.status === 'menunggu') r.status = 'menunggu';
             else {
                 r.skor_akhir += h.jumlah;

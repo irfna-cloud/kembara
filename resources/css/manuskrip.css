@@ -245,6 +245,16 @@ h1, h2, h3 { margin: 0 0 0.5rem; }
 .soalan { font-size: 1.05rem; }
 .senarai { line-height: 1.6; padding-left: 1.2rem; }
 .t-hijau { color: var(--hijau); font-weight: 700; } .t-merah { color: var(--merah); font-weight: 700; }
+.tajuk-salah { margin: 1rem 0 0.4rem; color: var(--marun); font-size: 1.05rem; }
+.perenggan-semak { background: #fffaf0; border: 2px solid var(--emas); border-radius: 12px; padding: 0.8rem 1rem; text-align: left; text-indent: 0; line-height: 1.9; }
+.ayat-salah { background: #fde2df; color: var(--merah); font-weight: 600; border-radius: 4px; padding: 0.1em 0.2em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.ayat-tunggu { background: #fff1c2; color: #6b4e00; border-radius: 4px; padding: 0 0.15em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.ayat-salah sup, .ayat-tunggu sup { font-size: 0.7em; font-weight: 700; margin-left: 0.15em; text-decoration: none; display: inline-block; }
+.pembetulan { margin: 0.5rem 0 0; }
+.pembetulan li { margin-bottom: 0.35rem; }
+.huruf-salah { display: inline-block; min-width: 1.6em; text-align: center; background: var(--merah); color: #fff; border-radius: 6px; padding: 0 0.3em; margin-right: 0.3em; font-size: 0.85em; }
+.huruf-tunggu { display: inline-block; min-width: 1.6em; text-align: center; background: #e0a93a; color: #3d1220; border-radius: 6px; padding: 0 0.3em; margin-right: 0.3em; font-size: 0.85em; }
+.petunjuk-salah { font-size: 0.85rem; margin: 0 0 0.2rem; }
 #toast { position: fixed; left: 50%; bottom: 1.2rem; transform: translate(-50%, 150%); z-index: 60; background: var(--hijau); color: #fff; padding: 0.7rem 1.1rem; border-radius: 12px; box-shadow: 0 10px 30px rgb(0 0 0 / 0.4); transition: transform 0.25s; max-width: 92vw; text-align: center; }
 #toast.tunjuk { transform: translate(-50%, 0); }
 #toast.amaran { background: var(--jingga); }
