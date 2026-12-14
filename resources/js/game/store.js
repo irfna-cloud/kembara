@@ -88,5 +88,5 @@ export function tetapan() {
 }
 
 export function simpanTetapan(t) {
-    localStorage.setItem(KEY_TETAPAN, JSON.stringify(t));
+    localStorage.setItem(KEY_TETAPAN, JSON.stringify({ ...tetapan(), ...t })); // kekalkan tetapan lain (cth. kelantangan lagu)
 }

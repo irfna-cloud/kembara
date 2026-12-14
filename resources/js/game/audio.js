@@ -35,6 +35,8 @@ function nada(freq, dur = 0.25, type = 'sine', vol = 0.2, when = 0) {
     o.stop(t + dur + 0.05);
 }
 
+window.addEventListener('kembara:tetapan', () => { if (master) master.gain.value = tetapan().volum; });
+
 export const bunyi = {
     mula() {
         init();
