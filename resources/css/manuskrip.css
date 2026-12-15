@@ -352,3 +352,18 @@ h1, h2, h3 { margin: 0 0 0.5rem; }
     .kad-panduan { flex-wrap: wrap; }
     .kad-panduan em { flex-basis: 100%; text-align: center; }
 }
+
+/* PWA: kad pasang aplikasi */
+.kad-pasang { display: flex; align-items: center; gap: 1rem; max-width: 760px; margin: 0 auto 1.6rem; padding: 0.7rem 1.2rem; border-radius: 18px; text-align: left; color: #fff3cf; background: rgb(61 18 32 / 0.88); border: 2px solid #f3c35a; }
+.kad-pasang[hidden] { display: none; }
+.kad-pasang img { flex: none; border-radius: 12px; }
+.kad-pasang .teks { flex: 1; min-width: 0; display: grid; gap: 0.15rem; }
+.kad-pasang b { font-size: 1.1rem; }
+.kad-pasang small { font-size: 0.9rem; line-height: 1.4; }
+.kad-pasang button { flex: none; min-height: 44px; padding: 0.45rem 1.2rem; border: 2px solid #3d1220; border-radius: 999px; background: linear-gradient(#f7d27a, #e0a93a); color: #3d1220; font: inherit; font-weight: 800; cursor: pointer; touch-action: manipulation; }
+.kad-pasang button[hidden] { display: none; }
+.kad-pasang button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (max-width: 560px) {
+    .kad-pasang { flex-wrap: wrap; }
+    .kad-pasang button { flex-basis: 100%; }
+}

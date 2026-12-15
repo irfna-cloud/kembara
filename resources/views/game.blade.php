@@ -6,6 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="description" content="KEMBARA: Misteri Enam Khazanah — permainan pengembaraan 3D membina ayat untuk murid Tingkatan 1 hingga 3.">
     <meta name="theme-color" content="#781F2D">
+    @include('pwa')
     @fonts
     <title>KEMBARA: Misteri Enam Khazanah</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])

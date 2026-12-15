@@ -46,6 +46,10 @@ self.addEventListener('fetch', (e) => {
     if (req.method !== 'GET') return;
     const url = new URL(req.url);
     if (url.origin !== location.origin) return;
+    // Halaman guru tidak pernah disimpan; tanpa internet, papar penerangan dan bukan ralat pelayar
+    if (req.mode === 'navigate' && /^\/guru(\/|$)/.test(url.pathname)) {
+        return e.respondWith(fetch(req).catch(async () => (await caches.match('/luar-talian.html')) || Response.error()));
+    }
     if (TANPA_CACHE.some((p) => url.pathname === p || url.pathname.startsWith(p + '/'))) return;
     if (url.pathname === KEMBARA.lagu) return e.respondWith(lagu(req));
     if (req.mode === 'navigate' || url.pathname.startsWith('/api/')) return e.respondWith(rangkaianDahulu(req, req.mode === 'navigate'));

@@ -5,11 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="KEMBARA: dua permainan membina perenggan untuk murid Tingkatan 1 hingga 3.">
     <meta name="theme-color" content="#781F2D">
+    @include('pwa')
     @fonts
     <title>KEMBARA · Pilih Permainan</title>
     @vite(['resources/css/manuskrip.css'])
     <script src="/js/lagu.js?v=3" defer></script>
     <script src="/js/talian.js?v=4" defer></script>
+    <script src="/js/pasang.js?v=1" defer></script>
 </head>
 <body class="halaman-pilih">
     <main class="pilih">
@@ -32,6 +34,11 @@
             <span class="teks"><b>Buku Panduan Cara Bermain</b><small>Baru pertama kali? Baca panduan bergambar untuk murid dan guru sebelum bermain.</small></span>
             <em>Buka panduan →</em>
         </a>
+        <div class="kad-pasang" id="kad-pasang" hidden>
+            <img src="/images/ikon/ikon-192.png" alt="" width="52" height="52">
+            <span class="teks"><b>Pasang aplikasi KEMBARA</b><small id="pasang-cara" role="status">Buka terus dari skrin utama peranti, walaupun tanpa internet.</small></span>
+            <button type="button" id="pasang-butang">Pasang</button>
+        </div>
         <div class="kad-game">
             <a class="game" href="/pengembaraan" style="--gambar: url('/images/latar-kampung.jpg')">
                 <span class="nombor">Permainan 1</span>

@@ -4,6 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#781F2D">
+    @include('pwa')
     @fonts
     <title>Semakan Guru · KEMBARA</title>
     <style>

@@ -20,7 +20,7 @@ class TalianController extends Controller
             : collect();
 
         $aset = $fail('build/assets')->merge($fail('images'))
-            ->merge(['/js/lagu.js?v=3', '/js/talian.js?v=4', '/favicon.ico'])->sort()->values();
+            ->merge(['/js/lagu.js?v=3', '/js/talian.js?v=4', '/js/pasang.js?v=1', '/favicon.ico', '/manifest.webmanifest', '/luar-talian.html'])->sort()->values();
         $api = collect(['/api/config', '/api/murid', '/api/manuskrip/data'])
             ->merge(collect([1, 2, 3])->map(fn ($n) => "/api/manuskrip/arena?tahap=$n"))
             ->merge(collect([1, 2])->map(fn ($n) => "/api/manuskrip/pulih?tahap=$n"))
@@ -30,7 +30,8 @@ class TalianController extends Controller
         $cap = fn (string $p) => is_file($p) ? filemtime($p) : 0;
         $versi = substr(md5(implode('|', [
             $aset->implode(','), $api->implode(','),
-            $cap(public_path('js/talian.js')), $cap(public_path('js/lagu.js')), $cap(resource_path('panduan/index.html')),
+            $cap(public_path('js/talian.js')), $cap(public_path('js/lagu.js')), $cap(public_path('js/pasang.js')),
+            $cap(public_path('manifest.webmanifest')), $cap(public_path('luar-talian.html')), $cap(resource_path('panduan/index.html')),
             $cap(resource_path('sw/sw.js')), (string) Theme::max('updated_at'),
         ])), 0, 12);
 

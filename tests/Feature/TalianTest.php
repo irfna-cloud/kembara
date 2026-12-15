@@ -55,4 +55,31 @@ class TalianTest extends TestCase
         }
         $this->assertStringContainsString('/js/talian.js', file_get_contents(resource_path('panduan/index.html')));
     }
+
+    public function test_pwa_manifest_sah_dan_semua_ikon_wujud(): void
+    {
+        $m = json_decode(file_get_contents(public_path('manifest.webmanifest')), true, 512, JSON_THROW_ON_ERROR);
+        $this->assertSame('standalone', $m['display']);
+        $this->assertSame('/', $m['start_url']);
+        foreach ($m['icons'] as $i) {
+            [$lebar, $tinggi] = getimagesize(public_path($i['src']));
+            $this->assertSame($i['sizes'], "{$lebar}x{$tinggi}");
+        }
+        foreach ($m['shortcuts'] as $s) {
+            $this->get($s['url'])->assertOk();
+        }
+    }
+
+    public function test_pwa_dipautkan_pada_semua_halaman_dan_disimpan_offline(): void
+    {
+        foreach (['/', '/pengembaraan', '/manuskrip', '/guru'] as $u) {
+            $this->get($u)->assertOk()->assertSee('rel="manifest"', false);
+        }
+        $this->assertStringContainsString('rel="manifest"', file_get_contents(resource_path('panduan/index.html')));
+        $js = $this->get('/sw.js')->getContent();
+        foreach (['/manifest.webmanifest', '/luar-talian.html', '/js/pasang.js?v=1', '/images/ikon/ikon-192.png'] as $f) {
+            $this->assertStringContainsString('"'.$f.'"', $js);
+            $this->assertFileExists(public_path(strtok($f, '?')));
+        }
+    }
 }
