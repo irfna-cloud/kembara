@@ -717,3 +717,42 @@ body { font-family: 'Fredoka', var(--font-sans); }
 .kb-nama { flex: 1 1 8rem; overflow-wrap: anywhere; }
 .kb-ringkas { margin-left: auto; }
 .kb-misi li em { font-weight: 600; }
+
+/* ---------------- pemuat: penerangan apabila lambat ---------------- */
+#memuat-teks { min-height: 2.6em; max-width: 22rem; margin: 1rem auto 0; padding: 0 1rem; color: #fff1cf; font-weight: 600; }
+#memuat-ulang { justify-self: center; margin-top: 0.8rem; padding: 0.7rem 1.6rem; border: 3px solid #3d1220; border-radius: 999px; background: linear-gradient(#f7d27a, #e0a93a); color: #3d1220; font: inherit; font-weight: 800; cursor: pointer; }
+#memuat-ulang[hidden] { display: none; }
+
+/* ---------------- mod 2D (peranti tanpa WebGL) ---------------- */
+body[data-latar='lokasi'] #latar { background-image: var(--gambar-lokasi); opacity: 1; transform: scale(1); }
+.skrin.eksplor .peti-2d { pointer-events: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; max-width: 560px; }
+.peti-2d .utama { flex-basis: 100%; font-size: 1.15rem; }
+.peti-2d p { margin: 0; padding: 0.45rem 0.9rem; border-radius: 12px; background: rgb(61 18 32 / 0.85); color: #fff3cf; font-size: 0.85rem; text-align: center; }
+.skrin.eksplor:has(.peti-2d) { padding-bottom: 2.5rem; }
+
+/* ---------------- telefon: tiada butang atau teks yang bertindih ---------------- */
+/* butang melekat mesti sampai ke tepi bawah skrin (ruang bawah .skrin.gulung ialah 2rem) */
+.skrin.gulung .baris-butang.lekat, .skrin.gulung .manu-tindakan { bottom: -2rem; }
+#joystick { flex: none; }
+/* mesej ringkas tidak menutup butang Hantar semasa cabaran */
+body:has(#modal:not([hidden])) .toast { top: 0.8rem; bottom: auto; width: max-content; }
+/* ruang di kanan untuk tab Home, bunyi dan Online */
+@media (max-width: 900px) {
+    .skrin:not(.eksplor), #modal { padding-left: 0.5rem; padding-right: 44px; }
+}
+@media (max-width: 760px) {
+    #hud:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+    .hud-kiri { justify-self: start; max-width: 100%; padding: 0.25rem 0.6rem; }
+    .hud-kiri > div { min-width: 0; }
+    .hud-nama { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .hud-nama span { display: none; }
+    .hud-kanan { gap: 0.35rem; }
+    .hud-permata { grid-column: 1 / -1; }
+    .skrin.eksplor { padding-top: 6.8rem; }
+    #kawalan { padding: 0.7rem; }
+    #joystick { width: 108px; height: 108px; }
+    .butang-aksi { gap: 0.4rem; }
+    .butang-aksi button { width: 64px; height: 64px; font-size: 0.78rem; }
+    .butang-aksi button.utama { width: 80px; height: 80px; }
+}
+@media (max-width: 760px) { .baris-butang { gap: 0.5rem; } .baris-butang .btn { padding: 0.7rem 1rem; } }

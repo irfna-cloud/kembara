@@ -24,6 +24,10 @@
         input[type=password], input[type=number], textarea { width: 100%; padding: 0.55rem 0.7rem; border: 2px solid #e2c48a; border-radius: 10px; }
         textarea { min-height: 2.6rem; resize: vertical; }
         button { background: var(--marun); color: #fff; border: 0; border-radius: 10px; padding: 0.55rem 1.1rem; font-weight: 700; cursor: pointer; }
+        .pautan-atas { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.6rem; } .pautan-atas form { margin: 0; }
+        .pautan-atas a { background: linear-gradient(#f7d27a, #e0a93a); color: var(--gelap); text-decoration: none; border-radius: 10px; padding: 0.6rem 1.1rem; font-weight: 700; }
+        .pautan-atas a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+        @media (max-width: 640px) { header { flex-wrap: wrap; } }
         button.halus { background: transparent; border: 2px solid #fff; }
         .ralat { color: #c0262d; font-weight: 600; }
         .mesej { background: #e6f6ea; border: 2px solid #2e9b55; color: #1d6b39; border-radius: 10px; padding: 0.6rem 0.9rem; margin-bottom: 1rem; }
@@ -67,9 +71,12 @@
 <body>
 <header>
     <h1>KEMBARA · <span>Semakan Guru</span></h1>
+    <nav class="pautan-atas" aria-label="Kembali ke permainan">
+        <a href="/">← Kembali ke Permainan</a>
     @if ($keadaan === 'papan')
         <form method="post" action="/guru/keluar">@csrf<button class="halus">Log keluar</button></form>
     @endif
+    </nav>
 </header>
 <main>
 @if ($keadaan === 'tutup')

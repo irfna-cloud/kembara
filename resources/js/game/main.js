@@ -74,7 +74,7 @@ function hud(papar) {
 }
 
 function kawalan(papar) {
-    $('#kawalan').hidden = !papar;
+    $('#kawalan').hidden = !papar || world.tanpa3D; // mod 2D guna butang peti, bukan joystick
 }
 
 // ---- penyegerakan (mod online/offline)
@@ -462,7 +462,13 @@ function masukLokasi(i) {
             <div><b>${esc(m.lokasi)}</b><span>${d.misi[i].selesai ? 'Khazanah sudah dikumpul. Kembali ke peta untuk misi seterusnya.' : `Langkah <b>${esc(m.fungsi)}</b>: ${esc(m.soalan)} Cari peti yang bercahaya.`}
                 <em class="info-bonus" id="info-bonus">Peti bonus biru: ${bilBonus()}/2 dibuka</em></span></div>
         </div>
-        <div class="arahan" id="arahan" hidden></div>`, 'eksplor');
+        <div class="arahan" id="arahan" hidden></div>
+        ${world.tanpa3D ? `<div class="peti-2d">
+            <button class="btn utama" data-peti="utama">${d.misi[i].selesai ? 'Peti khazanah sudah dibuka' : 'Buka Peti Khazanah'}</button>
+            <button class="btn" data-peti="0">Peti bonus 1</button>
+            <button class="btn" data-peti="1">Peti bonus 2</button>
+            <p>Peranti ini tidak menyokong grafik 3D, jadi lokasi dipaparkan sebagai gambar. Semua misi dan markah tetap sama.</p>
+        </div>` : ''}`, 'eksplor');
     world.onDekatPeti = (dekat, jenis) => {
         const a = $('#arahan');
         a.hidden = !dekat;
@@ -482,7 +488,20 @@ function masukLokasi(i) {
         toast(`+${nilai} syiling bonus!${bilBonus() === 2 ? ' Semua peti bonus di sini sudah dibuka.' : ''}`);
     };
     world.onLompat = () => bunyi.lompat();
+    if (world.tanpa3D) {
+        latar('lokasi');
+        $('#latar').style.setProperty('--gambar-lokasi', `url('/images/lokasi/${m.slug}.jpg')`);
+        const kemas = () => {
+            $('[data-peti=utama]').disabled = world.petiObj.terbuka;
+            [0, 1].forEach((k) => ($(`[data-peti="${k}"]`).disabled = !!bonus[k]));
+        };
+        kemas();
+        $('[data-peti=utama]').onclick = () => { if (!world.petiObj.terbuka) world.onInteraksi(); };
+        [0, 1].forEach((k) => ($(`[data-peti="${k}"]`).onclick = () => { world.onBonus(k); kemas(); }));
+        kemasPeti2D = kemas;
+    }
 }
+let kemasPeti2D = () => {};
 
 // ------------------------------------------------------------------ cabaran
 function kataUntukMisi(i) {
@@ -668,7 +687,7 @@ async function ganjaran(i) {
             </div>
         </div>`);
     $('[data-g=seterusnya]', modal).onclick = () => { bunyi.klik(); skrinPeta(); };
-    $('[data-g=jelajah]', modal).onclick = () => { bunyi.klik(); tutupModal(); world.mode = 'explore'; kawalan(true); };
+    $('[data-g=jelajah]', modal).onclick = () => { bunyi.klik(); tutupModal(); world.mode = 'explore'; kawalan(true); if (world.tanpa3D) kemasPeti2D(); };
 }
 
 // ------------------------------------------------------------------ peti agung dan manuskrip
@@ -1102,6 +1121,7 @@ async function mula() {
     world = new World($('#kanvas'));
     cfg = await api.config();
     if (!cfg) {
+        $('#memuat')?.remove();
         tunjuk('<div class="panel"><h2>Tidak dapat memuatkan permainan</h2><p>Semak sambungan internet dan muat semula halaman. Selepas permainan dibuka sekali secara online, ia boleh dimainkan offline.</p></div>', 'tengah');
         return;
     }
@@ -1116,7 +1136,7 @@ async function mula() {
     // simpan bank soalan semua topik dalam peranti supaya mana-mana topik boleh dimainkan offline
     (async () => { for (const t of semuaTema()) if (api.online && !api.adaBank(t)) await api.bank(t); })();
     setInterval(() => { if (api.tertunda() || D().dicipta === false) segerak(); }, 60000);
-    $('#memuat').remove();
+    $('#memuat')?.remove();
     skrinMenu();
 }
 

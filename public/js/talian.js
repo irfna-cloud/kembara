@@ -7,10 +7,17 @@
     var SEDIA = 'kembara.sediaOffline';
 
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) {
+        // Permainan didahulukan: simpanan offline (kira-kira 5 MB) hanya bermula selepas permainan siap dimuat,
+        // supaya ia tidak berebut internet dengan CSS, JS dan data permainan.
         window.addEventListener('load', function () {
-            navigator.serviceWorker.register('/sw.js').then(function (r) {
-                if (r.active) r.active.postMessage('versi');
-            }).catch(function () {});
+            var cuba = 0;
+            var daftar = function () {
+                if (document.querySelector('#memuat, #apl > .memuat') && cuba++ < 60) return setTimeout(daftar, 1000);
+                navigator.serviceWorker.register('/sw.js').then(function (r) {
+                    if (r.active) r.active.postMessage('versi');
+                }).catch(function () {});
+            };
+            setTimeout(daftar, navigator.serviceWorker.controller ? 0 : 6000);
         });
         navigator.serviceWorker.addEventListener('message', function (e) {
             if (e.data && e.data.jenis === 'sedia') {
@@ -63,7 +70,7 @@
             + '.talian-tab.luar{background:#fde7c8}.talian-tab.luar .talian-titik{background:#e07a12;box-shadow:0 0 0 2px #f8d3a6}'
             + '.talian-tab .talian-sedia{font-size:8px;font-weight:600;color:#2e7d45}.talian-tab.belum .talian-sedia{color:#8a5a2b}.talian-tab .talian-sedia:empty{display:none}'
             + '.talian-tab:focus-visible{outline:3px solid #fff;outline-offset:2px}'
-            + '.talian-nota{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:2147483001;max-width:min(92vw,460px);padding:10px 14px;border-radius:12px;background:#3d1220;color:#fff7e6;font:500 14px/1.35 Fredoka,system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.3);transition:.25s}'
+            + '.talian-nota{position:fixed;left:50%;top:14px;transform:translate(-50%,-20px);opacity:0;pointer-events:none;z-index:2147483001;width:max-content;max-width:min(92vw,460px);padding:10px 14px;border-radius:12px;background:#3d1220;color:#fff7e6;font:500 14px/1.35 Fredoka,system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.3);transition:.25s}'
             + '.talian-nota.buka{opacity:1;transform:translate(-50%,0)}'
             + '.home-tab{position:fixed;right:0;top:calc(50% - 84px);z-index:2147483000;width:46px;padding:5px 0 4px;border:2px solid #3d1220;border-right:0;border-radius:10px 0 0 10px;background:linear-gradient(#f7d27a,#e0a93a);box-shadow:-2px 3px 0 #3d1220;cursor:pointer;display:grid;justify-items:center;gap:1px;font:700 9.5px/1.1 Fredoka,system-ui,sans-serif;color:#3d1220;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}'
             + '.home-tab .home-ikon{font-size:18px;line-height:1}.home-tab:hover{filter:brightness(1.06)}.home-tab:focus-visible{outline:3px solid #fff;outline-offset:2px}'
@@ -73,6 +80,8 @@
             + '.home-butang{display:grid;gap:10px}.home-butang button{min-height:46px;border-radius:12px;border:2px solid #3d1220;font:700 16px/1.2 Fredoka,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}'
             + '.home-butang .home-keluar{background:#fff7e6;color:#7a1f2b}.home-butang .home-terus{background:linear-gradient(#f7d27a,#e0a93a);color:#3d1220;box-shadow:0 3px 0 #3d1220}'
             + '.home-butang button:disabled{opacity:.7;cursor:wait}.home-butang button:focus-visible{outline:3px solid #7a1f2b;outline-offset:2px}'
+            // skrin kecil: tab lebih sempit supaya tidak menutup butang permainan
+            + '@media (max-width:900px){.talian-tab,.home-tab{width:36px;font-size:8.5px}.talian-tab .talian-sedia{display:none}.home-tab .home-ikon{font-size:16px}}'
             + '@media print{.talian-tab,.talian-nota,.home-tab,.home-latar{display:none}}';
         document.head.appendChild(gaya);
 

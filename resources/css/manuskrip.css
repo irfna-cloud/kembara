@@ -367,3 +367,11 @@ h1, h2, h3 { margin: 0 0 0.5rem; }
     .kad-pasang { flex-wrap: wrap; }
     .kad-pasang button { flex-basis: 100%; }
 }
+
+/* telefon: mesej di atas supaya tidak menutup butang; ruang kanan untuk tab Home, bunyi dan Online */
+#toast { top: 0.8rem; bottom: auto; width: max-content; transform: translate(-50%, -200%); }
+@media (max-width: 900px) {
+    #apl > :not(.layar-utama):not(.memuat) { margin-right: 32px; }
+    #modal { padding-right: 44px; }
+}
+@media (max-width: 900px) { .pilih .kad-panduan, .pilih .kad-pasang { margin-right: 34px; margin-left: 0; } }

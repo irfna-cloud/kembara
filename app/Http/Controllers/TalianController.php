@@ -20,7 +20,7 @@ class TalianController extends Controller
             : collect();
 
         $aset = $fail('build/assets')->merge($fail('images'))
-            ->merge(['/js/lagu.js?v=3', '/js/talian.js?v=4', '/js/pasang.js?v=1', '/favicon.ico', '/manifest.webmanifest', '/luar-talian.html'])->sort()->values();
+            ->merge(['/js/lagu.js?v=4', '/js/talian.js?v=5', '/js/pasang.js?v=1', '/favicon.ico', '/manifest.webmanifest', '/luar-talian.html'])->sort()->values();
         $api = collect(['/api/config', '/api/murid', '/api/manuskrip/data'])
             ->merge(collect([1, 2, 3])->map(fn ($n) => "/api/manuskrip/arena?tahap=$n"))
             ->merge(collect([1, 2])->map(fn ($n) => "/api/manuskrip/pulih?tahap=$n"))

@@ -109,9 +109,34 @@ function teksturImej(nama) {
     return cacheTeks[nama];
 }
 
+// Peranti tanpa WebGL (pecutan grafik dimatikan, PC lama): pelukis kosong supaya logik permainan terus
+// berjalan. main.js memaparkan lokasi sebagai gambar dengan butang peti (mod 2D).
+function pelukis(canvas) {
+    for (const antialias of [true, false]) {
+        try {
+            return new THREE.WebGLRenderer({ canvas, antialias, alpha: true });
+        } catch (e) {
+            console.warn('WebGL tidak tersedia:', e.message);
+        }
+    }
+    return {
+        tiada: true,
+        domElement: canvas,
+        shadowMap: {},
+        setPixelRatio() {},
+        setSize() {},
+        render() {},
+        setAnimationLoop(fn) {
+            const ulang = () => { fn(); requestAnimationFrame(ulang); };
+            requestAnimationFrame(ulang);
+        },
+    };
+}
+
 export class World {
     constructor(canvas) {
-        this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        this.renderer = pelukis(canvas);
+        this.tanpa3D = !!this.renderer.tiada;
         this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         this.renderer.shadowMap.enabled = true;
         this.renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -218,6 +243,7 @@ export class World {
         this.permukaan = [];
         this.air = null;
         this.panji = null;
+        this.latarObj = null;
         this.perahu = null;
         this.tandaPeti = null;
         this.penjagaObj = null;
@@ -284,6 +310,8 @@ export class World {
         const geo = new THREE.CylinderGeometry(J, J, T, 96, 1, true);
         geo.scale(-1, 1, 1); // dilihat dari dalam: elak imej terbalik kiri-kanan
         const latar = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: peta, side: THREE.DoubleSide, fog: false }));
+        latar.visible = false; // langit biasa dahulu; gambar dipaparkan apabila siap dimuat (bukan latar hitam)
+        this.latarObj = latar;
         latar.position.y = T / 2 - 8; // ufuk gambar kira-kira paras mata
         this.scene.add(latar);
         this.scene.fog = null;
@@ -929,6 +957,10 @@ export class World {
             if (o.isPointLight && o.userData.kelip) o.intensity = 9 + Math.sin(t * 17 + o.id) * 1.5 + Math.random();
         });
 
+        if (this.latarObj && !this.latarObj.visible && this.latarObj.material.map.image) {
+            this.latarObj.material.map.needsUpdate = true;
+            this.latarObj.visible = true;
+        }
         this.renderer.render(this.scene, this.camera);
     }
 }

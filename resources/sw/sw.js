@@ -6,7 +6,7 @@ self.addEventListener('install', (e) => {
     self.skipWaiting();
     e.waitUntil((async () => {
         const c = await caches.open(CACHE);
-        // enam muat turun serentak (tidak membebankan pelayan), setiap fail dicuba hingga tiga kali;
+        // dua muat turun serentak (permainan yang sedang dibuka didahulukan), setiap fail dicuba hingga tiga kali;
         // satu fail gagal tidak menghalang fail lain
         const baki = [...KEMBARA.halaman, ...KEMBARA.aset, ...KEMBARA.api];
         const ambil = async (u) => {
@@ -18,7 +18,7 @@ self.addEventListener('install', (e) => {
                 }
             }
         };
-        await Promise.all(Array.from({ length: 6 }, async () => {
+        await Promise.all(Array.from({ length: 2 }, async () => {
             while (baki.length) await ambil(baki.shift());
         }));
     })());
@@ -59,16 +59,25 @@ self.addEventListener('fetch', (e) => {
 /** Halaman & data: cuba internet dahulu (data terkini), guna simpanan jika offline atau terlalu lambat. */
 async function rangkaianDahulu(req, halaman) {
     const c = await caches.open(CACHE);
+    const jaringan = fetch(req).then((res) => {
+        if (res.ok) c.put(req, res.clone());
+        return res;
+    });
+    jaringan.catch(() => {});
     try {
         const res = await Promise.race([
-            fetch(req),
+            jaringan,
             new Promise((_, gagal) => setTimeout(() => gagal(new Error('lambat')), 8000)),
         ]);
-        if (res.ok) c.put(req, res.clone());
+        if (res.status >= 500) throw new Error('pelayan'); // pelayan sedang bangun atau dikemas kini
         return res;
     } catch {
         const ada = await c.match(req, { ignoreSearch: halaman, ignoreVary: true });
         if (ada) return ada;
+        // tiada simpanan: terus tunggu pelayan yang lambat, jangan tukar kepada halaman menu
+        try {
+            return await jaringan;
+        } catch {}
         if (halaman) return (await c.match('/', { ignoreVary: true })) || Response.error();
         return new Response(JSON.stringify({ offline: true }), { status: 503, headers: { 'Content-Type': 'application/json' } });
     }
@@ -79,7 +88,10 @@ async function cacheDahulu(req) {
     const c = await caches.open(CACHE);
     const ada = await c.match(req, { ignoreVary: true });
     if (ada) return ada;
-    const res = await fetch(req);
+    const res = await fetch(req).catch(async () => {
+        await new Promise((r) => setTimeout(r, 1000)); // talian terputus seketika: cuba sekali lagi
+        return fetch(req);
+    });
     if (res.ok) c.put(req, res.clone());
     return res;
 }

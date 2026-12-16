@@ -188,6 +188,7 @@
         + '.bunyi-panel input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#7a1f2b;border:3px solid #fdf6e3}'
         + '.bunyi-panel input[type=range]:focus-visible{box-shadow:0 0 0 3px #7a1f2b55}'
         + '.bp-nota{margin:.3rem 0 0;font-size:11px;font-weight:500;opacity:.7;text-align:center}'
+        + '@media (max-width:900px){.lagu-butang{width:36px;height:42px;font-size:18px}.bunyi-panel{right:44px}}'
         + '@media print{.lagu-butang,.bunyi-panel{display:none}}';
     document.head.appendChild(gaya);
 

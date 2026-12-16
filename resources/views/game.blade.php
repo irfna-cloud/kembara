@@ -9,9 +9,10 @@
     @include('pwa')
     @fonts
     <title>KEMBARA: Misteri Enam Khazanah</title>
+    @include('muat')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <script src="/js/lagu.js?v=3" defer></script>
-    <script src="/js/talian.js?v=4" defer></script>
+    <script src="/js/lagu.js?v=4" defer></script>
+    <script src="/js/talian.js?v=5" defer></script>
 </head>
 <body>
     <div id="latar" aria-hidden="true"></div>
@@ -21,6 +22,8 @@
         <div class="logo-kecil">Misteri Enam Khazanah</div>
         <h1>KEMBARA</h1>
         <div class="pemuat"></div>
+        <p id="memuat-teks" role="status"></p>
+        <button id="memuat-ulang" type="button" hidden>Muat Semula</button>
     </div>
 
     <div id="hud" hidden></div>
