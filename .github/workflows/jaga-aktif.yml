@@ -14,4 +14,4 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - run: curl -fsS -o /dev/null -m 90 -w "status %{http_code} dalam %{time_total}s\n" https://kembara.onrender.com/up
+      - run: curl -fsS -o /dev/null -m 90 -w "status %{http_code} dalam %{time_total}s\n" https://kobik.onrender.com/up

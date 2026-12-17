@@ -1,7 +1,7 @@
 # Render Blueprint: laman statik KOBIK dihidangkan oleh nginx dalam Docker.
 services:
   - type: web
-    name: kembara
+    name: kobik
     runtime: docker
     plan: free
     region: singapore
