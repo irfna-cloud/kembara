@@ -2,6 +2,10 @@
 // Hasil: index.html, minggu-1.html ... minggu-5.html (HTML biasa; boleh juga disunting terus).
 // PENTING: skema dan contoh jawapan guru TIDAK dimasukkan di sini, kecuali Minggu 1 (bantuan maksimum).
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+// Nombor versi ikut kandungan fail supaya pelayar memuat turun gambar baru apabila gambar berubah
+const versi = f => f + '?v=' + createHash('md5').update(readFileSync(new URL('../' + f, import.meta.url))).digest('hex').slice(0, 8);
 const AKAR = new URL('../', import.meta.url);
 
 const IKON = {
@@ -52,7 +56,7 @@ function rangka(i, tajuk, isi) {
   <a class="langkau" href="#kandungan">Langkau ke kandungan</a>
   <header class="kepala">
     <div class="kepala-dalam">
-      <span class="watak" aria-hidden="true"><img src="assets/amir.webp" width="240" height="240" alt=""><img src="assets/alia.webp" width="240" height="240" alt=""></span>
+      <span class="watak" aria-hidden="true"><img src="${versi('assets/amir.webp')}" width="240" height="240" alt=""><img src="${versi('assets/alia.webp')}" width="240" height="240" alt=""></span>
       <a class="logo" href="index.html" aria-label="KOBIK, Komik Digital Berfikir Kritis, ke halaman utama">
         ${LETUP}<span class="logo-kata" aria-hidden="true">KOBIK</span>
       </a>
@@ -205,7 +209,7 @@ function halamanMinggu(n) {
     } else belon = `<span class="sr">Panel ini tiada dialog. Perhatikan gambar.</span>`;
     return `          <li class="panel">
             <div class="panel-gambar">
-              <img src="assets/m${n}-p${k + 1}.webp" width="800" height="600" alt="Panel ${k + 1}: ${e(p.alt)}"${k > 1 ? ' loading="lazy"' : ''}>
+              <img src="${versi(`assets/m${n}-p${k + 1}.webp`)}" width="800" height="600" alt="Panel ${k + 1}: ${e(p.alt)}"${k > 1 ? ' loading="lazy"' : ''}>
               <span class="panel-no" aria-hidden="true">${k + 1}</span>
               ${belon}
             </div>${bawah}
@@ -262,7 +266,7 @@ function halamanUtama() {
           <p><strong>Objektif:</strong> Murid dapat membina soalan berdasarkan situasi, memberikan jawapan berserta alasan dan mencadangkan penyelesaian yang munasabah.</p>
           <a class="btn btn-utama" href="minggu-1.html">Mulakan Pembelajaran →</a>
         </div>
-        <img src="assets/hero.webp" width="900" height="700" alt="Amir dan Alia, murid sekolah menengah, memegang komik dan berbincang di meja.">
+        <img src="${versi('assets/hero.webp')}" width="900" height="700" alt="Amir dan Alia, murid sekolah menengah, memegang komik dan berbincang di meja.">
       </section>
       <ul class="ikon-deret" aria-label="Langkah pembelajaran KOBIK">
 ${ikon5}
