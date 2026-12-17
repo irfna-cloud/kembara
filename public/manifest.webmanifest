@@ -1,0 +1,85 @@
+{
+  "id": "/",
+  "name": "KEMBARA: Kemahiran Menulis Perenggan",
+  "short_name": "KEMBARA",
+  "description": "Dua permainan membina perenggan untuk murid Tingkatan 1 hingga 3.",
+  "lang": "ms",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#781F2D",
+  "background_color": "#3d1220",
+  "categories": [
+    "education",
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "/images/ikon/ikon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/ikon/ikon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/ikon/ikon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/images/ikon/ikon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Misteri Enam Khazanah",
+      "description": "Permainan 1: pengembaraan 3D",
+      "url": "/pengembaraan",
+      "icons": [
+        {
+          "src": "/images/ikon/ikon-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Istana Manuskrip",
+      "description": "Permainan 2: Balai Bahasa & Istana Manuskrip",
+      "url": "/manuskrip",
+      "icons": [
+        {
+          "src": "/images/ikon/ikon-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Buku Panduan",
+      "description": "Cara bermain KEMBARA",
+      "url": "/panduan",
+      "icons": [
+        {
+          "src": "/images/ikon/ikon-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    }
+  ]
+}

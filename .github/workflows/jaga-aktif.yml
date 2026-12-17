@@ -1,5 +1,5 @@
 # Render pelan percuma "tidur" selepas ~15 minit tiada pengunjung, dan murid pertama perlu menunggu
-# lama. Ping ini memastikan laman sentiasa sedia pada waktu persekolahan
+# hampir seminit. Ping ini memastikan laman sentiasa sedia pada waktu persekolahan
 # (Isnin–Jumaat, 7 pagi hingga 6 petang waktu Malaysia).
 name: Jaga laman aktif
 
@@ -14,4 +14,5 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - run: curl -fsS -o /dev/null -m 90 -w "status %{http_code} dalam %{time_total}s\n" https://kobik.onrender.com/up
+      - run: curl -fsS -o /dev/null -m 90 -w "status %{http_code} dalam %{time_total}s\n" https://kembara.onrender.com/api/manuskrip/data
+      - run: curl -fsS -o /dev/null -m 90 -w "kobik status %{http_code} dalam %{time_total}s\n" https://kobik.onrender.com/up
