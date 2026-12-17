@@ -211,6 +211,8 @@ let idK = 0;
 // Mula pudar di tepi kanan (pecahan lebar) bagi ekspresi yang ada sisa petak lembaran
 const TEPI = { 'alia-fikir': .7, 'alia-gelak': .72, 'alia-gembira': .85, 'alia-terkejut': .8 };
 function separuh(siapa, eks, sisi, o = {}) {
+  // Kepala ekspresi Alia tidak bercantum kemas dengan tudung badan (bentuk tudung berbeza); guna lukisan asal yang utuh
+  if (siapa === 'alia') eks = 'asal';
   const B = BADAN[siapa], s = o.s ?? 1.1, atas = o.atas ?? 100;
   const bw = B.w * s, bx = sisi === 'kiri' ? (o.x ?? -22) : W - bw + (o.x ?? 22);
   const idB = 'bd' + (idK++), yp = atas + B.potong * s;
@@ -221,7 +223,7 @@ function separuh(siapa, eks, sisi, o = {}) {
     const ew = (B.d * s * (o.k ?? 1.08)) / d, eh = ew * NISBAH[siapa + '-' + eks];
     const ex = bx + B.mx * s - mx * ew, ey = atas + B.my * s - my * ew;
     const dagu = (fd * ew) / eh, id = 'mk' + (idK++);
-    g += `<mask id="${id}" maskContentUnits="objectBoundingBox"><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="${Math.min(.99, dagu + .03).toFixed(3)}" stop-color="#fff"/><stop offset="${Math.min(1, dagu + .09).toFixed(3)}" stop-color="#000"/></linearGradient><rect width="1" height="1" fill="url(#${id}g)"/><linearGradient id="${id}h"><stop offset="0" stop-opacity="1"/><stop offset=".03" stop-opacity="0"/><stop offset="${TEPI[siapa + '-' + eks] ?? .9}" stop-opacity="0"/><stop offset="1" stop-opacity="1"/></linearGradient><rect width="1" height="1" fill="url(#${id}h)"/><linearGradient id="${id}a" x2="0" y2="1"><stop offset="0" stop-opacity="1"/><stop offset=".05" stop-opacity="0"/></linearGradient><rect width="1" height="1" fill="url(#${id}a)"/></mask>`;
+    g += `<mask id="${id}" maskContentUnits="objectBoundingBox"><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="${Math.min(.99, dagu + .03).toFixed(3)}" stop-color="#fff"/><stop offset="${Math.min(1, dagu + .09).toFixed(3)}" stop-color="#000"/></linearGradient><rect width="1" height="1" fill="url(#${id}g)"/><linearGradient id="${id}h"><stop offset="0" stop-opacity="1"/><stop offset=".03" stop-opacity="0"/><stop offset="${TEPI[siapa + '-' + eks] ?? .9}" stop-opacity="0"/><stop offset="1" stop-opacity="1"/></linearGradient><rect width="1" height="1" fill="url(#${id}h)"/><linearGradient id="${id}a" x2="0" y2="1"><stop offset="0" stop-opacity="1"/><stop offset=".05" stop-opacity="0"/></linearGradient><rect width="1" height="1" fill="url(#${id}a)"/>${siapa === 'alia' ? `<radialGradient id="${id}r" cx=".5" cy=".46" r=".54"><stop offset=".8" stop-opacity="0"/><stop offset="1" stop-opacity="1"/></radialGradient><rect width="1" height="1" fill="url(#${id}r)"/>` : ''}</mask>`;   // Alia: pudar bujur buang bucu petak lembaran
     g += `<image href="${data('eks-' + siapa + '-' + eks)}" x="${ex}" y="${ey}" width="${ew}" height="${eh}" mask="url(#${id})"/>`;
   }
   return g;
