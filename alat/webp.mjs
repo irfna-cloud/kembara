@@ -16,12 +16,13 @@ try {
   let id = 0; const t = new Map(); ws.addEventListener('message', x => { const m = JSON.parse(x.data); if (t.has(m.id)) { t.get(m.id)(m); t.delete(m.id); } });
   const h = (method, params = {}) => new Promise(r => { const i = ++id; t.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
   await h('Page.enable');
+  await h('Emulation.setDefaultBackgroundColorOverride', { color: { r: 0, g: 0, b: 0, a: 0 } });
   const fail = fs.readdirSync(SVG).filter(f => f.endsWith('.svg')).sort();
   for (const f of fail) {
     const isi = fs.readFileSync(path.join(SVG, f), 'utf8');
     const [, w, hh] = isi.match(/width="(\d+)" height="(\d+)"/);
     await h('Emulation.setDeviceMetricsOverride', { width: +w, height: +hh, deviceScaleFactor: 1, mobile: false });
-    const html = `<html><body style="margin:0;overflow:hidden">${isi}</body></html>`;
+    const html = `<html><body style="margin:0;overflow:hidden;background:transparent">${isi}</body></html>`;
     await h('Page.navigate', { url: 'data:text/html;base64,' + Buffer.from(html).toString('base64') }); await tidur(300);
     let r;
     for (let cuba = 0; cuba < 5 && !r?.result?.data; cuba++) { if (cuba) await tidur(600); r = await h('Page.captureScreenshot', { format: 'webp', quality: 86 }); }

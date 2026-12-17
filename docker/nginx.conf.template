@@ -3,6 +3,8 @@ server {
     server_name _;
     root /usr/share/nginx/html;
     index index.html;
+    # Pengalihan relatif: tanpa port dalaman (10000) dan kekal https di belakang Render
+    absolute_redirect off;
 
     gzip on;
     gzip_types text/css application/javascript image/svg+xml;

@@ -270,4 +270,10 @@ const wira = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${HW} ${HH}" 
   `<g fill="#ffd23f" stroke="${L}" stroke-width="4"><path d="M120 110 l12 26 l28 4 l-20 20 l5 28 l-25 -13 l-25 13 l5 -28 l-20 -20 l28 -4 Z"/><path d="M790 160 l8 17 l19 3 l-14 13 l3 19 l-16 -9 l-16 9 l3 -19 l-14 -13 l19 -3 Z"/></g>` +
   `</svg>`;
 fs.writeFileSync(new URL('hero.svg', DIR), wira);
+
+// Watak untuk banner atas (latar lutsinar) 360x170
+const watak = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 170" width="360" height="170"><g>` +
+  amir({ x: 100, y: 78, s: .56, kanan: 'bawah', mood: 'gembira', lihat: 4 }) +
+  alia({ x: 262, y: 80, s: .56, hadap: -1, mood: 'gembira', lihat: 4 }) + `</g></svg>`;
+fs.writeFileSync(new URL('watak.svg', DIR), watak);
 console.log('SVG siap:', Object.keys(P).length + 1);

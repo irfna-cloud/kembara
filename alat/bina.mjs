@@ -25,10 +25,16 @@ const HALAMAN = [
   { fail: 'minggu-5.html', nav: 'Cabaran Kendiri', ikon: 'trofi' },
 ];
 
+const LETUP = (() => {
+  let d = '';
+  for (let i = 0; i < 28; i++) { const a = i * Math.PI / 14, r = i % 2 ? 62 : 100; d += `${i ? 'L' : 'M'}${(130 + Math.cos(a) * r * 1.25).toFixed(1)} ${(80 + Math.sin(a) * r * .72).toFixed(1)} `; }
+  return `<svg class="letup" viewBox="0 0 260 160" aria-hidden="true"><path d="${d}Z" fill="#ffb81c" stroke="#2a2340" stroke-width="5" stroke-linejoin="round"/></svg>`;
+})();
+const BUKU = '<svg class="buku-hias" viewBox="0 0 120 80" aria-hidden="true"><path d="M60 14C44 4 20 4 6 10v60c14-6 38-6 54 4 16-10 40-10 54-4V10C100 4 76 4 60 14Z" fill="#fff" stroke="#2a2340" stroke-width="4" stroke-linejoin="round"/><path d="M60 14v60" stroke="#2a2340" stroke-width="4"/><rect x="14" y="18" width="36" height="10" rx="3" fill="#3a6fd8"/><rect x="14" y="34" width="36" height="10" rx="3" fill="#ffd23f"/><rect x="14" y="50" width="26" height="10" rx="3" fill="#8fd3ff"/><rect x="70" y="18" width="36" height="20" rx="3" fill="#ff8f9c"/><rect x="70" y="44" width="36" height="16" rx="3" fill="#9be08c"/></svg>';
 const e = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function rangka(i, tajuk, isi) {
-  const nav = HALAMAN.map((h, j) => `        <li><a href="${h.fail}"${i === j ? ' aria-current="page"' : ''}>${IKON[h.ikon]}<span>${j ? `<span class="nombor">Minggu ${j}</span>` : ''}${h.nav}</span></a></li>`).join('\n');
+  const nav = HALAMAN.map((h, j) => `        <li><a href="${h.fail}"${j ? ` title="Minggu ${j}"` : ' class="utama"'}${i === j ? ' aria-current="page"' : ''}>${IKON[h.ikon]}<span>${h.nav}</span></a></li>`).join('\n');
   return `<!DOCTYPE html>
 <html lang="ms">
 <head>
@@ -45,11 +51,15 @@ function rangka(i, tajuk, isi) {
 <body>
   <a class="langkau" href="#kandungan">Langkau ke kandungan</a>
   <header class="kepala">
-    <a class="logo" href="index.html" aria-label="KOBIK, ke halaman utama">
-      <span class="logo-kata" aria-hidden="true">KOBIK</span>
-      <span class="logo-sub">Komik Digital Berfikir Kritis<small>Bahasa Melayu Tingkatan 3</small></span>
-    </a>
-    <button class="butang-menu" type="button" aria-expanded="false" aria-controls="menu">${IKON.menu}Menu</button>
+    <div class="kepala-dalam">
+      <img class="watak" src="assets/watak.webp" width="360" height="170" alt="">
+      <a class="logo" href="index.html" aria-label="KOBIK, Komik Digital Berfikir Kritis, ke halaman utama">
+        ${LETUP}<span class="logo-kata" aria-hidden="true">KOBIK</span>
+      </a>
+      <p class="logo-sub" aria-hidden="true">Komik Digital<br>Berfikir Kritis</p>
+      ${BUKU}
+      <button class="butang-menu" type="button" aria-expanded="false" aria-controls="menu">${IKON.menu}Menu</button>
+    </div>
   </header>
   <div class="susun">
     <nav class="sisi" id="menu" aria-label="Halaman KOBIK">
@@ -110,7 +120,7 @@ const MINGGU = [
     misi: 'Misi Jualan Minuman', jenis: 'Fikir dan Jawab', bantuan: [4, 'Bantuan berpandu'],
     latar: 'Gerai minuman ketika cuaca tidak menentu.',
     panel: [
-      { alt: 'Amir dan Alia menyediakan minuman sejuk di gerai pada hari cerah.', d: [['alia', 'Kita sudah menyediakan minuman untuk dijual.']] },
+      { sisi: ['kanan'], alt: 'Amir dan Alia menyediakan minuman sejuk di gerai pada hari cerah.', d: [['alia', 'Kita sudah menyediakan minuman untuk dijual.']] },
       { alt: 'Langit mendung dan hujan mula turun di gerai minuman.', d: [['amir', 'Cuaca berubah. Apakah kesannya kepada jualan?']] },
       { alt: 'Pelanggan semakin kurang dan cawan minuman masih banyak.', d: [['alia', 'Kita perlu fikir kemungkinan yang akan berlaku.']] },
       { alt: 'Amir dan Alia melihat telefon dan bekas minuman.', d: [['amir', 'Apakah tindakan yang sesuai?']] },
@@ -134,7 +144,7 @@ const MINGGU = [
       { alt: 'Amir dan Alia menerima senarai tempahan kek.', d: [['amir', 'Banyak tempahan diterima, tetapi masa kita terhad.']] },
       { alt: 'Jam menunjukkan masa semakin suntuk dan bahan kek belum siap.', isi: ['alia', 'Tulis atau sebut soalan Alia.'] },
       { alt: 'Beberapa kek masih belum siap dan pelanggan sedang menunggu.', isi: ['amir', 'Tulis atau sebut jawapan Amir berserta alasan.'] },
-      { alt: 'Amir dan Alia menyusun jadual kerja pada papan.', isi: ['alia', 'Tulis atau sebut cadangan Alia.'] },
+      { sisi: ['kanan'], alt: 'Amir dan Alia menyusun jadual kerja pada papan.', isi: ['alia', 'Tulis atau sebut cadangan Alia.'] },
     ],
     arahan: ['Baca panel 1, kemudian lengkapkan dialog panel 2, 3 dan 4.', 'Bina soalan untuk mengetahui risiko yang mungkin berlaku.', 'Jawab soalan pasangan dengan alasan.', 'Bina soalan susulan dan cadangkan tindakan.'],
     aktiviti: {
@@ -168,21 +178,37 @@ const MINGGU = [
   },
 ];
 
+function bincang(tajuk, isi) {
+  const [a, ...b] = tajuk.split(' ');
+  return `      <section class="bincang" aria-labelledby="aktiviti">
+        <h2 id="aktiviti" class="tag-bincang"><span>${e(a)}</span> <span>${e(b.join(' '))}</span><i aria-hidden="true">??</i></h2>
+        <div class="bincang-isi">
+          ${isi}
+        </div>
+      </section>`;
+}
+
 function halamanMinggu(n) {
   const m = MINGGU[n - 1], i = n;
   const panel = m.panel.map((p, k) => {
-    let teks;
-    if (p.d) teks = p.d.map(([w, t]) => `<p class="dialog ${w}"><b>${w === 'amir' ? 'Amir' : 'Alia'}:</b> ${e(t)}</p>`).join('\n              ');
+    const nm = w => w === 'amir' ? 'Amir' : 'Alia';
+    const sisi = j => (p.sisi || ['kiri', 'kanan'])[j];
+    let belon = '', bawah = '';
+    if (p.d) belon = p.d.map(([w, t], j) => `<p class="belon ${sisi(j)} ${w}"><b class="nama">${nm(w)}:</b> ${e(t)}</p>`).join('\n              ');
     else if (p.isi) {
-      const id = `m${n}-p${k + 1}-dialog`, nama = p.isi[0] === 'amir' ? 'Amir' : 'Alia';
-      teks = `<div class="dialog ${p.isi[0]}"><label for="${id}">${nama}:</label><textarea id="${id}" rows="3" placeholder="…" aria-describedby="${id}-p"></textarea><span class="petunjuk" id="${id}-p">${e(p.isi[1])}</span></div>`;
-    } else teks = `<p class="senyap">Tiada dialog. Perhatikan gambar.</p>`;
-    return `          <li class="panel">
-            <img src="assets/m${n}-p${k + 1}.webp" width="800" height="600" alt="Panel ${k + 1}: ${e(p.alt)}"${k > 1 ? ' loading="lazy"' : ''}>
+      const id = `m${n}-p${k + 1}-dialog`;
+      belon = `<p class="belon kosong ${sisi(0)} ${p.isi[0]}" aria-hidden="true">?</p>`;
+      bawah = `
             <div class="panel-isi">
-              <span class="panel-no">Panel ${k + 1}</span>
-              ${teks}
-            </div>
+              <div class="dialog ${p.isi[0]}"><label for="${id}">${nm(p.isi[0])}:</label><textarea id="${id}" rows="3" placeholder="…" aria-describedby="${id}-p"></textarea><span class="petunjuk" id="${id}-p">${e(p.isi[1])}</span></div>
+            </div>`;
+    } else belon = `<span class="sr">Panel ini tiada dialog. Perhatikan gambar.</span>`;
+    return `          <li class="panel">
+            <div class="panel-gambar">
+              <img src="assets/m${n}-p${k + 1}.webp" width="800" height="600" alt="Panel ${k + 1}: ${e(p.alt)}"${k > 1 ? ' loading="lazy"' : ''}>
+              <span class="panel-no" aria-hidden="true">${k + 1}</span>
+              ${belon}
+            </div>${bawah}
           </li>`;
   }).join('\n');
 
@@ -190,46 +216,36 @@ function halamanMinggu(n) {
   const a = m.aktiviti;
   if (a?.soalan) {
     const li = a.soalan.map(s => `          <li><div><p><strong>${e(s.s)}</strong></p>${s.j ? `<p class="jawapan"><strong>Contoh jawapan:</strong> ${e(s.j)}</p>` : ''}${s.k ? `<div class="cip" aria-label="Kata kunci">${s.k.map(x => `<span>${e(x)}</span>`).join('')}</div>` : ''}</div></li>`).join('\n');
-    aktiviti = `      <section class="kad lisan" aria-labelledby="aktiviti">
-        <h2 id="aktiviti">${IKON.soalan}Aktiviti lisan: ${e(a.tajuk)}</h2>
-        <p>${e(a.pengenalan)}</p>
-        <ol class="soalan">
+    aktiviti = bincang('Soalan Bincangan', `<p>${e(a.pengenalan)}</p>
+          <ol class="soalan">
 ${li}
-        </ol>${a.akhir ? `\n        <p style="margin-top:14px"><strong>${e(a.akhir)}</strong></p>` : ''}
-      </section>`;
+          </ol>${a.akhir ? `\n          <p class="akhir"><strong>${e(a.akhir)}</strong></p>` : ''}`);
   } else if (a?.kunci) {
-    aktiviti = `      <section class="kad lisan" aria-labelledby="aktiviti">
-        <h2 id="aktiviti">${IKON.soalan}Aktiviti lisan: ${e(a.tajuk)}</h2>
-        <p>${e(a.pengenalan)}</p>
-        <div class="cip">${a.kunci.map(x => `<span>${e(x)}</span>`).join('')}</div>
-        <p style="margin-top:14px">${e(a.akhir)}</p>
-      </section>`;
+    aktiviti = bincang('Kata Kunci', `<p>${e(a.pengenalan)}</p>
+          <div class="cip">${a.kunci.map(x => `<span>${e(x)}</span>`).join('')}</div>
+          <p class="akhir">${e(a.akhir)}</p>`);
   } else {
-    aktiviti = `      <section class="kad lisan" aria-labelledby="aktiviti">
-        <h2 id="aktiviti">${IKON.soalan}Aktiviti lisan</h2>
-        <p>Bersoal jawab bersama pasangan secara kritis dan bertatasusila. Gunakan bahasa yang sopan semasa bertanya dan menjawab.</p>
-      </section>`;
+    aktiviti = bincang('Aktiviti Lisan', `<p>Bersoal jawab bersama pasangan secara kritis dan bertatasusila. Gunakan bahasa yang sopan semasa bertanya dan menjawab.</p>`);
   }
 
   const isi = `      <div class="tajuk-misi">
-        <h1>${e(m.misi)}</h1>
-        <span class="lencana">Minggu ${n} : ${e(m.jenis)}</span>
-        ${bantuan(...m.bantuan)}
+        <h1 class="reben"><span>${e(m.misi)}</span></h1>
+        <span class="skrol">Minggu ${n} : ${e(HALAMAN[n].nav)}</span>
       </div>
-      <p><strong>Latar:</strong> ${e(m.latar)}</p>
+      ${bantuan(...m.bantuan)}
       <section aria-labelledby="tajuk-komik">
         <h2 id="tajuk-komik" class="sr">Komik empat panel</h2>
         <ol class="komik">
 ${panel}
         </ol>
       </section>
-      <section class="kad" aria-labelledby="arahan">
+${aktiviti}
+      <section class="kad arahan" aria-labelledby="arahan">
         <h2 id="arahan">${IKON.arahan}Arahan</h2>
         <ol class="langkah">
 ${m.arahan.map(x => `          <li>${e(x)}</li>`).join('\n')}
         </ol>
       </section>
-${aktiviti}
 ${navBawah(i)}`;
   return rangka(i, `Minggu ${n}: ${m.misi}`, isi);
 }
