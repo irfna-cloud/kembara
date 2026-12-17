@@ -46,7 +46,8 @@ a { color: var(--biru-gelap); }
   max-width: 1280px; margin: 0 auto; padding: 8px 20px 0;
   display: flex; align-items: flex-end; justify-content: center; gap: 10px 22px;
 }
-.watak { width: 240px; height: auto; align-self: flex-end; }
+.watak { display: flex; align-items: flex-end; align-self: flex-end; margin-bottom: -4px; }
+.watak img { width: 128px; height: auto; }
 .logo { position: relative; display: grid; place-items: center; width: 270px; height: 130px; text-decoration: none; margin-bottom: 6px; }
 .letup { position: absolute; inset: 0; width: 100%; height: 100%; }
 .logo-kata {
@@ -247,7 +248,7 @@ main {
 /* ---------- saiz skrin ---------- */
 @media (max-width: 1100px) {
   .logo-sub { font-size: 24px; }
-  .watak { width: 160px; }
+  .watak img { width: 104px; }
   .buku-hias { display: none; }
 }
 @media (max-width: 900px) {

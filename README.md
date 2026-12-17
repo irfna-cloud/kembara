@@ -12,13 +12,18 @@ Enam halaman, tanpa akaun, permainan atau pangkalan data.
 
 ## Gambar
 
-Gambar dalam `assets/` ialah ilustrasi **sementara** yang dijana dengan kod.
-Apabila ilustrasi sebenar siap, gantikan fail dengan nama yang sama.
+- Watak Amir dan Alia serta latar diambil daripada lembaran rujukan dalam `alat/rujukan/`
+  (`lembaran-watak.webp`, `lembaran-latar.webp`).
+- `hero.webp`, `amir.webp`, `alia.webp`: dibina oleh `node alat/potong.mjs`.
+- Panel `m1-p1.webp` hingga `m5-p4.webp`: latar + ekspresi watak + prop. Untuk menjana semula
+  (perlukan Node.js dan Microsoft Edge):
 
-Untuk menjana semula gambar sementara (perlukan Node.js dan Microsoft Edge):
+      node alat/bahan.mjs
+      node alat/lukis.mjs
+      node alat/webp.mjs
 
-    node alat/lukis.mjs
-    node alat/webp.mjs
+- Panel ialah gubahan **sementara**. Apabila ilustrasi panel sebenar siap, gantikan fail dalam
+  `assets/` dengan nama yang sama.
 
 Halaman HTML dijana daripada `alat/bina.mjs` (`node alat/bina.mjs`). Halaman juga boleh disunting terus.
 Skema dan contoh jawapan guru untuk Minggu 2 hingga 5 sengaja tidak dimasukkan ke dalam laman.

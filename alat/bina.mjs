@@ -52,7 +52,7 @@ function rangka(i, tajuk, isi) {
   <a class="langkau" href="#kandungan">Langkau ke kandungan</a>
   <header class="kepala">
     <div class="kepala-dalam">
-      <img class="watak" src="assets/watak.webp" width="360" height="170" alt="">
+      <span class="watak" aria-hidden="true"><img src="assets/amir.webp" width="240" height="240" alt=""><img src="assets/alia.webp" width="240" height="240" alt=""></span>
       <a class="logo" href="index.html" aria-label="KOBIK, Komik Digital Berfikir Kritis, ke halaman utama">
         ${LETUP}<span class="logo-kata" aria-hidden="true">KOBIK</span>
       </a>

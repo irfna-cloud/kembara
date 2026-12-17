@@ -24,7 +24,7 @@ const POSE = {
 };
 function orang(o) {
   const s = o.s || 1, h = o.hadap || 1, jenis = o.jenis || 'amir';
-  const baju = o.baju || '#f6f7fb';
+  const baju = o.baju || '#f1effb';
   const mood = o.mood || 'gembira';
   let g = `<g transform="translate(${o.x} ${o.y}) scale(${s * h} ${s})">`;
   // badan
@@ -50,7 +50,7 @@ function orang(o) {
   const rx = rambutL ? 62 : 55, ry = rambutL ? 68 : 63;
   g += `<ellipse cx="0" cy="6" rx="${rx}" ry="${ry}" fill="${SK}" stroke="${L}" stroke-width="5"/>`;
   if (rambutL) {
-    const rb = o.rambut || '#3b2a22';
+    const rb = o.rambut || (jenis === 'amir' ? '#5b3423' : '#3b2a22');
     if (jenis === 'guru') g += `<path d="M-64 2 C-70 -60 -36 -86 0 -84 C38 -86 70 -60 64 2 C60 -28 50 -44 30 -50 C10 -40 -20 -42 -44 -44 C-58 -34 -62 -18 -64 2 Z" fill="${rb}" stroke="${L}" stroke-width="5" stroke-linejoin="round"/>`;
     else g += `<path d="M-68 0 C-78 -62 -42 -98 4 -94 C52 -98 82 -62 68 0 C62 -28 52 -40 42 -46 L32 -24 L22 -50 L2 -30 L-10 -54 L-30 -28 L-42 -52 C-56 -40 -64 -22 -68 0 Z" fill="${rb}" stroke="${L}" stroke-width="5" stroke-linejoin="round"/>`;
   } else {
@@ -100,7 +100,7 @@ function orang(o) {
   return g;
 }
 const amir = o => orang({ jenis: 'amir', ...o });
-const alia = o => orang({ jenis: 'alia', tudung: '#e6dff7', ...o });
+const alia = o => orang({ jenis: 'alia', tudung: '#dcd5f3', ...o });
 
 /* ---------- prop ---------- */
 const langit = (a, b) => `<defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#lg)"/>`;
@@ -181,71 +181,63 @@ function kalendar(x, y, w, h, silang) {
   return g;
 }
 const bangunan = (x, y, w, h) => { let g = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#f3e6c8" stroke="${L}" stroke-width="4"/><path d="M${x - 14} ${y} L${x + w / 2} ${y - 50} L${x + w + 14} ${y} Z" fill="#d9634f" stroke="${L}" stroke-width="4"/>`; for (let i = 0; i < Math.floor(w / 60); i++) g += `<rect x="${x + 18 + i * 60}" y="${y + 24}" width="34" height="34" fill="#9fd3ff" stroke="${L}" stroke-width="3"/>`; return g; };
-const svg = body => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${body}<rect x="2.5" y="2.5" width="${W - 5}" height="${H - 5}" fill="none" stroke="${L}" stroke-width="5"/></svg>`;
+const svg = body => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${typeof PUDAR === 'string' ? PUDAR : ''}${body}<rect x="2.5" y="2.5" width="${W - 5}" height="${H - 5}" fill="none" stroke="${L}" stroke-width="5"/></svg>`;
 const latarSekolah = (a = '#bfe6ff', b = '#eaf7ff') => langit(a, b) + pokok(60, 260, .9) + pokok(740, 250, .9) + bangunan(250, 150, 300, 150);
 
-/* ---------- panel ---------- */
+/* ---------- panel (latar & watak daripada lembaran rujukan; lihat alat/bahan.mjs) ---------- */
+const BAHAN = new URL('./bahan/', import.meta.url);
+const data = n => 'data:image/webp;base64,' + fs.readFileSync(new URL(n + '.webp', BAHAN)).toString('base64');
+const latar = (n, o = {}) => `<image href="${data('latar-' + n)}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice"/>` +
+  (o.gelap ? `<rect width="${W}" height="${H}" fill="#2c3552" opacity="${o.gelap}"/>` : '');
+// watak separuh badan; sisi 'kiri' atau 'kanan'; balik = cermin supaya menghadap ke tengah
+function dada(n, sisi, o = {}) {
+  const w = o.w || 330, h = w * (o.nisbah || 1), x = sisi === 'kiri' ? (o.x ?? -6) : W - w + (o.x ?? 6);
+  const y = Math.max(H - h, o.atas ?? 250);   // kepala di bawah belon dialog
+  const im = `<image href="${data('eks-' + n)}" width="${w}" height="${h}" preserveAspectRatio="xMidYMax meet" mask="url(#pudar)"/>`;
+  return o.balik ? `<g transform="translate(${x + w} ${y}) scale(-1 1)">${im}</g>` : `<g transform="translate(${x} ${y})">${im}</g>`;
+}
+const NISBAH = { 'amir-gembira': 1, 'amir-fikir': 1.41, 'amir-gelak': 1.29, 'amir-terkejut': 1.4, 'amir-serius': 1.41, 'amir-sisi': 1.33, 'alia-gembira': 1.09, 'alia-gelak': 1.27, 'alia-fikir': .96, 'alia-terkejut': 1.16 };
+const amirD = (e, o = {}) => dada('amir-' + e, o.sisi || 'kiri', { nisbah: NISBAH['amir-' + e], ...o });
+const aliaD = (e, o = {}) => dada('alia-' + e, o.sisi || 'kanan', { nisbah: NISBAH['alia-' + e], ...o });
+const hadapanKaunter = (y = 500) => `<rect x="-10" y="${y}" width="${W + 20}" height="${H - y + 10}" fill="#d9a066" stroke="${L}" stroke-width="5"/><rect x="-10" y="${y - 16}" width="${W + 20}" height="20" fill="#c4874d" stroke="${L}" stroke-width="4"/><path d="M0 ${y + 40} L${W} ${y + 40}" stroke="#c4874d" stroke-width="4"/>`;
+const atapGerai = (warna = '#e8434e', x = -10, w = W + 20) => atap(x, -6, w, warna);
+const peluh = (x, y) => `<path d="M${x} ${y} q12 20 4 30 q-14 -4 -4 -30Z" fill="#8fd3ff" stroke="${L}" stroke-width="3"/>`;
+const PUDAR = `<defs><linearGradient id="pk" x1="0" x2="1"><stop offset="0" stop-color="#000"/><stop offset=".09" stop-color="#fff"/><stop offset=".91" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><linearGradient id="pa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".07" stop-color="#fff"/></linearGradient><mask id="pudar" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#pk)"/><rect width="1" height="1" fill="url(#pa)" style="mix-blend-mode:multiply"/></mask></defs>`;
 const P = {};
-// Minggu 1: Misi Wang Besar
-P['m1-p1'] = latarSekolah() + gerai(80, 150, 640, 330) + kaunter(110, 400, 580, 200) + deret(470, 410, 6, 1, 34, .7) +
-  amir({ x: 250, y: 300, s: .9, kanan: 'depan', mood: 'cakap', lihat: 4 }) + alia({ x: 560, y: 300, s: .9, hadap: -1, kanan: 'buka', mood: 'gembira', lihat: 4 }) + duit(286, 520, -10);
-P['m1-p2'] = latarSekolah() + gerai(30, 150, 360, 300, '#e8434e') + kaunter(50, 380, 320) + deret(90, 390, 8, 2, 30, .7) +
-  gerai(410, 150, 360, 300, '#3a6fd8') + kaunter(430, 380, 320) + deret(470, 390, 8, 2, 30, .7) +
-  amir({ x: 240, y: 430, s: .62, kanan: 'dagu', mood: 'risau', lihat: 5 }) + alia({ x: 560, y: 430, s: .62, hadap: -1, kanan: 'tunjuk', mood: 'cakap', lihat: -4 });
-P['m1-p3'] = latarSekolah('#d9ecf7', '#f1f7fb') + gerai(60, 140, 680, 320) + kaunter(90, 390, 620, 210) + deret(130, 400, 16, 4, 34, .7) +
-  amir({ x: 200, y: 330, s: .82, kanan: 'buka', mood: 'risau', mulut: 'cakap', lihat: 5 }) + alia({ x: 620, y: 330, s: .82, hadap: -1, mood: 'risau', lihat: 4 });
-P['m1-p4'] = latarSekolah() + meja(120, 470, 560, 140) + amir({ x: 230, y: 300, s: .85, kanan: 'dagu', mood: 'fikir', mulut: 'cakap', lihat: 6 }) +
-  alia({ x: 580, y: 300, s: .85, hadap: -1, kanan: 'tunjuk', mood: 'gembira', lihat: 5 }) + kertas(400, 470, 170, 200, -4, 5) + deret(620, 458, 3, 1, 30, .6);
-// Minggu 2: Misi Jualan Minuman
-P['m2-p1'] = latarSekolah('#9fdcff', '#e6f7ff') + `<circle cx="690" cy="80" r="46" fill="#ffd23f" stroke="${L}" stroke-width="5"/>` + gerai(60, 150, 680, 320) + kaunter(90, 410, 620) +
-  jag(400, 410) + deret(470, 400, 5, 1, 34, .7) + deret(170, 400, 4, 1, 34, .7) +
-  amir({ x: 220, y: 300, s: .82, kanan: 'depan', mood: 'gembira', lihat: 4 }) + alia({ x: 600, y: 300, s: .82, hadap: -1, kanan: 'depan', mood: 'cakap', lihat: 4 });
-P['m2-p2'] = langit('#7d8aa6', '#c4cddc') + awan(180, 90, 1.2, '#9aa3b8') + awan(560, 70, 1.4, '#8a93a8') + awan(380, 130, 1, '#aab2c4') + pokok(60, 270, .9) + pokok(740, 260, .9) +
-  gerai(60, 170, 680, 300) + kaunter(90, 420, 620) + deret(160, 430, 12, 1, 44, .7) + hujan(0, 800, 140, 560, 70, 3) +
-  amir({ x: 300, y: 340, s: .75, kanan: 'tunjuk', mood: 'terkejut', lihat: 2 }) + alia({ x: 520, y: 340, s: .75, hadap: -1, mood: 'risau', lihat: -2 });
-P['m2-p3'] = langit('#8a95ad', '#cfd6e3') + awan(250, 80, 1.3, '#9aa3b8') + hujan(0, 800, 120, 520, 50, 7) + gerai(60, 150, 680, 320) + kaunter(90, 410, 620, 190) + deret(140, 420, 16, 3, 34, .7) +
-  orangLatar(730, 520, .7) + alia({ x: 330, y: 330, s: .8, kanan: 'dagu', mood: 'fikir', mulut: 'cakap', lihat: 5 }) + amir({ x: 560, y: 340, s: .74, hadap: -1, mood: 'risau', lihat: 3 });
-P['m2-p4'] = langit('#9aa6bd', '#dde3ec') + hujan(0, 800, 80, 300, 30, 11) + gerai(40, 120, 720, 300) + meja(150, 470, 500, 140) +
-  amir({ x: 250, y: 290, s: .85, kanan: 'depan', mood: 'fikir', mulut: 'cakap', lihat: 5 }) + alia({ x: 560, y: 290, s: .85, hadap: -1, kanan: 'dagu', mood: 'fikir', lihat: 4 }) +
-  telefon(286, 500, -8) + jag(470, 470);
-// Minggu 3: Misi Perniagaan Kek
-const dapur = () => langit('#fff3dc', '#fffaf0') + `<rect x="0" y="0" width="${W}" height="300" fill="#ffe9c4"/>` + `<g fill="#fff" stroke="${L}" stroke-width="4"><rect x="40" y="40" width="160" height="110" rx="8"/><rect x="600" y="40" width="160" height="110" rx="8"/></g><path d="M40 95 L200 95 M120 40 L120 150 M600 95 L760 95 M680 40 L680 150" stroke="${L}" stroke-width="4"/>`;
-P['m3-p1'] = dapur() + meja(100, 470, 600, 140) + amir({ x: 250, y: 300, s: .86, kanan: 'depan', mood: 'terkejut', lihat: 5 }) + alia({ x: 570, y: 300, s: .86, hadap: -1, mood: 'gembira', lihat: 4 }) +
-  kertas(290, 500, 150, 210, -8, 7) + kek(560, 476, .8);
-P['m3-p2'] = dapur() + jam(400, 110, 70, 11, 52) + `<path d="M310 60 L330 76 M490 60 L470 76 M300 120 L322 118 M500 120 L478 118" stroke="#e8434e" stroke-width="6" stroke-linecap="round"/>` + meja(60, 470, 680, 140) +
-  alia({ x: 190, y: 330, s: .78, kanan: 'dagu', mood: 'risau', mulut: 'cakap', lihat: 5 }) + amir({ x: 620, y: 330, s: .78, hadap: -1, mood: 'risau', lihat: -6 }) +
-  mangkuk(330, 460) + tepung(470, 455) + `<g transform="translate(400 466)"><ellipse cx="0" cy="-10" rx="26" ry="10" fill="#fff6d8" stroke="${L}" stroke-width="3"/><ellipse cx="0" cy="-16" rx="14" ry="10" fill="#ffd23f" stroke="${L}" stroke-width="3"/></g>`;
-P['m3-p3'] = dapur() + orangLatar(330, 400, .75) + orangLatar(420, 390, .8, '#b6bdd2') + orangLatar(510, 405, .72) + meja(190, 470, 420, 140) +
-  kek(290, 462, .72, true) + kek(400, 462, .72, false) + kek(510, 462, .72, false) +
-  amir({ x: 120, y: 320, s: .74, kanan: 'buka', mood: 'risau', mulut: 'cakap', lihat: 5 }) + alia({ x: 680, y: 320, s: .74, hadap: -1, mood: 'risau', lihat: 5 }) + jam(400, 90, 46, 12, 5);
-P['m3-p4'] = dapur() + papan(250, 70, 300, 230, 4, 3, .7) + meja(100, 480, 600, 130) +
-  amir({ x: 160, y: 330, s: .8, kanan: 'tunjuk', mood: 'gembira', lihat: 6 }) + alia({ x: 640, y: 330, s: .8, hadap: -1, kanan: 'depan', mood: 'cakap', lihat: 5 }) + kertas(410, 510, 160, 120, 4, 3);
+// Minggu 1: Misi Wang Besar (gerai minuman, hari keusahawanan di sekolah)
+P['m1-p1'] = latar('sekolah') + atapGerai() + amirD('gembira') + aliaD('gembira') + hadapanKaunter(548) + deret(330, 548, 5, 1, 34, .8) + duit(300, 580, -6);
+P['m1-p2'] = latar('sekolah') + atap(-10, -6, 410, '#e8434e') + atap(400, -6, 410, '#3a6fd8') + `<rect x="396" y="40" width="8" height="460" fill="#b98157" stroke="${L}" stroke-width="3"/>` +
+  amirD('serius', { w: 300 }) + aliaD('gembira', { w: 300 }) + hadapanKaunter(548) + deret(60, 548, 9, 1, 34, .75) + deret(450, 548, 9, 1, 34, .75);
+P['m1-p3'] = latar('sekolah') + atapGerai() + amirD('terkejut') + aliaD('fikir', { w: 340 }) + hadapanKaunter(548) + deret(40, 548, 21, 3, 35, .7);
+P['m1-p4'] = latar('koridor') + amirD('fikir') + aliaD('gembira') + kertas(400, 470, 170, 220, -3, 5);
+// Minggu 2: Misi Jualan Minuman (cuaca berubah)
+P['m2-p1'] = latar('sekolah') + atapGerai() + amirD('gembira') + aliaD('gelak') + hadapanKaunter(548) + jag(400, 552) + deret(250, 548, 3, 1, 34, .8) + deret(470, 548, 3, 1, 34, .8);
+P['m2-p2'] = latar('sekolah', { gelap: .42 }) + awan(170, 70, 1.3, '#8f98ad') + awan(560, 60, 1.5, '#7f889e') + atapGerai() + amirD('terkejut') + aliaD('terkejut') + hadapanKaunter(548) + deret(120, 548, 12, 1, 46, .75) + hujan(0, 800, 90, 600, 90, 3);
+P['m2-p3'] = latar('sekolah', { gelap: .4 }) + awan(400, 60, 1.4, '#8f98ad') + atapGerai() + amirD('serius') + aliaD('fikir', { w: 340 }) + hadapanKaunter(548) + deret(40, 548, 21, 2, 35, .7) + hujan(0, 800, 80, 470, 60, 7);
+P['m2-p4'] = latar('koridor', { gelap: .25 }) + hujan(0, 330, 40, 420, 25, 11) + amirD('fikir') + aliaD('fikir', { w: 340 }) + meja(170, 520, 460, 100) + telefon(300, 520, -8) + jag(480, 520);
+// Minggu 3: Misi Perniagaan Kek (tempahan untuk jualan sekolah)
+P['m3-p1'] = latar('kelas') + amirD('terkejut') + aliaD('gembira') + meja(150, 525, 500, 100) + kertas(330, 500, 150, 200, -6, 7) + kek(530, 512, .8);
+P['m3-p2'] = latar('kelas') + jam(400, 120, 74, 11, 52) + `<path d="M300 66 L322 82 M500 66 L478 82 M290 126 L314 124 M510 126 L486 124" stroke="#e8434e" stroke-width="7" stroke-linecap="round"/>` +
+  aliaD('fikir', { sisi: 'kiri', balik: true, w: 340 }) + amirD('serius', { sisi: 'kanan', balik: true }) + meja(140, 525, 520, 100) + mangkuk(340, 515) + tepung(470, 510);
+P['m3-p3'] = latar('kelas') + orangLatar(330, 420, .85) + orangLatar(420, 400, .9, '#b6bdd2') + orangLatar(510, 425, .8) + amirD('serius') + aliaD('terkejut') +
+  meja(150, 525, 500, 100) + kek(280, 515, .7, true) + kek(400, 515, .7, false) + kek(520, 515, .7, false);
+P['m3-p4'] = latar('kelas') + papan(250, 40, 300, 210, 4, 3, .7) + amirD('gembira') + aliaD('gelak') + meja(170, 530, 460, 90) + kertas(400, 525, 170, 110, 3, 3);
 // Minggu 4: Misi Pertandingan Sukan
-const jersi = (x, y, s, o = {}) => orang({ x, y, s, sukan: true, baju: '#3a6fd8', ...o });
-P['m4-p1'] = langit('#bfe6ff', '#eaf7ff') + padang(380) + papan(200, 50, 400, 280, 6, 4, 1) +
-  jersi(120, 380, .62, { jenis: 'amir', mood: 'terkejut', lihat: 5 }) + jersi(300, 420, .58, { jenis: 'murid-l', rambut: '#1f1a17', mood: 'risau', lihat: 2 }) +
-  jersi(500, 420, .58, { jenis: 'murid-p', tudung: '#ffffff', mood: 'fikir', lihat: -2 }) + jersi(680, 380, .62, { jenis: 'alia', tudung: '#e6dff7', mood: 'risau', kanan: 'tunjuk', hadap: -1, lihat: 4 });
-P['m4-p2'] = langit('#9aa6bd', '#dbe2ec') + awan(200, 80, 1.1, '#aab2c4') + awan(600, 70, 1.2, '#9aa3b8') + padang(330) + `<rect x="0" y="330" width="${W}" height="270" fill="#5d9b68" opacity=".35"/>` +
-  lopak(220, 430, 110) + lopak(560, 470, 140) + lopak(360, 540, 90) + lopak(690, 380, 70) + `<path d="M330 300 L330 340 M470 300 L470 340 M330 300 L470 300" stroke="#fff" stroke-width="8"/>` +
-  jersi(110, 470, .6, { jenis: 'amir', mood: 'risau', lihat: 6 }) + jersi(700, 480, .6, { jenis: 'alia', hadap: -1, mood: 'fikir', kanan: 'dagu', lihat: 5 });
-P['m4-p3'] = langit('#bfe6ff', '#eaf7ff') + padang(380) + `<circle cx="680" cy="80" r="42" fill="#ffd23f" stroke="${L}" stroke-width="5"/>` +
-  jersi(400, 320, .82, { jenis: 'murid-l', rambut: '#1f1a17', mood: 'letih', lihat: 0 }) +
-  jersi(150, 380, .66, { jenis: 'amir', kanan: 'buka', mood: 'risau', mulut: 'cakap', lihat: 6 }) + jersi(650, 380, .66, { jenis: 'alia', hadap: -1, kanan: 'dagu', mood: 'fikir', lihat: 6 });
-P['m4-p4'] = langit('#bfe6ff', '#eaf7ff') + padang(350) + pokok(80, 250, .8) +
-  orang({ jenis: 'guru', x: 660, y: 290, s: .82, hadap: -1, baju: '#9cc4e8', tali: '#2a4b8a', kanan: 'buka', mood: 'cakap', lihat: 5, rambut: '#2b2b2b' }) +
-  jersi(170, 400, .62, { jenis: 'amir', mood: 'fikir', kanan: 'angkat', lihat: 6 }) + jersi(330, 430, .58, { jenis: 'alia', mood: 'gembira', lihat: 6 }) + jersi(460, 460, .54, { jenis: 'murid-l', rambut: '#1f1a17', mood: 'neutral', lihat: 6 });
+const jersiBahu = (sisi) => { const x = sisi === 'kiri' ? 0 : W - 330; return `<path d="M${x + 20} ${H} q0 -70 70 -84 l170 0 q70 14 70 84 Z" fill="#3a6fd8" stroke="${L}" stroke-width="4" opacity="0"/>`; };
+P['m4-p1'] = latar('koridor') + papan(230, 30, 340, 250, 6, 4, 1) + amirD('terkejut') + aliaD('fikir', { w: 340 }) + jersiBahu('kiri');
+P['m4-p2'] = latar('taman', { gelap: .38 }) + awan(220, 60, 1.2, '#8f98ad') + awan(600, 50, 1.3, '#7f889e') + lopak(230, 520, 130) + lopak(560, 555, 160) + lopak(400, 470, 90) + lopak(700, 480, 70) +
+  amirD('serius', { w: 250 }) + aliaD('fikir', { w: 260 });
+P['m4-p3'] = latar('taman') + amirD('serius', { w: 360 }) + peluh(300, 300) + peluh(60, 330) + aliaD('fikir', { w: 340 });
+P['m4-p4'] = latar('taman') + amirD('fikir', { w: 300 }) + aliaD('gembira', { w: 300 }) +
+  `<g><path d="M250 610 C250 470 300 440 400 436 C500 440 550 470 550 610 Z" fill="#7fa7d9" stroke="${L}" stroke-width="5"/><path d="M372 436 L400 470 L428 436" fill="none" stroke="${L}" stroke-width="4"/><rect x="378" y="380" width="44" height="60" fill="#e9b994" stroke="${L}" stroke-width="4"/><ellipse cx="400" cy="350" rx="62" ry="70" fill="#2b2420" stroke="${L}" stroke-width="5"/><ellipse cx="338" cy="360" rx="10" ry="16" fill="#e9b994" stroke="${L}" stroke-width="4"/><ellipse cx="462" cy="360" rx="10" ry="16" fill="#e9b994" stroke="${L}" stroke-width="4"/><path d="M520 520 l40 -10" stroke="#ffd23f" stroke-width="8" stroke-linecap="round"/></g>`;
 // Minggu 5: Misi Lawatan Sekolah
-const kelas = () => langit('#e8f2ff', '#f7fbff') + `<rect x="0" y="0" width="${W}" height="${H}" fill="#eef4fb"/><rect x="0" y="420" width="${W}" height="180" fill="#d8e3f0"/><path d="M0 420 L${W} 420" stroke="${L}" stroke-width="4"/>`;
-P['m5-p1'] = kelas() + `<rect x="80" y="50" width="300" height="330" rx="10" fill="#fff8e1" stroke="${L}" stroke-width="5"/>` + bas(230, 190, 1) + `<path d="M90 250 Q230 220 370 250 L370 370 L90 370 Z" fill="#9be08c" stroke="${L}" stroke-width="4"/>` + pokok(150, 280, .35) + pokok(310, 290, .3) +
-  kertas(560, 190, 220, 270, 3, 6, false) + syiling(500, 330) + syiling(540, 330, 3) +
-  amir({ x: 250, y: 470, s: .6, hadap: 1, mood: 'gembira', kanan: 'tunjuk', lihat: -4 }) + alia({ x: 600, y: 470, s: .6, hadap: -1, mood: 'fikir', kanan: 'dagu', lihat: 5 });
-P['m5-p2'] = kelas() + meja(80, 440, 640, 170) + bas(250, 170, .9) + `<text x="400" y="180" font-size="80" font-family="Arial" font-weight="700" fill="#e8434e" text-anchor="middle">&gt;</text>` + syiling(520, 200, 6) + syiling(570, 200, 4) + nasi(250, 290) + nasi(350, 300) +
-  amir({ x: 190, y: 360, s: .62, kanan: 'depan', mood: 'risau', mulut: 'cakap', lihat: 6 }) + alia({ x: 620, y: 360, s: .62, hadap: -1, kanan: 'dagu', mood: 'fikir', lihat: 6 }) + kertas(400, 500, 180, 120, -3, 3, false);
-P['m5-p3'] = kelas() + kalendar(90, 60, 270, 220, true) + kalendar(440, 60, 270, 220, true) + `<g stroke="#e8434e" stroke-width="14" stroke-linecap="round"><path d="M370 110 L430 230 M430 110 L370 230"/></g>` + bas(225, 230, .4) + `<circle cx="575" cy="240" r="26" fill="#ffd23f" stroke="${L}" stroke-width="4"/><path d="M563 240 L587 240 M575 228 L575 252" stroke="${L}" stroke-width="4"/>` +
-  amir({ x: 240, y: 440, s: .6, mood: 'terkejut', lihat: 6 }) + alia({ x: 560, y: 440, s: .6, hadap: -1, mood: 'risau', kanan: 'tunjuk', lihat: 4 });
-P['m5-p4'] = kelas() + `<rect x="200" y="40" width="400" height="220" rx="8" fill="#2f6b4f" stroke="${L}" stroke-width="6"/>` + bas(320, 150, .5) + `<path d="M440 120 L560 120 M440 160 L540 160 M440 200 L560 200" stroke="#fff" stroke-width="6" stroke-linecap="round"/>` +
-  meja(120, 470, 560, 140) + amir({ x: 160, y: 340, s: .62, kanan: 'angkat', mood: 'gembira', lihat: 6 }) + orang({ jenis: 'murid-p', tudung: '#ffd6e2', x: 330, y: 370, s: .55, mood: 'cakap', lihat: 4 }) +
-  orang({ jenis: 'murid-l', rambut: '#1f1a17', x: 480, y: 370, s: .55, hadap: -1, mood: 'fikir', kanan: 'dagu', lihat: 4 }) + alia({ x: 650, y: 340, s: .62, hadap: -1, kanan: 'buka', mood: 'cakap', lihat: 6 }) + kertas(400, 520, 150, 90, 2, 3);
+P['m5-p1'] = latar('kelas') + `<g transform="translate(250 60)"><rect width="300" height="210" rx="10" fill="#fff8e1" stroke="${L}" stroke-width="5"/>` + bas(150, 110, .9) + `<path d="M10 150 Q150 130 290 150 L290 200 L10 200 Z" fill="#9be08c" stroke="${L}" stroke-width="4"/></g>` +
+  amirD('gembira') + aliaD('fikir', { w: 340 }) + kertas(400, 470, 170, 200, 3, 6, false) + syiling(320, 560) + syiling(480, 560, 3);
+P['m5-p2'] = latar('perpustakaan') + bas(250, 150, .8) + `<text x="400" y="170" font-size="90" font-family="Arial" font-weight="700" fill="#e8434e" stroke="${L}" stroke-width="3" text-anchor="middle">&gt;</text>` + syiling(520, 180, 6) + syiling(570, 180, 4) +
+  amirD('serius') + aliaD('fikir', { w: 340 }) + meja(170, 530, 460, 90) + nasi(330, 525) + nasi(470, 525);
+P['m5-p3'] = latar('kelas') + kalendar(110, 40, 260, 210, true) + kalendar(430, 40, 260, 210, true) + `<g stroke="#e8434e" stroke-width="16" stroke-linecap="round"><path d="M370 90 L430 210 M430 90 L370 210"/></g>` +
+  amirD('terkejut') + aliaD('terkejut');
+P['m5-p4'] = latar('kelas') + amirD('gembira') + aliaD('gelak') + meja(150, 525, 500, 100) + kertas(330, 520, 150, 100, -3, 3) + kertas(470, 520, 150, 100, 4, 3);
 
 for (const [n, b] of Object.entries(P)) fs.writeFileSync(new URL(`${n}.svg`, DIR), svg(b));
 
@@ -269,11 +261,11 @@ const wira = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${HW} ${HH}" 
   komik(450, 520, -3) +
   `<g fill="#ffd23f" stroke="${L}" stroke-width="4"><path d="M120 110 l12 26 l28 4 l-20 20 l5 28 l-25 -13 l-25 13 l5 -28 l-20 -20 l28 -4 Z"/><path d="M790 160 l8 17 l19 3 l-14 13 l3 19 l-16 -9 l-16 9 l3 -19 l-14 -13 l19 -3 Z"/></g>` +
   `</svg>`;
-fs.writeFileSync(new URL('hero.svg', DIR), wira);
+// hero.webp kini dibina oleh alat/potong.mjs daripada lembaran watak
 
 // Watak untuk banner atas (latar lutsinar) 360x170
 const watak = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 170" width="360" height="170"><g>` +
   amir({ x: 100, y: 78, s: .56, kanan: 'bawah', mood: 'gembira', lihat: 4 }) +
   alia({ x: 262, y: 80, s: .56, hadap: -1, mood: 'gembira', lihat: 4 }) + `</g></svg>`;
-fs.writeFileSync(new URL('watak.svg', DIR), watak);
+
 console.log('SVG siap:', Object.keys(P).length + 1);
