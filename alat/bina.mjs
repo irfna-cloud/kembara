@@ -19,11 +19,13 @@ const IKON = {
   trofi: '<svg class="ikon" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6h20v12a10 10 0 0 1-20 0Z" fill="#ffd23f" stroke="#2a2340" stroke-width="3.5" stroke-linejoin="round"/><path d="M14 10H7c0 7 3 11 8 11M34 10h7c0 7-3 11-8 11" fill="none" stroke="#2a2340" stroke-width="3.5" stroke-linejoin="round"/><path d="M24 28v7M16 42h16l-2-7H18Z" fill="#c98a2b" stroke="#2a2340" stroke-width="3.5" stroke-linejoin="round"/></svg>',
   soalan: '<svg class="ikon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#ffd23f" stroke="#2a2340" stroke-width="3.5"/><path d="M18 19a6 6 0 1 1 9 5c-2 1-3 2-3 5" fill="none" stroke="#2a2340" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="35" r="2.6" fill="#2a2340"/></svg>',
   arahan: '<svg class="ikon" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="6" width="30" height="38" rx="4" fill="#fff" stroke="#2a2340" stroke-width="3.5"/><rect x="17" y="3" width="14" height="8" rx="2" fill="#ffd23f" stroke="#2a2340" stroke-width="3"/><path d="M15 20l3 3 5-6M15 32l3 3 5-6M27 21h7M27 33h7" fill="none" stroke="#2a2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  kedai: '<svg class="ikon" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 18h36v24H6Z" fill="#fff" stroke="#2a2340" stroke-width="3.5" stroke-linejoin="round"/><path d="M4 18 9 7h30l5 11c0 3-2 5-5 5s-5-2-5-5c0 3-2 5-5 5s-5-2-5-5c0 3-2 5-5 5s-5-2-5-5c0 3-2 5-5 5s-5-2-5-5Z" fill="#e8434e" stroke="#2a2340" stroke-width="3" stroke-linejoin="round"/><rect x="19" y="28" width="10" height="14" fill="#ffd23f" stroke="#2a2340" stroke-width="3"/></svg>',
   menu: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
 };
 
 const HALAMAN = [
   { fail: 'index.html', nav: 'Selamat Datang', ikon: 'rumah' },
+  { fail: 'asas-perniagaan.html', nav: 'Asas Perniagaan', ikon: 'kedai', pra: true },
   { fail: 'minggu-1.html', nav: 'Baca & Fahami', ikon: 'buku' },
   { fail: 'minggu-2.html', nav: 'Fikir & Jawab', ikon: 'mentol' },
   { fail: 'minggu-3.html', nav: 'Lengkapkan Dialog', ikon: 'dialog' },
@@ -40,7 +42,7 @@ const BUKU = '<svg class="buku-hias" viewBox="0 0 120 80" aria-hidden="true"><pa
 const e = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function rangka(i, tajuk, isi) {
-  const nav = HALAMAN.map((h, j) => `        <li><a href="${h.fail}"${j ? ` title="Minggu ${j}"` : ' class="utama"'}${i === j ? ' aria-current="page"' : ''}>${IKON[h.ikon]}<span>${h.nav}</span></a></li>`).join('\n');
+  const nav = HALAMAN.map((h, j) => `        <li><a href="${h.fail}"${!j ? ' class="utama"' : h.pra ? ' title="Prapembelajaran"' : ` title="Minggu ${j - 1}"`}${i === j ? ' aria-current="page"' : ''}>${IKON[h.ikon]}<span>${h.nav}</span></a></li>`).join('\n');
   return `<!DOCTYPE html>
 <html lang="ms">
 <head>
@@ -298,7 +300,7 @@ ${li}
           </ol>`, 'aktiviti-lisan') + `
       <section class="kad kuiz" aria-labelledby="tajuk-kuiz">
         <h2 id="tajuk-kuiz">${IKON.soalan}Kuiz Minggu 1</h2>
-        <div id="kuiz" data-kunci="${k}-kuiz"><p>Kuiz memerlukan JavaScript. Guru boleh mengemukakan soalan kuiz secara lisan.</p></div>
+        <div class="kuiz-kotak" data-sumber="data-kuiz" data-kunci="${k}-kuiz"><p>Kuiz memerlukan JavaScript. Guru boleh mengemukakan soalan kuiz secara lisan.</p></div>
         <script type="application/json" id="data-kuiz">${JSON.stringify(KUIZ).replace(/</g, '\\u003c')}</script>
         ${NOTA_SIMPAN}
       </section>`;
@@ -340,8 +342,28 @@ ${li}
 }
 
 const KRITERIA = ['Kefahaman situasi', 'Pembinaan soalan', 'Kesesuaian jawapan', 'Alasan dan pengembangan idea', 'Kesantunan berbahasa'];
+function borangRekod(minggu, tahap, kriteria, skala, kunci = '', fail = 'rekod-kobik.csv') {
+  const nilai = skala === 'markah' ? [0, 1, 2, 3, 4] : ['Menguasai', 'Memerlukan bimbingan'];
+  const pilih = kriteria.map((c, j) => `<label>${e(c)}<select name="k${j + 1}"><option value="">Belum ditaksir</option>${nilai.map(v => `<option>${v}</option>`).join('')}</select></label>`).join('');
+  return `<form class="rekod" id="borang-rekod" data-minggu="${e(minggu)}" data-bantuan="${e(tahap)}" data-kriteria="${e(JSON.stringify(kriteria))}" data-skala="${skala}" data-kunci-rekod="${kunci}" data-fail="${fail}">
+          <div class="medan"><label>Kod murid<input name="kod" required autocomplete="off"></label><label>Kelas<input name="kelas" autocomplete="off"></label><label>Tarikh<input name="tarikh" type="date"></label></div>
+          <div class="medan kriteria">${pilih}</div>
+          <label class="penuh">Bantuan yang diberikan (jika ada)<input name="bantuan" autocomplete="off"></label>
+          <label class="penuh">Catatan guru<textarea name="catatan" rows="2"></textarea></label>
+          <div class="baris-hantar"><button class="btn btn-utama" type="submit">Simpan Rekod</button><span class="status-hantar" id="status-rekod" role="status" aria-live="polite"></span></div>
+        </form>
+        <div class="jadual-rekod" id="jadual-rekod"></div>
+        <div class="baris-hantar"><button class="btn" type="button" id="muat-csv">Muat Turun Rekod (CSV)</button><button class="btn" type="button" id="padam-rekod">Padam Semua Rekod</button></div>
+        <p class="kecil">Rekod disimpan dalam pelayar peranti ini sahaja. Gunakan kod murid dan hadkan akses kepada peranti ini kepada pihak yang dibenarkan.</p>`;
+}
+const PILIH_RAWAK = `<h3>Pilih murid secara rawak</h3>
+        <div class="rawak">
+          <label for="senarai-murid">Senarai murid atau kod murid (satu baris seorang)</label>
+          <textarea id="senarai-murid" rows="4"></textarea>
+          <div class="baris-hantar"><button class="btn btn-utama" type="button" id="pilih-rawak">Pilih Murid</button><button class="btn" type="button" id="giliran-semula">Set Semula Giliran</button></div>
+          <p class="hasil-rawak" id="hasil-rawak" role="status" aria-live="polite"></p>
+        </div>`;
 function ruangGuru(n, m) {
-  const pilih = KRITERIA.map((c, j) => `<label>${e(c)}<select name="k${j + 1}"><option value="">Belum ditaksir</option>${[0, 1, 2, 3, 4].map(v => `<option>${v}</option>`).join('')}</select></label>`).join('');
   return `      <details class="kad ruang-guru">
         <summary><h2>${IKON.arahan}Ruangan Guru</h2><span>Panduan pelaksanaan, pentaksiran dan rekod</span></summary>
         <h3>Panduan pelaksanaan</h3>
@@ -351,30 +373,15 @@ ${m.guru.langkah.map(x => `          <li>${e(x)}</li>`).join('\n')}
         ${m.guru.nota ? `<p>${e(m.guru.nota)}</p>` : ''}
         <h3>Pentaksiran</h3>
         <p>${e(m.pentaksiran)}</p>
-        <h3>Pilih murid secara rawak</h3>
-        <div class="rawak">
-          <label for="senarai-murid">Senarai murid atau kod murid (satu baris seorang)</label>
-          <textarea id="senarai-murid" rows="4"></textarea>
-          <div class="baris-hantar"><button class="btn btn-utama" type="button" id="pilih-rawak">Pilih Murid</button><button class="btn" type="button" id="giliran-semula">Set Semula Giliran</button></div>
-          <p class="hasil-rawak" id="hasil-rawak" role="status" aria-live="polite"></p>
-        </div>
+        ${PILIH_RAWAK}
         <h3>Rubrik lisan (20 markah)</h3>
         <p class="kecil">Lima kriteria, masing-masing 0 hingga 4: 0 tiada bukti penguasaan; 1 sangat terhad; 2 sebahagian kriteria dipenuhi; 3 kebanyakan kriteria dipenuhi; 4 kriteria dipenuhi secara jelas dan konsisten. Pilih “Belum ditaksir” jika kriteria belum diperhatikan. Rubrik ini ialah cadangan, bukan rubrik rasmi DSKP.</p>
-        <form class="rekod" id="borang-rekod" data-minggu="${n}" data-bantuan="${e(m.bantuan[1])}">
-          <div class="medan"><label>Kod murid<input name="kod" required autocomplete="off"></label><label>Kelas<input name="kelas" autocomplete="off"></label><label>Tarikh<input name="tarikh" type="date"></label></div>
-          <div class="medan kriteria">${pilih}</div>
-          <label class="penuh">Bantuan yang diberikan (jika ada)<input name="bantuan" autocomplete="off"></label>
-          <label class="penuh">Catatan guru<textarea name="catatan" rows="2"></textarea></label>
-          <div class="baris-hantar"><button class="btn btn-utama" type="submit">Simpan Rekod</button><span class="status-hantar" id="status-rekod" role="status" aria-live="polite"></span></div>
-        </form>
-        <div class="jadual-rekod" id="jadual-rekod"></div>
-        <div class="baris-hantar"><button class="btn" type="button" id="muat-csv">Muat Turun Rekod (CSV)</button><button class="btn" type="button" id="padam-rekod">Padam Semua Rekod</button></div>
-        <p class="kecil">Rekod disimpan dalam pelayar peranti ini sahaja. Gunakan kod murid dan hadkan akses kepada peranti ini kepada pihak yang dibenarkan.</p>
+        ${borangRekod(n, m.bantuan[1], KRITERIA, 'markah')}
       </details>`;
 }
 
 function halamanMinggu(n) {
-  const m = MINGGU[n - 1], i = n;
+  const m = MINGGU[n - 1], i = n + 1;
   const panel = m.panel.map((p, k) => {
     const nm = w => w === 'amir' ? 'Amir' : 'Alia';
     const sisi = j => ((p.d ? p.d[j][0] : p.isi[0]) === 'amir' ? 'kiri' : 'kanan');   // Amir sentiasa di kiri, Alia di kanan
@@ -399,7 +406,7 @@ function halamanMinggu(n) {
 
   const isi = `      <div class="tajuk-misi">
         <h1 class="reben"><span>${e(m.misi)}</span></h1>
-        <span class="skrol">Minggu ${n} : ${e(HALAMAN[n].nav)}</span>
+        <span class="skrol">Minggu ${n} : ${e(HALAMAN[n + 1].nav)}</span>
       </div>
       ${bantuan(...m.bantuan)}
       <section class="kad situasi" aria-labelledby="situasi">
@@ -430,14 +437,14 @@ ${navBawah(i)}`;
 function halamanUtama() {
   const ikon5 = [['buku', 'Baca'], ['mentol', 'Fikir'], ['dialog', 'Tanya'], ['murid', 'Bincang'], ['trofi', 'Cabaran']]
     .map(([k, t]) => `          <li><span class="bulat">${IKON[k].replace('class="ikon" ', '')}</span>${t}</li>`).join('\n');
-  const kad = MINGGU.map((m, k) => `          <li><a href="minggu-${k + 1}.html"><span class="mg">Minggu ${k + 1}</span><span class="tj">${e(m.jenis)}</span><span class="ms">${e(m.misi)}</span></a></li>`).join('\n');
+  const kad = `          <li><a href="asas-perniagaan.html" class="pra"><span class="mg">Prapembelajaran</span><span class="tj">Kenali Asas Perniagaan</span><span class="ms">Cabaran dan risiko</span></a></li>\n` + MINGGU.map((m, k) => `          <li><a href="minggu-${k + 1}.html"><span class="mg">Minggu ${k + 1}</span><span class="tj">${e(m.jenis)}</span><span class="ms">${e(m.misi)}</span></a></li>`).join('\n');
   const isi = `      <section class="kad wira" aria-labelledby="tajuk-utama">
         <div>
           <h1 id="tajuk-utama">Selamat Datang ke KOBIK!</h1>
           <p class="slogan">Baca, Fikir, Tanya dan Jawab!</p>
           <p>Mari belajar mengemukakan soalan dan memberikan jawapan yang kritis serta bertatasusila melalui komik digital.</p>
           <p><strong>Objektif:</strong> Murid dapat membina soalan berdasarkan situasi, memberikan jawapan berserta alasan dan mencadangkan penyelesaian yang munasabah.</p>
-          <a class="btn btn-utama" href="minggu-1.html">Mulakan Pembelajaran →</a>
+          <a class="btn btn-utama" href="asas-perniagaan.html">Mulakan Pembelajaran →</a>
         </div>
         <img src="${versi('assets/hero.webp')}" width="900" height="700" alt="Amir dan Alia, murid sekolah menengah, memegang komik dan berbincang di meja.">
       </section>
@@ -447,6 +454,7 @@ ${ikon5}
       <section class="kad" aria-labelledby="panduan" style="margin-top:24px">
         <h2 id="panduan">${IKON.arahan}Panduan murid</h2>
         <ol class="langkah">
+          <li>Mulakan dengan halaman Kenali Asas Perniagaan.</li>
           <li>Pilih minggu pembelajaran.</li>
           <li>Baca dan perhatikan komik.</li>
           <li>Bincang secara berpasangan.</li>
@@ -466,12 +474,209 @@ ${kad}
         </ul>
       </section>
       <div class="mula">
-        <a class="btn btn-utama" href="minggu-1.html">Mulakan Pembelajaran →</a>
+        <a class="btn btn-utama" href="asas-perniagaan.html">Mulakan Pembelajaran →</a>
         <p>Guru membimbing dan menilai setiap sesi secara lisan. Jawapan disimpan dalam peranti ini sahaja.</p>
       </div>`;
   return rangka(0, 'Selamat Datang', isi);
 }
 
+
+/* ---------- Halaman prapembelajaran: Kenali Asas Perniagaan ---------- */
+const G = '#2a2340';
+const svgK = isi => `<svg class="ikon-konsep" viewBox="0 0 64 64" aria-hidden="true">${isi}</svg>`;
+const KONSEP = [
+  ['Modal', 'Wang atau sumber yang digunakan untuk memulakan perniagaan.', 'Amir mempunyai RM50 untuk memulakan jualan.',
+    svgK(`<rect x="8" y="18" width="48" height="30" rx="4" fill="#9be08c" stroke="${G}" stroke-width="3"/><circle cx="32" cy="33" r="8" fill="#fff" stroke="${G}" stroke-width="3"/><text x="32" y="37" font-size="10" font-weight="900" text-anchor="middle" fill="${G}" font-family="Arial">50</text><path d="M14 24h6M44 42h6" stroke="${G}" stroke-width="3" stroke-linecap="round"/>`)],
+  ['Kos', 'Perbelanjaan untuk menjalankan perniagaan.', 'RM35 dibelanjakan untuk bahan minuman dan cawan.',
+    svgK(`<path d="M16 6h32v52l-5-4-5 4-6-4-6 4-5-4-5 4Z" fill="#fff" stroke="${G}" stroke-width="3" stroke-linejoin="round"/><path d="M22 18h20M22 26h20M22 34h12" stroke="${G}" stroke-width="3" stroke-linecap="round"/><text x="40" y="47" font-size="12" font-weight="900" text-anchor="middle" fill="#d8394a" font-family="Arial">−35</text>`)],
+  ['Keuntungan', 'Lebihan hasil jualan selepas semua kos ditolak.', 'Hasil jualan RM60, kos RM35; keuntungan RM25.',
+    svgK(`<ellipse cx="22" cy="50" rx="13" ry="5" fill="#ffd23f" stroke="${G}" stroke-width="3"/><ellipse cx="22" cy="43" rx="13" ry="5" fill="#ffd23f" stroke="${G}" stroke-width="3"/><ellipse cx="22" cy="36" rx="13" ry="5" fill="#ffd23f" stroke="${G}" stroke-width="3"/><path d="M42 50V18M34 26l8-9 8 9" fill="none" stroke="#1f7a4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`)],
+  ['Kerugian', 'Jumlah kos yang melebihi hasil jualan.', 'Kos RM35, hasil jualan RM20; kerugian RM15.',
+    svgK(`<ellipse cx="22" cy="50" rx="13" ry="5" fill="#ffd23f" stroke="${G}" stroke-width="3"/><path d="M42 14v32M34 38l8 9 8-9" fill="none" stroke="#d8394a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 20h20" stroke="${G}" stroke-width="3" stroke-linecap="round"/>`)],
+  ['Permintaan', 'Keinginan dan kemampuan pelanggan untuk membeli sesuatu produk.', 'Ramai murid ingin dan mampu membeli air buah.',
+    svgK(`<circle cx="18" cy="22" r="7" fill="#8fd3ff" stroke="${G}" stroke-width="3"/><path d="M6 50c0-9 5-14 12-14s12 5 12 14Z" fill="#3a6fd8" stroke="${G}" stroke-width="3"/><path d="M38 30h18l-3 24H41Z" fill="#ffb3a0" stroke="${G}" stroke-width="3" stroke-linejoin="round"/><path d="M47 30l3-12" stroke="${G}" stroke-width="3" stroke-linecap="round"/><path d="M30 14c2-4 7-4 8 0 1-4 6-4 8 0 1 4-8 9-8 9s-9-5-8-9Z" fill="#e8434e" stroke="${G}" stroke-width="2"/>`)],
+  ['Kelebihan', 'Kekuatan atau keistimewaan yang memberikan manfaat kepada perniagaan.', 'Gerai terletak berhampiran pintu masuk.',
+    svgK(`<path d="M32 6l7 15 16 2-12 11 3 16-14-8-14 8 3-16L9 23l16-2Z" fill="#ffd23f" stroke="${G}" stroke-width="3" stroke-linejoin="round"/><path d="M10 58h44" stroke="${G}" stroke-width="3" stroke-linecap="round"/>`)],
+  ['Cabaran', 'Kesukaran atau halangan yang perlu dihadapi untuk mencapai matlamat.', 'Banyak gerai menjual minuman yang sama.',
+    svgK(`<path d="M4 56 24 20l10 16 8-10 18 30Z" fill="#9ec5ea" stroke="${G}" stroke-width="3" stroke-linejoin="round"/><path d="M24 20l5 8-5-2-4 4Z" fill="#fff" stroke="${G}" stroke-width="2"/><path d="M42 26V8l10 4-10 4" fill="#e8434e" stroke="${G}" stroke-width="2.5" stroke-linejoin="round"/>`)],
+  ['Risiko', 'Kemungkinan berlakunya sesuatu perkara yang boleh mendatangkan kesan buruk.', 'Minuman mungkin tidak habis dijual.',
+    svgK(`<path d="M32 6 60 56H4Z" fill="#ffb466" stroke="${G}" stroke-width="3.5" stroke-linejoin="round"/><path d="M32 24v16" stroke="${G}" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="48" r="3.2" fill="${G}"/>`)],
+  ['Strategi', 'Perancangan dan tindakan untuk mencapai matlamat.', 'Mengambil tempahan awal mengikut permintaan.',
+    svgK(`<circle cx="30" cy="34" r="22" fill="#fff" stroke="${G}" stroke-width="3"/><circle cx="30" cy="34" r="14" fill="#ff8f9c" stroke="${G}" stroke-width="3"/><circle cx="30" cy="34" r="6" fill="#fff" stroke="${G}" stroke-width="3"/><path d="M30 34 54 10M46 10h8v8" fill="none" stroke="${G}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`)],
+];
+const SITUASI = [
+  ['Perniagaan kek', 'assets/m3-p2.webp', 'Murid menerima banyak tempahan kek, tetapi jam menunjukkan masa semakin suntuk.', 'Masa penyediaan terhad.', 'Tempahan mungkin tidak siap.'],
+  ['Pertandingan sukan', 'assets/m4-p2.webp', 'Padang sekolah basah dan berlopak kerana hujan turun menjelang pertandingan.', 'Cuaca tidak menentu.', 'Pertandingan mungkin dibatalkan.'],
+  ['Lawatan sekolah', 'assets/m5-p2.webp', 'Murid membandingkan bajet kelas dengan kos bas dan makanan untuk lawatan.', 'Kekangan kewangan.', 'Lawatan mungkin tidak dapat dilaksanakan.'],
+  ['Pembelajaran', 'assets/m1-p4.webp', 'Seorang murid sukar memahami pelajaran menjelang peperiksaan.', 'Kesukaran memahami pelajaran.', 'Murid mungkin memperoleh keputusan yang kurang memuaskan.'],
+];
+const KUIZ_ASAS = [
+  ...[['Harga bahan mentah telah meningkat.', 'Cabaran'], ['Peniaga mungkin mengalami kerugian.', 'Risiko'], ['Terdapat banyak gerai yang menjual produk yang sama.', 'Cabaran'],
+    ['Pelanggan mungkin membatalkan tempahan.', 'Risiko'], ['Masa untuk menyiapkan tempahan sangat terhad.', 'Cabaran'], ['Tempahan mungkin tidak dapat disiapkan pada waktunya.', 'Risiko']]
+    .map(([s, b], j) => ({ jenis: 'pilihan', label: `Aktiviti A: Cabaran atau Risiko? (${j + 1}/6)`, arahan: 'Pilih sama ada pernyataan ini merupakan cabaran atau risiko. Berikan alasan apabila diminta oleh guru.', s, pilihan: ['Cabaran', 'Risiko'], betul: b, skema: b + '.' })),
+  { jenis: 'padanan', rawak: true, label: 'Aktiviti B: Padankan cabaran dengan risiko', arahan: 'Padankan setiap cabaran dengan risiko yang paling berkaitan.', s: 'Pilih risiko bagi setiap cabaran.',
+    item: ['1. Persaingan gerai', '2. Masa penyediaan terhad', '3. Harga bahan meningkat'],
+    kategori: ['Tempahan tidak dapat disiapkan.', 'Keuntungan mungkin berkurang akibat peningkatan kos.', 'Produk mungkin tidak habis dijual.'],
+    betul: ['Produk mungkin tidak habis dijual.', 'Tempahan tidak dapat disiapkan.', 'Keuntungan mungkin berkurang akibat peningkatan kos.'],
+    skema: 'Persaingan gerai: produk mungkin tidak habis dijual. Masa penyediaan terhad: tempahan tidak dapat disiapkan. Harga bahan meningkat: keuntungan mungkin berkurang akibat peningkatan kos.' },
+  { jenis: 'pilihan', label: 'Aktiviti C: Pilihan jawapan berserta alasan', s: 'Mengapakah persaingan daripada gerai lain dikategorikan sebagai cabaran?',
+    pilihan: ['A. Kerana persaingan ialah kesukaran yang perlu dihadapi.', 'B. Kerana semua peniaga pasti mengalami kerugian.', 'C. Kerana semua minuman pasti tidak habis dijual.'],
+    betul: 'A. Kerana persaingan ialah kesukaran yang perlu dihadapi.', alasan: 'Alasan saya', skema: 'A. Persaingan menyukarkan usaha menarik pelanggan, tetapi kerugian belum tentu berlaku.' },
+];
+const SOAL_SANDWIC = [
+  ['Apakah cabaran yang dihadapi?', 'Masa penyediaan terhad atau persaingan daripada gerai lain.'],
+  ['Apakah risiko yang mungkin berlaku?', 'Sandwic mungkin tidak habis dijual atau tempahan tidak dapat disiapkan.'],
+  ['Apakah tindakan yang sesuai?', 'Mengambil tempahan awal atau membahagikan tugas.'],
+  ['Mengapakah tindakan tersebut sesuai?', 'Tempahan awal membantu menentukan kuantiti; pembahagian tugas membantu mengurus masa.'],
+];
+
+function halamanAsas() {
+  const nav = (akhir) => `      <nav class="nav-asas" aria-label="Navigasi halaman Asas Perniagaan">
+        <a class="btn btn-biru" href="index.html">${IKON.rumah.replace('class="ikon"', 'width="24" height="24"')}Utama</a>
+        <a class="btn" href="#guru" data-buka-guru>Panduan Guru</a>
+        ${akhir ? '<a class="btn" href="#nota">Ulang Kaji Nota</a>' : ''}
+        <a class="btn btn-utama kanan" href="minggu-1.html">Teruskan ke Minggu 1${akhir ? ': Baca dan Fahami' : ''} →</a>
+      </nav>`;
+  const kad = KONSEP.map(([t, m, c, ikon]) => `          <li class="kad-konsep" data-baca="${e(`${t}. Maksud: ${m} Contoh: ${c}`)}" data-label="Dengar nota ${e(t)}">
+            <div class="kepala-konsep">${ikon}<h3>${e(t)}</h3></div>
+            <p><strong>Maksud:</strong> ${e(m)}</p>
+            <p class="contoh-konsep"><strong>Contoh:</strong> ${e(c)}</p>
+          </li>`).join('\n');
+  const situasi = SITUASI.map(([t, g, d, c, r], j) => `          <li class="kad-situasi">
+            <img src="${versi(g)}" width="800" height="600" alt="${e(d)}" loading="lazy">
+            <div>
+              <h4>${e(t)}</h4>
+              <p>${e(d)}</p>
+              <div class="baris-buka">
+                <details class="buka-jawapan cabaran"><summary>Paparkan Cabaran</summary><p><strong>Cabaran:</strong> ${e(c)}</p></details>
+                <details class="buka-jawapan risiko"><summary>Paparkan Risiko</summary><p><strong>Risiko:</strong> ${e(r)}</p></details>
+              </div>
+            </div>
+          </li>`).join('\n');
+  const sandwic = SOAL_SANDWIC.map(([q, j], k) => `          <li><div><p class="tanya"><strong>${e(q)}</strong></p>
+            <div class="ruang"><label for="asas-s${k + 1}" class="sr">Idea saya bagi soalan ${k + 1}</label><textarea id="asas-s${k + 1}" rows="2" placeholder="Catat idea anda." data-simpan="asas-s${k + 1}" data-kumpulan="asas"></textarea></div>
+            ${contohJawapan(j)}</div></li>`).join('\n');
+  const isi = `      <div class="asas">
+      <section class="asas-wira" aria-labelledby="tajuk-asas">
+        <div>
+          <p class="label-pra">Prapembelajaran sebelum Minggu 1</p>
+          <h1 id="tajuk-asas">Kenali Asas Perniagaan</h1>
+          <p>Sebelum memulakan misi, mari kita kenali perkara yang perlu dipertimbangkan dalam sesuatu perniagaan.</p>
+          <a class="btn btn-utama" href="#nota">Terokai Nota ↓</a>
+        </div>
+        <img src="${versi('assets/m1-p1.webp')}" width="800" height="600" alt="Amir dan Alia di gerai minuman sekolah dengan modal RM50.">
+      </section>
+${nav(false)}
+
+      <section class="asas-bahagian" id="nota" aria-labelledby="tajuk-nota" tabindex="-1">
+        <h2 id="tajuk-nota">Nota asas perniagaan</h2>
+        <p>Baca maksud dan contoh bagi setiap konsep. Tekan butang audio untuk mendengar.</p>
+        <ul class="grid-konsep">
+${kad}
+        </ul>
+        <div class="soalan-guru">
+          <h3>Soalan pengenalan guru</h3>
+          <ul>
+            <li data-baca="">Apakah perbezaan antara modal dengan kos?</li>
+            <li data-baca="">Adakah semua wang yang diterima daripada jualan merupakan keuntungan?</li>
+          </ul>
+          <p class="kecil">Jawab secara lisan sebelum meneruskan bahagian fokus.</p>
+        </div>
+      </section>
+
+      <section class="asas-bahagian" id="fokus" aria-labelledby="tajuk-fokus">
+        <h2 id="tajuk-fokus">Fokus utama: Cabaran dan risiko</h2>
+        <p>Baca perbandingan berikut. Perhatikan perkara yang menyukarkan seseorang mencapai matlamat dan kemungkinan perkara buruk yang boleh berlaku.</p>
+        <div class="banding">
+          <article class="kad-banding cabaran" data-baca="Cabaran. Apakah kesukaran atau halangan yang perlu dihadapi? Contoh: Persaingan daripada gerai lain. Cara menghadapinya: meningkatkan mutu produk atau menggunakan strategi jualan." data-label="Dengar penerangan cabaran">
+            <h3>Cabaran</h3>
+            <p class="panduan">Apakah kesukaran atau halangan yang perlu dihadapi?</p>
+            <p><strong>Contoh:</strong> Persaingan daripada gerai lain.</p>
+            <p><strong>Cara menghadapinya:</strong> meningkatkan mutu produk atau menggunakan strategi jualan.</p>
+          </article>
+          <article class="kad-banding risiko" data-baca="Risiko. Apakah perkara buruk yang mungkin berlaku? Contoh: Minuman mungkin tidak habis dijual. Cara mengurangkannya: mengambil tempahan awal supaya kuantiti sesuai dengan permintaan." data-label="Dengar penerangan risiko">
+            <h3>Risiko</h3>
+            <p class="panduan">Apakah perkara buruk yang mungkin berlaku?</p>
+            <p><strong>Contoh:</strong> Minuman mungkin tidak habis dijual.</p>
+            <p><strong>Cara mengurangkannya:</strong> mengambil tempahan awal supaya kuantiti sesuai dengan permintaan.</p>
+          </article>
+        </div>
+        <p class="peringatan"><strong>Peringatan:</strong> Cabaran boleh berlaku sekarang atau dijangka berlaku. Risiko merujuk kepada kemungkinan kesan buruk, bukan semata-mata sesuatu perkara yang belum berlaku. Fahami keseluruhan maksud ayat dan jangan hanya bergantung pada perkataan “mungkin”.</p>
+        <h3>Hubungan antara cabaran, risiko dan tindakan</h3>
+        <ol class="rantai" aria-label="Cabaran boleh menimbulkan risiko; tindakan yang sesuai boleh mengurangkan risiko">
+          <li class="cabaran"><b>Cabaran</b>Persaingan daripada gerai lain</li>
+          <li class="anak-panah" aria-hidden="true"><span>boleh menimbulkan</span></li>
+          <li class="risiko"><b>Risiko</b>Minuman mungkin tidak habis dijual sehingga menyebabkan kerugian</li>
+          <li class="anak-panah balik" aria-hidden="true"><span>dikurangkan oleh</span></li>
+          <li class="tindakan"><b>Tindakan</b>Mengambil tempahan awal untuk mengurangkan lebihan minuman</li>
+        </ol>
+        <h3>Situasi bergambar untuk perbincangan</h3>
+        <p>Kenal pasti cabaran dan risiko secara lisan dahulu. Kemudian, guru membuka setiap jawapan.</p>
+        <ul class="grid-situasi">
+${situasi}
+        </ul>
+      </section>
+
+      <section class="asas-bahagian" id="latihan" aria-labelledby="tajuk-latihan">
+        <h2 id="tajuk-latihan">Latihan: Cabaran atau risiko?</h2>
+        <p>Jawab satu soalan pada satu masa. Hantar jawapan sebelum guru membuka jawapan contoh.</p>
+        <div class="kuiz-kotak" data-sumber="data-kuiz-asas" data-kunci="asas-kuiz" data-teks-mula="Paparkan Soalan" data-teks-tutup="Soalan latihan disembunyikan. Guru akan memaparkan soalan apabila murid sudah bersedia." data-teks-semula="Cuba Semula"><p>Latihan memerlukan JavaScript.</p></div>
+        <script type="application/json" id="data-kuiz-asas">${JSON.stringify(KUIZ_ASAS).replace(/</g, '\\u003c')}</script>
+        ${NOTA_SIMPAN}
+      </section>
+
+      <section class="asas-bahagian" id="soal-jawab" aria-labelledby="tajuk-sj">
+        <h2 id="tajuk-sj">Berfikir kritis: Gerai makanan sekolah</h2>
+        <div class="kad-situasi-baru"><p data-baca="" class="teks-situasi">Amir dan Alia ingin menjual sandwic di sekolah. Mereka mempunyai masa yang terhad untuk menyediakan makanan dan terdapat beberapa gerai yang menawarkan makanan yang hampir sama.</p></div>
+        <p>Teliti situasi tersebut. Catat idea anda dalam ruang jawapan. Kemudian, bergilir-gilir mengemukakan soalan dan memberikan jawapan secara lisan bersama pasangan. Berikan alasan yang munasabah dan gunakan bahasa yang santun.</p>
+        <ol class="soalan">
+${sandwic}
+        </ol>
+        ${NOTA_SIMPAN}
+      </section>
+
+      <section class="asas-bahagian rumusan" aria-labelledby="tajuk-rumusan">
+        <h2 id="tajuk-rumusan">Rumusan</h2>
+        <p data-baca="">Cabaran ialah kesukaran yang perlu dihadapi. Risiko ialah kemungkinan berlakunya perkara buruk. Dengan mengenal pasti cabaran dan risiko, kita boleh merancang tindakan yang sesuai.</p>
+        <h3>Soalan refleksi lisan</h3>
+        <ul>
+          <li>Bagaimanakah anda membezakan cabaran dengan risiko?</li>
+          <li>Mengapakah kita perlu mempertimbangkan risiko sebelum melaksanakan sesuatu projek?</li>
+        </ul>
+      </section>
+
+      <details class="kad ruang-guru" id="guru">
+        <summary><h2>${IKON.arahan}Panduan Guru</h2><span>Urutan pelaksanaan, kawalan paparan dan pentaksiran</span></summary>
+        <h3>Cadangan urutan pelaksanaan (20 minit)</h3>
+        <div class="gulung"><table class="jadual-masa">
+          <thead><tr><th scope="col">Masa</th><th scope="col">Tindakan guru dan murid</th></tr></thead>
+          <tbody>
+            <tr><td>5 minit</td><td>Guru menerangkan nota asas. Murid membaca atau mendengar penerangan.</td></tr>
+            <tr><td>4 minit</td><td>Guru membincangkan perbezaan melalui situasi bergambar. Murid menjawab secara spontan.</td></tr>
+            <tr><td>5 minit</td><td>Murid melaksanakan kuiz. Guru tidak membuka skema sebelum respons diberikan.</td></tr>
+            <tr><td>4 minit</td><td>Murid bersoal jawab tentang situasi baharu dan memberikan alasan.</td></tr>
+            <tr><td>2 minit</td><td>Guru membuat rumusan dan membuka Minggu 1.</td></tr>
+          </tbody>
+        </table></div>
+        <h3>Kawalan paparan</h3>
+        <ul>
+          <li>Soalan latihan dan skema disembunyikan secara lalai. Butang “Paparkan Soalan” membuka soalan; jawapan kekal tersembunyi.</li>
+          <li>“Hantar Jawapan” merekodkan respons sebelum semakan. Dalam mod kelas, guru boleh membuka skema selepas murid menjawab secara lisan atau dalam buku latihan.</li>
+          <li>“Paparkan Jawapan Contoh” hanya membuka skema apabila guru memilihnya. “Cuba Semula” meminta pengesahan sebelum memadam respons.</li>
+          <li>Kuiz objektif diberi markah selepas jawapan dibuka. Respons terbuka disemak oleh guru; terima jawapan alternatif yang mempunyai hubungan munasabah dengan situasi.</li>
+          <li>Laman ini tidak mempunyai kawalan jauh atau penyegerakan antara peranti. Gunakan mod paparan kelas melalui projektor.</li>
+        </ul>
+        ${PILIH_RAWAK}
+        <h3>Pentaksiran formatif</h3>
+        <p class="kecil">Tandakan “Menguasai”, “Memerlukan bimbingan” atau “Belum ditaksir” berdasarkan pemerhatian. Kuiz menyokong pentaksiran konsep, manakala aktiviti lisan menjadi bukti kemahiran mendengar dan bertutur.</p>
+        ${borangRekod('Prapembelajaran', 'Kenali Asas Perniagaan', ['Mengenal pasti konsep asas', 'Membezakan cabaran dan risiko', 'Memberikan alasan', 'Mencadangkan tindakan', 'Menggunakan bahasa santun'], 'tahap', '-asas', 'rekod-kobik-asas-perniagaan.csv')}
+      </details>
+${nav(true)}
+      </div>`;
+  return rangka(1, 'Kenali Asas Perniagaan', isi);
+}
+
 fs.writeFileSync(new URL('index.html', AKAR), halamanUtama());
+fs.writeFileSync(new URL('asas-perniagaan.html', AKAR), halamanAsas());
 for (let n = 1; n <= 5; n++) fs.writeFileSync(new URL(`minggu-${n}.html`, AKAR), halamanMinggu(n));
-console.log('Halaman siap: 6');
+console.log('Halaman siap: 7');

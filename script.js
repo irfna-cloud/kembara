@@ -39,8 +39,13 @@
       item.push({ sasaran: kotak, tuan: kotak, jenis: 'narator', label: 'Dengar penerangan panel ' + (k + 1), teks: function () { return 'Panel ' + (k + 1) + '. ' + ayat; } });
     });
   }
+  // Elemen bertanda data-baca (halaman Asas Perniagaan): dibaca oleh pencerita
+  Array.prototype.forEach.call(document.querySelectorAll('[data-baca]'), function (x) {
+    var tuan = x.querySelector('.kepala-konsep, h3') || x;
+    item.push({ ekstra: true, sasaran: x, tuan: tuan, akhir: true, jenis: 'narator', label: x.getAttribute('data-label') || 'Dengar', teks: function () { return x.getAttribute('data-baca') || teksTanpaLabel(x); } });
+  });
   // Pengenalan situasi: dibaca oleh pencerita (tidak termasuk dalam "Dengar semua")
-  Array.prototype.forEach.call(document.querySelectorAll('.teks-situasi'), function (p) {
+  Array.prototype.forEach.call(document.querySelectorAll('.teks-situasi:not([data-baca])'), function (p) {
     item.push({ ekstra: true, sasaran: p, tuan: p, akhir: true, jenis: 'narator', label: 'Dengar pengenalan situasi', teks: function () { return teksTanpaLabel(p); } });
   });
   // Soalan bincangan: Amir bertanya, Alia memberi contoh jawapan (tidak termasuk dalam "Dengar semua")
@@ -243,11 +248,24 @@
   }
 
   /* ---------- kuiz Minggu 1 ---------- */
-  var kotak = $('#kuiz'), data = $('#data-kuiz');
-  if (kotak && data) {
+  $$('.kuiz-kotak').forEach(function (kotak) {
+    var data = document.getElementById(kotak.getAttribute('data-sumber'));
+    if (!data) return;
     var Q = JSON.parse(data.textContent), KK = kotak.getAttribute('data-kunci');
-    var asas = function () { return { mula: false, i: 0, jawapan: {}, hantar: {}, asal: {}, buka: {}, pembetulan: {}, ringkasan: false }; };
+    var T = {
+      mula: kotak.getAttribute('data-teks-mula') || 'Mulakan Kuiz',
+      tutup: kotak.getAttribute('data-teks-tutup') || 'Kuiz ditutup. Guru akan membuka kuiz selepas sesi soal jawab lisan.',
+      semula: kotak.getAttribute('data-teks-semula') || 'Set Semula Kuiz'
+    };
+    var kocak = function (a) { a = a.slice(); for (var x = a.length - 1; x > 0; x--) { var y = Math.floor(Math.random() * (x + 1)), z = a[x]; a[x] = a[y]; a[y] = z; } return a; };
+    var asas = function () {
+      var susun = {};
+      Q.forEach(function (q, j) { if (q.jenis === 'padanan' && q.rawak) susun[j] = kocak(q.kategori); });   // susunan pilihan rawak, tetap bagi satu sesi
+      return { mula: false, i: 0, jawapan: {}, alasan: {}, hantar: {}, asal: {}, buka: {}, pembetulan: {}, ringkasan: false, susun: susun };
+    };
     var st = S.get(KK, null) || asas();
+    if (!st.susun) st.susun = {};
+    if (!st.alasan) st.alasan = {};
     var simpan = function () { S.set(KK, st); };
     var normal = function (s) { return String(s || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); };
     var betulkah = function (q, v) {
@@ -270,8 +288,8 @@
     var lukis = function (fokus) {
       kotak.textContent = '';
       if (!st.mula) {
-        kotak.appendChild(el('p', { text: 'Kuiz ditutup. Guru akan membuka kuiz selepas sesi soal jawab lisan.' }));
-        kotak.appendChild(el('div', { class: 'baris-hantar' }, [butang('Mulakan Kuiz', 'btn-utama', function () { st.mula = true; simpan(); lukis(true); })]));
+        kotak.appendChild(el('p', { text: T.tutup }));
+        kotak.appendChild(el('div', { class: 'baris-hantar' }, [butang(T.mula, 'btn-utama', function () { st.mula = true; simpan(); lukis(true); })]));
         kotak.appendChild(status);
         return;
       }
@@ -279,8 +297,12 @@
       var i = st.i, q = Q[i], sudah = !!st.hantar[i], v = st.jawapan[i];
       var kad = el('div', { class: 'soalan-kuiz' });
       var tajuk = el('h3', { tabindex: '-1', text: 'Soalan ' + (i + 1) + ' daripada ' + Q.length + ' · ' + q.label });
+      var dihantar = Object.keys(st.hantar).length;
+      var bar = el('progress', { max: String(Q.length), value: String(dihantar), 'aria-label': 'Kemajuan kuiz' });
+      kad.appendChild(el('div', { class: 'kemajuan' }, [bar, el('span', { text: dihantar + ' daripada ' + Q.length + ' soalan dihantar' })]));
       kad.appendChild(tajuk);
-      var nama = 'kz' + i;
+      if (q.arahan && q.jenis !== 'terbuka' && q.jenis !== 'lisan' && q.jenis !== 'isi') kad.appendChild(el('p', { class: 'bantu', text: q.arahan }));
+      var nama = KK.replace(/\W/g, '') + '-' + i;
       if (q.jenis === 'pilihan') {
         var fs = el('fieldset', { class: 'pilihan' }, [el('legend', { text: q.s })]);
         q.pilihan.forEach(function (p) {
@@ -290,13 +312,19 @@
           fs.appendChild(el('label', null, [r, ' ' + p]));
         });
         kad.appendChild(fs);
+        if (q.alasan) {
+          var aid = nama + '-alasan', at = el('textarea', { id: aid, rows: '2' });
+          at.value = st.alasan[i] || ''; at.readOnly = sudah;
+          at.addEventListener('input', function () { st.alasan[i] = at.value; simpan(); });
+          kad.appendChild(el('div', { class: 'ruang' }, [el('label', { for: aid, text: q.alasan }), at]));
+        }
       } else if (q.jenis === 'padanan') {
         kad.appendChild(el('p', { class: 'teks-soalan', text: q.s }));
         var jv = v || [];
         q.item.forEach(function (it, j) {
           var sel = el('select', { id: nama + '-' + j });
           sel.appendChild(el('option', { value: '', text: 'Pilih kategori' }));
-          q.kategori.forEach(function (c) { var o = el('option', { value: c, text: c }); if (jv[j] === c) o.selected = true; sel.appendChild(o); });
+          (st.susun[i] || q.kategori).forEach(function (c) { var o = el('option', { value: c, text: c }); if (jv[j] === c) o.selected = true; sel.appendChild(o); });
           sel.disabled = sudah;
           sel.addEventListener('change', function () { var a = (st.jawapan[i] || []).slice(); a[j] = sel.value; st.jawapan[i] = a; simpan(); });
           kad.appendChild(el('div', { class: 'padan' }, [el('label', { for: nama + '-' + j, text: it }), sel]));
@@ -348,8 +376,8 @@
     };
     var kawalan = function () {
       return el('div', { class: 'baris-hantar' }, [
-        butang('Set Semula Kuiz', 'kecil-btn', function () {
-          if (!window.confirm('Kosongkan semua jawapan kuiz bagi sesi ini? Tindakan ini tidak boleh dibatalkan.')) return;
+        butang(T.semula, 'kecil-btn', function () {
+          if (!window.confirm('Padam semua jawapan kuiz bagi sesi ini dan mula semula? Tindakan ini tidak boleh dibatalkan.')) return;
           st = asas(); st.mula = true; simpan(); lukis(true); lapor('Kuiz telah diset semula.');
         }),
         butang('Tutup Kuiz', 'kecil-btn', function () { st.mula = false; st.ringkasan = false; simpan(); lukis(true); })
@@ -359,17 +387,17 @@
       var kad = el('div', { class: 'soalan-kuiz' });
       var tajuk = el('h3', { tabindex: '-1', text: 'Ringkasan kuiz' });
       kad.appendChild(tajuk);
-      var ol = el('ol', { class: 'ringkasan' }), skor = 0, dinilai = 0, obj = 0;
+      var ol = el('ol', { class: 'ringkasan' }), skor = 0, dinilai = 0, obj = 0, terbuka = 0;
       Q.forEach(function (q, j) {
         var keadaan = st.hantar[j] ? 'Dihantar' : 'Belum dihantar';
         if (objektif(q)) {
           obj++;
           if (st.hantar[j] && st.buka[j]) { dinilai++; if (betulkah(q, st.asal[j])) { skor++; keadaan += ' · betul'; } else keadaan += ' · belum tepat'; }
-        } else keadaan += ' · disemak oleh guru';
+        } else { terbuka++; keadaan += ' · disemak oleh guru'; }
         ol.appendChild(el('li', null, [el('strong', { text: q.label + ': ' }), keadaan]));
       });
       kad.appendChild(ol);
-      kad.appendChild(el('p', { text: 'Markah objektif (soalan 1 hingga 4): ' + skor + '/' + obj + (dinilai < obj ? ' (' + (obj - dinilai) + ' soalan belum dibuka skemanya)' : '') + '. Soalan 5 dan 6 dinilai oleh guru. Markah kuiz ialah bukti tambahan, bukan pengganti pentaksiran lisan.' }));
+      kad.appendChild(el('p', { text: 'Markah objektif: ' + skor + '/' + obj + (dinilai < obj ? ' (' + (obj - dinilai) + ' soalan belum dibuka skemanya)' : '') + '.' + (terbuka ? ' Respons terbuka dinilai oleh guru.' : '') + ' Markah kuiz ialah bukti tambahan, bukan pengganti pentaksiran lisan.' }));
       kad.appendChild(el('div', { class: 'baris-hantar' }, [butang('← Kembali ke Soalan', '', function () { st.ringkasan = false; simpan(); lukis(true); })]));
       kotak.appendChild(kad);
       kotak.appendChild(status);
@@ -377,7 +405,7 @@
       if (fokus) tajuk.focus();
     };
     lukis(false);
-  }
+  });
 
   /* ---------- pilih murid secara rawak ---------- */
   var senarai = $('#senarai-murid'), pilihB = $('#pilih-rawak'), hasil = $('#hasil-rawak');
@@ -406,29 +434,31 @@
   /* ---------- rubrik dan rekod guru ---------- */
   var borang = $('#borang-rekod'), jadual = $('#jadual-rekod');
   if (borang && jadual) {
-    var KR = ['Kefahaman situasi', 'Pembinaan soalan', 'Kesesuaian jawapan', 'Alasan dan pengembangan idea', 'Kesantunan berbahasa'];
+    var KR = JSON.parse(borang.getAttribute('data-kriteria')), MARKAH = borang.getAttribute('data-skala') === 'markah';
+    var RK = 'rekod' + (borang.getAttribute('data-kunci-rekod') || ''), FAIL = borang.getAttribute('data-fail') || 'rekod-kobik.csv';
     var tarikh = borang.elements.tarikh;
     if (!tarikh.value) { var hari = new Date(); hari.setMinutes(hari.getMinutes() - hari.getTimezoneOffset()); tarikh.value = hari.toISOString().slice(0, 10); }   // tarikh tempatan
     var jumlah = function (r) {
+      if (!MARKAH) return '';
       var n = 0, b = 0;
       r.k.forEach(function (v) { if (v === '' || v === null) b++; else n += Number(v); });
       return n + '/' + (20 - b * 4) + (b ? ' (' + b + ' belum ditaksir)' : '');
     };
     var paparan = function () {
-      var rek = S.get('rekod', []);
+      var rek = S.get(RK, []);
       jadual.textContent = '';
       if (!rek.length) { jadual.appendChild(el('p', { class: 'kecil', text: 'Belum ada rekod.' })); return; }
       var t = el('table'), h = el('tr');
-      ['Kod', 'Kelas', 'Minggu', 'Tarikh'].concat(KR.map(function (_, j) { return 'K' + (j + 1); }), ['Jumlah', 'Bantuan', 'Catatan', '']).forEach(function (x) { h.appendChild(el('th', { scope: 'col', text: x })); });
+      ['Kod', 'Kelas', 'Minggu', 'Tarikh'].concat(KR.map(function (_, j) { return 'K' + (j + 1); }), (MARKAH ? ['Jumlah'] : []).concat(['Bantuan', 'Catatan', ''])).forEach(function (x) { h.appendChild(el('th', { scope: 'col', text: x })); });
       t.appendChild(el('thead', null, [h]));
       var tb = el('tbody');
       rek.forEach(function (r, j) {
         var tr = el('tr');
-        [r.kod, r.kelas, r.minggu, r.tarikh].concat(r.k.map(function (v) { return v === '' ? '–' : v; }), [jumlah(r), r.bantuan, r.catatan]).forEach(function (x) { tr.appendChild(el('td', { text: String(x || '') })); });
+        [r.kod, r.kelas, r.minggu, r.tarikh].concat(r.k.map(function (v) { return v === '' ? '–' : v; }), (MARKAH ? [jumlah(r)] : []).concat([r.bantuan, r.catatan])).forEach(function (x) { tr.appendChild(el('td', { text: String(x || '') })); });
         var pd = el('button', { type: 'button', class: 'kecil-btn', 'aria-label': 'Padam rekod ' + r.kod, text: 'Padam' });
         pd.addEventListener('click', function () {
           if (!window.confirm('Padam rekod ' + r.kod + '? Tindakan ini tidak boleh dibatalkan.')) return;
-          var a = S.get('rekod', []); a.splice(j, 1); S.set('rekod', a); paparan();
+          var a = S.get(RK, []); a.splice(j, 1); S.set(RK, a); paparan();
         });
         tr.appendChild(el('td', null, [pd]));
         tb.appendChild(tr);
@@ -442,33 +472,40 @@
       var r = {
         kod: f.kod.value.trim(), kelas: f.kelas.value.trim(), tarikh: f.tarikh.value,
         minggu: borang.getAttribute('data-minggu'), tahap: borang.getAttribute('data-bantuan'),
-        k: [1, 2, 3, 4, 5].map(function (n) { return f['k' + n].value; }),
+        k: KR.map(function (_, n) { return f['k' + (n + 1)].value; }),
         bantuan: f.bantuan.value.trim(), catatan: f.catatan.value.trim()
       };
       if (!r.kod) { f.kod.focus(); return; }
-      var a = S.get('rekod', []); a.push(r); S.set('rekod', a);
+      var a = S.get(RK, []); a.push(r); S.set(RK, a);
       ['kod', 'bantuan', 'catatan'].forEach(function (k) { f[k].value = ''; });
-      [1, 2, 3, 4, 5].forEach(function (n) { f['k' + n].value = ''; });
+      KR.forEach(function (_, n) { f['k' + (n + 1)].value = ''; });
       $('#status-rekod').textContent = 'Rekod ' + r.kod + ' disimpan.';
       paparan();
       f.kod.focus();
     });
     $('#muat-csv').addEventListener('click', function () {
-      var rek = S.get('rekod', []);
+      var rek = S.get(RK, []);
       if (!rek.length) { $('#status-rekod').textContent = 'Belum ada rekod untuk dimuat turun.'; return; }
       var q = function (x) { return '"' + String(x == null ? '' : x).replace(/"/g, '""') + '"'; };
-      var baris = [['Kod murid', 'Kelas', 'Minggu', 'Tahap bantuan', 'Tarikh'].concat(KR, ['Jumlah', 'Bantuan diberikan', 'Catatan']).map(q).join(',')];
-      rek.forEach(function (r) { baris.push([r.kod, r.kelas, r.minggu, r.tahap, r.tarikh].concat(r.k.map(function (v) { return v === '' ? 'Belum ditaksir' : v; }), [jumlah(r), r.bantuan, r.catatan]).map(q).join(',')); });
+      var baris = [['Kod murid', 'Kelas', 'Minggu', 'Tahap bantuan', 'Tarikh'].concat(KR, MARKAH ? ['Jumlah'] : [], ['Bantuan diberikan', 'Catatan']).map(q).join(',')];
+      rek.forEach(function (r) { baris.push([r.kod, r.kelas, r.minggu, r.tahap, r.tarikh].concat(r.k.map(function (v) { return v === '' ? 'Belum ditaksir' : v; }), MARKAH ? [jumlah(r)] : [], [r.bantuan, r.catatan]).map(q).join(',')); });
       var blob = new Blob(['﻿' + baris.join('\r\n')], { type: 'text/csv;charset=utf-8' });
-      var a = el('a', { href: URL.createObjectURL(blob), download: 'rekod-kobik.csv' });
+      var a = el('a', { href: URL.createObjectURL(blob), download: FAIL });
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
     });
     $('#padam-rekod').addEventListener('click', function () {
-      if (!S.get('rekod', []).length) return;
+      if (!S.get(RK, []).length) return;
       if (!window.confirm('Padam SEMUA rekod murid dalam peranti ini? Tindakan ini tidak boleh dibatalkan.')) return;
-      S.del('rekod'); paparan(); $('#status-rekod').textContent = 'Semua rekod dipadam.';
+      S.del(RK); paparan(); $('#status-rekod').textContent = 'Semua rekod dipadam.';
     });
     paparan();
   }
+})();
+
+// Pautan "Panduan Guru" membuka ruangan guru
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll('[data-buka-guru]'), function (a) {
+    a.addEventListener('click', function () { var d = document.getElementById('guru'); if (d) d.open = true; });
+  });
 })();
