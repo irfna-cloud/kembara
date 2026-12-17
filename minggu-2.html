@@ -41,6 +41,21 @@
         <span class="skrol">Minggu 2 : Fikir &amp; Jawab</span>
       </div>
       <p class="bantuan">Tahap bantuan: <strong>Bantuan berpandu</strong> <span class="titik" aria-hidden="true"><i class="ada"></i><i class="ada"></i><i class="ada"></i><i class="ada"></i><i></i></span></p>
+      <section class="kad situasi" aria-labelledby="situasi">
+        <h2 id="situasi"><svg class="ikon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#ffd23f" stroke="#2a2340" stroke-width="3.5"/><path d="M18 19a6 6 0 1 1 9 5c-2 1-3 2-3 5" fill="none" stroke="#2a2340" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="35" r="2.6" fill="#2a2340"/></svg>Pengenalan situasi</h2>
+        <p class="teks-situasi">Dua orang murid telah menyediakan minuman untuk dijual. Perubahan cuaca boleh menjejaskan jualan mereka. Teliti situasi dan pertimbangkan tindakan yang sesuai.</p>
+      </section>
+      <section class="kad arahan" aria-labelledby="arahan">
+        <h2 id="arahan"><svg class="ikon" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="6" width="30" height="38" rx="4" fill="#fff" stroke="#2a2340" stroke-width="3.5"/><rect x="17" y="3" width="14" height="8" rx="2" fill="#ffd23f" stroke="#2a2340" stroke-width="3"/><path d="M15 20l3 3 5-6M15 32l3 3 5-6M27 21h7M27 33h7" fill="none" stroke="#2a2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Arahan aktiviti</h2>
+        <ol class="langkah">
+          <li>Baca dan dengar dialog komik mengikut urutan.</li>
+          <li>Kenal pasti perubahan situasi yang berlaku.</li>
+          <li>Baca soalan dan gunakan kata kunci yang disediakan untuk membina jawapan lengkap.</li>
+          <li>Tulis jawapan sendiri sebelum berbincang dengan pasangan.</li>
+          <li>Bergilir-gilir mengemukakan soalan dan menjawabnya secara lisan.</li>
+          <li>Kemukakan satu soalan susulan berdasarkan jawapan pasangan.</li>
+        </ol>
+      </section>
       <section aria-labelledby="tajuk-komik">
         <h2 id="tajuk-komik" class="sr">Komik empat panel</h2>
         <p class="bar-suara"><button class="dengar-semua" type="button" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Dengar semua dialog</span></button></p>
@@ -78,23 +93,58 @@
       <section class="bincang" aria-labelledby="aktiviti">
         <h2 id="aktiviti" class="tag-bincang"><span>Soalan</span> <span>Bincangan</span><i aria-hidden="true">??</i></h2>
         <div class="bincang-isi">
-          <p>Jawab setiap soalan dengan ayat yang lengkap. Kata kunci membantu anda berfikir.</p>
+          <p>Tulis jawapan sendiri dengan ayat yang lengkap. Tekan “Lihat Petunjuk” jika anda memerlukan kata kunci.</p>
           <ol class="soalan">
-          <li><div><p class="tanya"><strong>Apakah cabaran dalam situasi ini?</strong></p><div class="cip" aria-label="Kata kunci"><span>cuaca</span><span>pelanggan</span></div><details class="contoh"><summary><span class="buka">Tunjuk contoh jawapan</span><span class="tutup">Sorok contoh jawapan</span></summary><p class="jawapan"><strong>Contoh jawapan:</strong> Cabaran dalam situasi ini ialah cuaca yang berubah sehingga pelanggan semakin kurang.</p></details></div></li>
-          <li><div><p class="tanya"><strong>Mengapakah jualan mungkin merosot?</strong></p><div class="cip" aria-label="Kata kunci"><span>permintaan</span><span>hujan</span></div><details class="contoh"><summary><span class="buka">Tunjuk contoh jawapan</span><span class="tutup">Sorok contoh jawapan</span></summary><p class="jawapan"><strong>Contoh jawapan:</strong> Jualan mungkin merosot kerana hujan menyebabkan permintaan terhadap minuman sejuk berkurang.</p></details></div></li>
-          <li><div><p class="tanya"><strong>Bagaimanakah risiko kerugian boleh dikurangkan?</strong></p><div class="cip" aria-label="Kata kunci"><span>kuantiti</span><span>tempahan</span></div><details class="contoh"><summary><span class="buka">Tunjuk contoh jawapan</span><span class="tutup">Sorok contoh jawapan</span></summary><p class="jawapan"><strong>Contoh jawapan:</strong> Risiko kerugian boleh dikurangkan dengan mengambil tempahan awal supaya kuantiti minuman yang disediakan mengikut permintaan.</p></details></div></li>
+          <li><div><p class="tanya"><strong>Apakah cabaran yang dihadapi oleh watak?</strong></p>
+            <details class="petunjuk-kunci" data-petunjuk="m2-s1"><summary>Lihat Petunjuk</summary><div class="cip" aria-label="Kata kunci"><span>cuaca</span><span>pelanggan</span></div></details>
+            <div class="ruang"><label for="m2-s1" class="sr">Jawapan saya bagi soalan 1</label><textarea id="m2-s1" rows="3" placeholder="Tulis jawapan anda dalam ayat yang lengkap." data-simpan="m2-s1" data-kumpulan="m2"></textarea></div>
+            <details class="contoh"><summary><span class="buka">Tunjuk contoh jawapan (guru)</span><span class="tutup">Sorok contoh jawapan</span></summary><p class="jawapan"><strong>Contoh jawapan:</strong> Cabaran yang dihadapi oleh watak ialah cuaca yang berubah sehingga pelanggan semakin kurang.</p></details></div></li>
+          <li><div><p class="tanya"><strong>Apakah risiko yang mungkin berlaku?</strong></p>
+            <details class="petunjuk-kunci" data-petunjuk="m2-s2"><summary>Lihat Petunjuk</summary><div class="cip" aria-label="Kata kunci"><span>jualan</span><span>lebihan</span></div></details>
+            <div class="ruang"><label for="m2-s2" class="sr">Jawapan saya bagi soalan 2</label><textarea id="m2-s2" rows="3" placeholder="Tulis jawapan anda dalam ayat yang lengkap." data-simpan="m2-s2" data-kumpulan="m2"></textarea></div>
+            <details class="contoh"><summary><span class="buka">Tunjuk contoh jawapan (guru)</span><span class="tutup">Sorok contoh jawapan</span></summary><p class="jawapan"><strong>Contoh jawapan:</strong> Risiko yang mungkin berlaku ialah jualan merosot dan banyak minuman menjadi lebihan yang tidak terjual.</p></details></div></li>
+          <li><div><p class="tanya"><strong>Apakah tindakan yang sesuai? Jelaskan alasan anda.</strong></p>
+            <details class="petunjuk-kunci" data-petunjuk="m2-s3"><summary>Lihat Petunjuk</summary><div class="cip" aria-label="Kata kunci"><span>perancangan</span><span>permintaan</span></div></details>
+            <div class="ruang"><label for="m2-s3" class="sr">Jawapan saya bagi soalan 3</label><textarea id="m2-s3" rows="3" placeholder="Tulis jawapan anda dalam ayat yang lengkap." data-simpan="m2-s3" data-kumpulan="m2"></textarea></div>
+            <details class="contoh"><summary><span class="buka">Tunjuk contoh jawapan (guru)</span><span class="tutup">Sorok contoh jawapan</span></summary><p class="jawapan"><strong>Contoh jawapan:</strong> Tindakan yang sesuai ialah membuat perancangan semula dengan menyediakan minuman mengikut permintaan pelanggan kerana cara ini dapat mengurangkan lebihan dan kerugian.</p></details></div></li>
           </ol>
-          <p class="akhir"><strong>Soalan susulan: Bina satu soalan baharu tentang situasi ini dan tanyakan kepada pasangan anda.</strong></p>
+          <div class="ruang"><label for="m2-susulan">Soalan susulan saya kepada pasangan</label><span class="bantu" id="m2-susulan-b">Bina satu soalan susulan berdasarkan jawapan pasangan.</span><textarea id="m2-susulan" rows="2" data-simpan="m2-susulan" data-kumpulan="m2" aria-describedby="m2-susulan-b"></textarea></div>
+          <div class="baris-hantar"><button class="btn btn-utama" type="button" data-hantar="m2">Hantar Jawapan</button><button class="btn" type="button" data-buka-semula="m2" hidden>Buka Semula untuk Diubah</button><span class="status-hantar" data-status="m2" role="status" aria-live="polite"></span></div>
+          <p class="nota-simpan">Jawapan disimpan dalam peranti ini sahaja dan tidak dihantar ke mana-mana.</p>
         </div>
       </section>
-      <section class="kad arahan" aria-labelledby="arahan">
-        <h2 id="arahan"><svg class="ikon" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="6" width="30" height="38" rx="4" fill="#fff" stroke="#2a2340" stroke-width="3.5"/><rect x="17" y="3" width="14" height="8" rx="2" fill="#ffd23f" stroke="#2a2340" stroke-width="3"/><path d="M15 20l3 3 5-6M15 32l3 3 5-6M27 21h7M27 33h7" fill="none" stroke="#2a2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Arahan</h2>
+      <details class="kad ruang-guru">
+        <summary><h2><svg class="ikon" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="6" width="30" height="38" rx="4" fill="#fff" stroke="#2a2340" stroke-width="3.5"/><rect x="17" y="3" width="14" height="8" rx="2" fill="#ffd23f" stroke="#2a2340" stroke-width="3"/><path d="M15 20l3 3 5-6M15 32l3 3 5-6M27 21h7M27 33h7" fill="none" stroke="#2a2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Ruangan Guru</h2><span>Panduan pelaksanaan, pentaksiran dan rekod</span></summary>
+        <h3>Panduan pelaksanaan</h3>
         <ol class="langkah">
-          <li>Baca komik dan perhatikan perubahan yang berlaku.</li>
-          <li>Gunakan kata kunci untuk membina jawapan yang lengkap.</li>
-          <li>Selepas menjawab, kemukakan satu soalan susulan kepada pasangan anda.</li>
+          <li>Berikan masa membaca (5 minit).</li>
+          <li>Minta murid menjawab secara individu (7 minit).</li>
+          <li>Minta murid bersoal jawab bersama pasangan (10 minit).</li>
+          <li>Bimbing murid membuat rumusan (5 minit).</li>
         </ol>
-      </section>
+        <p>Guru hanya menggunakan soalan rangsangan jika murid memerlukan bantuan. Contoh jawapan tidak dipaparkan kepada murid secara automatik.</p>
+        <h3>Pentaksiran</h3>
+        <p>Nilai kebolehan membina jawapan, menjelaskan sebab dan akibat serta mengemukakan soalan susulan. Rekod penggunaan petunjuk dan respons asal murid.</p>
+        <h3>Pilih murid secara rawak</h3>
+        <div class="rawak">
+          <label for="senarai-murid">Senarai murid atau kod murid (satu baris seorang)</label>
+          <textarea id="senarai-murid" rows="4"></textarea>
+          <div class="baris-hantar"><button class="btn btn-utama" type="button" id="pilih-rawak">Pilih Murid</button><button class="btn" type="button" id="giliran-semula">Set Semula Giliran</button></div>
+          <p class="hasil-rawak" id="hasil-rawak" role="status" aria-live="polite"></p>
+        </div>
+        <h3>Rubrik lisan (20 markah)</h3>
+        <p class="kecil">Lima kriteria, masing-masing 0 hingga 4: 0 tiada bukti penguasaan; 1 sangat terhad; 2 sebahagian kriteria dipenuhi; 3 kebanyakan kriteria dipenuhi; 4 kriteria dipenuhi secara jelas dan konsisten. Pilih “Belum ditaksir” jika kriteria belum diperhatikan. Rubrik ini ialah cadangan, bukan rubrik rasmi DSKP.</p>
+        <form class="rekod" id="borang-rekod" data-minggu="2" data-bantuan="Bantuan berpandu">
+          <div class="medan"><label>Kod murid<input name="kod" required autocomplete="off"></label><label>Kelas<input name="kelas" autocomplete="off"></label><label>Tarikh<input name="tarikh" type="date"></label></div>
+          <div class="medan kriteria"><label>Kefahaman situasi<select name="k1"><option value="">Belum ditaksir</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label>Pembinaan soalan<select name="k2"><option value="">Belum ditaksir</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label>Kesesuaian jawapan<select name="k3"><option value="">Belum ditaksir</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label>Alasan dan pengembangan idea<select name="k4"><option value="">Belum ditaksir</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label>Kesantunan berbahasa<select name="k5"><option value="">Belum ditaksir</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label></div>
+          <label class="penuh">Bantuan yang diberikan (jika ada)<input name="bantuan" autocomplete="off"></label>
+          <label class="penuh">Catatan guru<textarea name="catatan" rows="2"></textarea></label>
+          <div class="baris-hantar"><button class="btn btn-utama" type="submit">Simpan Rekod</button><span class="status-hantar" id="status-rekod" role="status" aria-live="polite"></span></div>
+        </form>
+        <div class="jadual-rekod" id="jadual-rekod"></div>
+        <div class="baris-hantar"><button class="btn" type="button" id="muat-csv">Muat Turun Rekod (CSV)</button><button class="btn" type="button" id="padam-rekod">Padam Semua Rekod</button></div>
+        <p class="kecil">Rekod disimpan dalam pelayar peranti ini sahaja. Gunakan kod murid dan hadkan akses kepada peranti ini kepada pihak yang dibenarkan.</p>
+      </details>
       <nav class="nav-bawah" aria-label="Navigasi halaman">
         <a class="btn btn-biru" href="index.html"><svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24 24 8l18 16" fill="none" stroke="#2a2340" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 21v20h26V21" fill="#3a6fd8" stroke="#2a2340" stroke-width="3.5" stroke-linejoin="round"/><rect x="20" y="28" width="9" height="13" fill="#fff" stroke="#2a2340" stroke-width="3"/></svg>Utama</a>
         <a class="btn" href="minggu-1.html">← Sebelumnya</a>

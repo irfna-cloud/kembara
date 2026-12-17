@@ -1,7 +1,7 @@
 // Penjana enam halaman KOBIK: node alat/bina.mjs
 // Hasil: index.html, minggu-1.html ... minggu-5.html (HTML biasa; boleh juga disunting terus).
-// PENTING: contoh jawapan hanya untuk Minggu 1 dan 2, dan disorok sehingga guru menekan "Tunjuk contoh jawapan".
-// Ini bukan kawalan keselamatan: jawapan masih ada dalam HTML halaman.
+// PENTING: contoh jawapan (Minggu 1 dan 2) dan skema kuiz Minggu 1 disorok sehingga guru membukanya.
+// Ini bukan kawalan keselamatan: skema masih ada dalam HTML halaman. Jawapan murid disimpan dalam localStorage sahaja.
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -104,94 +104,273 @@ function bantuan(n, label) {
 const MINGGU = [
   {
     misi: 'Misi Wang Besar', jenis: 'Baca dan Fahami', bantuan: [5, 'Bantuan maksimum'],
-    latar: 'Gerai minuman pada hari keusahawanan sekolah.',
+    pengenalan: 'Dua orang murid merancang jualan minuman dengan modal RM50. Mereka perlu mempertimbangkan cabaran dan risiko serta merancang tindakan yang sesuai.',
     panel: [
       { alt: 'Amir dan Alia memegang wang RM50 di hadapan gerai minuman.', d: [['amir', 'Kita ada modal RM50.'], ['alia', 'Mari rancang kos bahan dahulu.']] },
       { alt: 'Dua gerai bersebelahan menjual minuman yang sama.', d: [['amir', 'Banyak pesaing.'], ['alia', 'Persaingan ialah cabaran yang perlu kita hadapi.']] },
       { alt: 'Banyak cawan minuman masih belum terjual di atas meja gerai.', d: [['amir', 'Apakah risiko kita?'], ['alia', 'Minuman mungkin tidak habis dan kita boleh mengalami kerugian.']] },
       { alt: 'Amir dan Alia berbincang sambil melihat senarai tempahan.', d: [['amir', 'Bagaimana mengurangkan risiko?'], ['alia', 'Ambil tempahan awal supaya kuantiti mengikut permintaan.']] },
     ],
-    arahan: ['Baca komik mengikut urutan panel 1 hingga 4.', 'Perhatikan cara Amir bertanya dan cara Alia menjawab.', 'Guru menunjukkan cara bertanya dan menjawab. Kemudian, contohi bersama pasangan anda.'],
+    arahan: [
+      'Baca dialog dalam keempat-empat panel komik mengikut urutan.',
+      'Dengar audio dialog dan teliti perkara yang dibincangkan oleh watak.',
+      'Jawab soalan yang dikemukakan oleh guru secara lisan menggunakan ayat sendiri.',
+      'Setelah kuiz dibuka, pilih atau tulis jawapan berdasarkan arahan setiap soalan.',
+      'Hantar jawapan sebelum guru memaparkan jawapan contoh.',
+      'Bandingkan jawapan anda dengan jawapan contoh dan jelaskan pembetulan secara lisan.',
+    ],
     aktiviti: {
-      tajuk: 'Soal jawab bersama pasangan',
-      pengenalan: 'Bergilir-gilir bertanya dan menjawab dengan ayat yang lengkap. Selepas itu, guru boleh menunjukkan contoh jawapan untuk dibandingkan.',
+      jenis: 'lisan',
+      pengenalan: 'Guru mengemukakan soalan secara lisan. Jawab dengan ayat yang lengkap menggunakan ayat sendiri. Guru boleh menunjukkan contoh jawapan selepas murid menjawab.',
       soalan: [
         { s: 'Apakah cabaran yang dihadapi?', j: 'Cabaran yang dihadapi ialah persaingan daripada gerai lain yang menjual minuman yang sama.' },
         { s: 'Mengapakah minuman tidak habis dijual merupakan risiko?', j: 'Minuman yang tidak habis dijual merupakan risiko kerana keadaan itu boleh menyebabkan mereka mengalami kerugian.' },
         { s: 'Bagaimanakah mereka boleh mengurangkan risiko?', j: 'Mereka boleh mengurangkan risiko dengan mengambil tempahan awal supaya kuantiti minuman sesuai dengan permintaan.' },
       ],
     },
+    kuiz: true,
+    guru: {
+      langkah: [
+        'Perkenalkan konteks perniagaan (3 minit).',
+        'Bimbing murid membaca dan mendengar dialog (5 minit).',
+        'Tutup ruangan kuiz terlebih dahulu. Pilih murid secara rawak untuk menjawab soalan lisan; berikan masa berfikir (5 minit).',
+        'Buka kuiz dan minta murid menjawab secara individu atau berpasangan (8 minit).',
+        'Setelah jawapan dihantar, paparkan jawapan contoh satu demi satu. Bincangkan alasan dan terima jawapan alternatif yang munasabah (7 minit).',
+        'Minta murid bertukar peranan sebagai penanya dan penjawab (5 minit).',
+      ],
+    },
+    pentaksiran: 'Rekod kefahaman terhadap dialog, ketepatan maklumat, kejelasan jawapan lisan dan kesantunan. Markah kuiz bertulis merupakan bukti tambahan, bukan pengganti pentaksiran lisan.',
   },
   {
     misi: 'Misi Jualan Minuman', jenis: 'Fikir dan Jawab', bantuan: [4, 'Bantuan berpandu'],
-    latar: 'Gerai minuman ketika cuaca tidak menentu.',
+    pengenalan: 'Dua orang murid telah menyediakan minuman untuk dijual. Perubahan cuaca boleh menjejaskan jualan mereka. Teliti situasi dan pertimbangkan tindakan yang sesuai.',
     panel: [
       { sisi: ['kanan'], alt: 'Amir dan Alia menyediakan minuman sejuk di gerai pada hari cerah.', d: [['alia', 'Kita sudah menyediakan minuman untuk dijual.']] },
       { alt: 'Langit mendung dan hujan mula turun di gerai minuman.', d: [['amir', 'Cuaca berubah. Apakah kesannya kepada jualan?']] },
       { alt: 'Pelanggan semakin kurang dan cawan minuman masih banyak.', d: [['alia', 'Kita perlu fikir kemungkinan yang akan berlaku.']] },
       { alt: 'Amir dan Alia melihat telefon dan bekas minuman.', d: [['amir', 'Apakah tindakan yang sesuai?']] },
     ],
-    arahan: ['Baca komik dan perhatikan perubahan yang berlaku.', 'Gunakan kata kunci untuk membina jawapan yang lengkap.', 'Selepas menjawab, kemukakan satu soalan susulan kepada pasangan anda.'],
+    arahan: [
+      'Baca dan dengar dialog komik mengikut urutan.',
+      'Kenal pasti perubahan situasi yang berlaku.',
+      'Baca soalan dan gunakan kata kunci yang disediakan untuk membina jawapan lengkap.',
+      'Tulis jawapan sendiri sebelum berbincang dengan pasangan.',
+      'Bergilir-gilir mengemukakan soalan dan menjawabnya secara lisan.',
+      'Kemukakan satu soalan susulan berdasarkan jawapan pasangan.',
+    ],
     aktiviti: {
-      tajuk: 'Bina jawapan lengkap',
-      pengenalan: 'Jawab setiap soalan dengan ayat yang lengkap. Kata kunci membantu anda berfikir.',
+      jenis: 'jawab',
+      pengenalan: 'Tulis jawapan sendiri dengan ayat yang lengkap. Tekan “Lihat Petunjuk” jika anda memerlukan kata kunci.',
       soalan: [
-        { s: 'Apakah cabaran dalam situasi ini?', k: ['cuaca', 'pelanggan'], j: 'Cabaran dalam situasi ini ialah cuaca yang berubah sehingga pelanggan semakin kurang.' },
-        { s: 'Mengapakah jualan mungkin merosot?', k: ['permintaan', 'hujan'], j: 'Jualan mungkin merosot kerana hujan menyebabkan permintaan terhadap minuman sejuk berkurang.' },
-        { s: 'Bagaimanakah risiko kerugian boleh dikurangkan?', k: ['kuantiti', 'tempahan'], j: 'Risiko kerugian boleh dikurangkan dengan mengambil tempahan awal supaya kuantiti minuman yang disediakan mengikut permintaan.' },
+        { s: 'Apakah cabaran yang dihadapi oleh watak?', k: ['cuaca', 'pelanggan'], j: 'Cabaran yang dihadapi oleh watak ialah cuaca yang berubah sehingga pelanggan semakin kurang.' },
+        { s: 'Apakah risiko yang mungkin berlaku?', k: ['jualan', 'lebihan'], j: 'Risiko yang mungkin berlaku ialah jualan merosot dan banyak minuman menjadi lebihan yang tidak terjual.' },
+        { s: 'Apakah tindakan yang sesuai? Jelaskan alasan anda.', k: ['perancangan', 'permintaan'], j: 'Tindakan yang sesuai ialah membuat perancangan semula dengan menyediakan minuman mengikut permintaan pelanggan kerana cara ini dapat mengurangkan lebihan dan kerugian.' },
       ],
-      akhir: 'Soalan susulan: Bina satu soalan baharu tentang situasi ini dan tanyakan kepada pasangan anda.',
+      susulan: 'Soalan susulan saya kepada pasangan',
     },
+    guru: {
+      langkah: ['Berikan masa membaca (5 minit).', 'Minta murid menjawab secara individu (7 minit).', 'Minta murid bersoal jawab bersama pasangan (10 minit).', 'Bimbing murid membuat rumusan (5 minit).'],
+      nota: 'Guru hanya menggunakan soalan rangsangan jika murid memerlukan bantuan. Contoh jawapan tidak dipaparkan kepada murid secara automatik.',
+    },
+    pentaksiran: 'Nilai kebolehan membina jawapan, menjelaskan sebab dan akibat serta mengemukakan soalan susulan. Rekod penggunaan petunjuk dan respons asal murid.',
   },
   {
     misi: 'Misi Perniagaan Kek', jenis: 'Lengkapkan Dialog', bantuan: [3, 'Bantuan sederhana'],
-    latar: 'Tempahan kek untuk jualan sekolah.',
+    pengenalan: 'Dua orang murid menerima banyak tempahan kek, tetapi mempunyai masa yang terhad. Mereka perlu membincangkan situasi tersebut sebelum menentukan tindakan.',
     panel: [
       { alt: 'Amir dan Alia menerima senarai tempahan kek.', d: [['amir', 'Banyak tempahan diterima, tetapi masa kita terhad.']] },
-      { alt: 'Jam menunjukkan masa semakin suntuk dan bahan kek belum siap.', isi: ['alia', 'Tulis atau sebut soalan Alia.'] },
-      { alt: 'Beberapa kek masih belum siap dan pelanggan sedang menunggu.', isi: ['amir', 'Tulis atau sebut jawapan Amir berserta alasan.'] },
-      { sisi: ['kanan'], alt: 'Amir dan Alia menyusun jadual kerja pada papan.', isi: ['alia', 'Tulis atau sebut cadangan Alia.'] },
+      { alt: 'Jam menunjukkan masa semakin suntuk dan bahan kek belum siap.', isi: ['alia', 'Bina soalan untuk mengenal pasti cabaran yang dihadapi.'] },
+      { alt: 'Beberapa kek masih belum siap dan pelanggan sedang menunggu.', isi: ['amir', 'Jawab soalan pada panel sebelumnya dan jelaskan kemungkinan kesannya.'] },
+      { sisi: ['kanan'], alt: 'Amir dan Alia menyusun jadual kerja pada papan.', isi: ['alia', 'Cadangkan tindakan yang sesuai berserta alasan.'] },
     ],
-    arahan: ['Baca panel 1, kemudian lengkapkan dialog panel 2, 3 dan 4.', 'Bina soalan untuk mengetahui risiko yang mungkin berlaku.', 'Jawab soalan pasangan dengan alasan.', 'Bina soalan susulan dan cadangkan tindakan.'],
+    arahan: [
+      'Baca dialog pada panel pertama.',
+      'Perhatikan objek dan ekspresi watak pada panel berikutnya.',
+      'Lengkapkan dialog kosong mengikut arahan pada setiap panel.',
+      'Pastikan soalan dan jawapan mempunyai kesinambungan.',
+      'Baca semula dialog dan lakonkan perbualan bersama pasangan.',
+      'Tukar peranan dan kemukakan satu soalan susulan secara spontan.',
+    ],
     aktiviti: {
-      tajuk: 'Kata kunci',
-      pengenalan: 'Gunakan kata kunci ini semasa membina soalan dan jawapan.',
-      kunci: ['masa', 'tempahan'],
-      akhir: 'Jawapan boleh ditaip dalam ruang dialog atau dijawab secara lisan. Jawapan yang ditaip tidak disimpan atau dihantar ke mana-mana, dan akan hilang apabila halaman ditutup.',
+      jenis: 'dialog',
+      panel: [
+        'Panel 1: Fahami situasi yang dinyatakan dalam dialog.',
+        'Panel 2: Bina soalan untuk mengenal pasti cabaran yang dihadapi.',
+        'Panel 3: Jawab soalan pada panel sebelumnya dan jelaskan kemungkinan kesannya.',
+        'Panel 4: Cadangkan tindakan yang sesuai berserta alasan.',
+      ],
     },
+    guru: {
+      langkah: ['Peruntukkan masa untuk memahami komik (5 minit).', 'Minta murid membina dialog (10 minit).', 'Minta murid melakonkan dialog bersama pasangan (10 minit).'],
+      nota: 'Terima pelbagai dialog yang sesuai dengan situasi.',
+    },
+    pentaksiran: 'Guru menilai kesinambungan soalan dan jawapan, alasan, kejelasan pertuturan serta kesantunan.',
   },
   {
     misi: 'Misi Pertandingan Sukan', jenis: 'Tanya dan Jawab', bantuan: [2, 'Bantuan minimum'],
-    latar: 'Pasukan sekolah membuat persediaan untuk pertandingan.',
+    pengenalan: 'Pihak sekolah sedang merancang pertandingan sukan. Perhatikan perubahan keadaan dalam komik dan bincangkan perkara yang perlu dipertimbangkan.',
     panel: [
       { alt: 'Amir terkejut melihat jadual latihan yang padat, manakala Alia memikirkannya.' },
       { alt: 'Padang basah dan berlopak selepas hujan. Amir dan Alia melihat keadaan padang.' },
       { alt: 'Amir kelihatan letih dan berpeluh selepas latihan, manakala Alia memerhatikannya.' },
       { alt: 'Amir dan Alia berbincang dengan guru di tepi padang.' },
     ],
-    arahan: ['Perhatikan setiap panel dengan teliti.', 'Bina dua soalan kritis berdasarkan komik.', 'Jawab soalan pasangan dengan alasan dan cadangan.', 'Bergilir-gilir sebagai penanya dan penjawab.'],
+    arahan: [
+      'Teliti keempat-empat panel komik mengikut urutan.',
+      'Tafsirkan situasi berdasarkan objek, latar tempat dan keadaan yang ditunjukkan.',
+      'Bina sekurang-kurangnya tiga soalan berdasarkan fokus perbincangan.',
+      'Bergilir-gilir bertanya dan menjawab bersama pasangan.',
+      'Kemukakan soalan susulan dan berikan alasan bagi setiap cadangan.',
+      'Rumuskan tindakan yang dipersetujui bersama.',
+    ],
+    aktiviti: {
+      jenis: 'fokus',
+      fokus: ['Masalah yang dihadapi', 'Kemungkinan kesan', 'Tindakan yang sesuai', 'Alasan pemilihan tindakan'],
+      ruang: [['soalan', 'Soalan Saya', 'Tulis sekurang-kurangnya tiga soalan.'], ['pasangan', 'Jawapan Pasangan', 'Catat jawapan dan alasan yang diberikan oleh pasangan.'], ['rumusan', 'Rumusan Perbincangan', 'Rumuskan tindakan yang dipersetujui bersama.']],
+    },
+    guru: {
+      langkah: ['Berikan masa untuk mentafsir komik (5 minit).', 'Minta murid membina soalan (5 minit).', 'Jalankan soal jawab bersama pasangan (10 minit).', 'Bimbing murid membuat rumusan (5 minit).'],
+      nota: 'Guru tidak menyediakan contoh soalan lengkap atau jawapan. Jika perlu, guru mengingatkan murid tentang fokus perbincangan sahaja.',
+    },
+    pentaksiran: 'Nilai kebolehan membina soalan sendiri, menghubungkan jawapan dengan situasi, memberikan alasan dan mengembangkan idea melalui soalan susulan.',
   },
   {
-    misi: 'Misi Lawatan Sekolah', jenis: 'Cabaran Kendiri', bantuan: [1, 'Tanpa bantuan'],
-    latar: 'Perancangan lawatan sekolah.',
+    misi: 'Misi Lawatan Sekolah', jenis: 'Cabaran Kendiri', bantuan: [0, 'Tanpa bantuan'],
+    pengenalan: 'Sekumpulan murid sedang merancang lawatan sekolah. Teliti komik dan jalankan sesi soal jawab berdasarkan tafsiran anda sendiri.',
     panel: [
       { alt: 'Murid melihat poster lawatan bergambar bas dan senarai perbelanjaan.' },
       { alt: 'Murid membandingkan bajet dengan kos bas dan makanan.' },
       { alt: 'Dua kalendar menunjukkan jadual perjalanan bertembung dengan aktiviti sekolah.' },
       { alt: 'Murid bermesyuarat di dalam kelas untuk membuat keputusan.' },
     ],
-    arahan: ['Jalankan sesi soal jawab secara berpasangan berdasarkan situasi dalam komik.', 'Setiap murid membina sekurang-kurangnya dua soalan.', 'Jawab soalan pasangan secara kendiri.'],
+    arahan: [
+      'Perhatikan semua panel komik secara individu.',
+      'Bina sekurang-kurangnya tiga soalan berdasarkan situasi yang ditafsirkan.',
+      'Jalankan sesi soal jawab bersama pasangan secara bergilir-gilir.',
+      'Berikan jawapan yang jelas dan disokong dengan alasan.',
+      'Kemukakan soalan susulan untuk mengembangkan perbincangan.',
+      'Sampaikan rumusan perbincangan secara lisan.',
+    ],
+    aktiviti: { jenis: 'kendiri' },
+    guru: {
+      langkah: ['Berikan masa untuk persediaan individu (5 minit).', 'Jalankan sesi soal jawab (10 minit).', 'Minta murid menyampaikan rumusan (5 minit).'],
+      nota: 'Guru tidak membimbing isi jawapan semasa pentaksiran. Guru boleh menjelaskan prosedur tanpa memberikan petunjuk isi. Rekod prestasi setiap murid secara berasingan walaupun aktiviti dijalankan secara berpasangan.',
+    },
+    pentaksiran: 'Nilai keupayaan murid memindahkan kemahiran kepada situasi baharu tanpa bantuan isi. Jika guru terpaksa memberikan bantuan, catat jenis bantuan tersebut. Maklum balas diberikan selepas prestasi awal direkodkan.',
   },
 ];
 
-function bincang(tajuk, isi) {
+// Bank kuiz Minggu 1. Skema berada dalam halaman (bukan rahsia sebenar); dipaparkan hanya apabila guru membukanya.
+const KUIZ = [
+  { jenis: 'pilihan', label: 'Pilihan tunggal', s: 'Berapakah modal yang dimiliki oleh watak?', pilihan: ['A. RM20', 'B. RM30', 'C. RM50', 'D. RM100'], betul: 'C. RM50', skema: 'C. RM50.' },
+  { jenis: 'pilihan', label: 'Betul atau salah', s: 'Persaingan daripada gerai lain merupakan cabaran perniagaan.', pilihan: ['Betul', 'Salah'], betul: 'Betul', skema: 'Betul.' },
+  { jenis: 'padanan', label: 'Padanan', s: 'Padankan perkara berikut dengan kategori yang sesuai.', item: ['Persaingan gerai lain', 'Minuman mungkin tidak habis dijual', 'Mengambil tempahan awal'], kategori: ['cabaran', 'risiko', 'tindakan'], betul: ['cabaran', 'risiko', 'tindakan'], skema: 'Persaingan: cabaran; minuman tidak habis: risiko; tempahan awal: tindakan.' },
+  { jenis: 'isi', label: 'Isi tempat kosong', s: 'Watak mencadangkan supaya ______ diambil lebih awal.', betul: 'tempahan', skema: 'Tempahan.' },
+  { jenis: 'terbuka', label: 'Respons terbuka', s: 'Mengapakah minuman yang tidak habis dijual merupakan risiko?', arahan: 'Tulis satu atau dua ayat.', skema: 'Hal tersebut mungkin berlaku dan menyebabkan kerugian.' },
+  { jenis: 'lisan', label: 'Soal jawab lisan', s: 'Apakah tindakan lain yang boleh diambil untuk mengurangkan risiko kerugian? Jelaskan alasan anda.', arahan: 'Jawab secara lisan atau catat idea sebelum bertutur.', skema: 'Cadangan: sediakan minuman dalam kuantiti kecil dahulu supaya lebihan dapat dikurangkan. Terima alasan lain yang relevan.' },
+];
+
+function bincang(tajuk, isi, id = 'aktiviti') {
   const [a, ...b] = tajuk.split(' ');
-  return `      <section class="bincang" aria-labelledby="aktiviti">
-        <h2 id="aktiviti" class="tag-bincang"><span>${e(a)}</span> <span>${e(b.join(' '))}</span><i aria-hidden="true">??</i></h2>
+  return `      <section class="bincang" aria-labelledby="${id}">
+        <h2 id="${id}" class="tag-bincang"><span>${e(a)}</span> <span>${e(b.join(' '))}</span><i aria-hidden="true">??</i></h2>
         <div class="bincang-isi">
           ${isi}
         </div>
       </section>`;
+}
+
+const NOTA_SIMPAN = '<p class="nota-simpan">Jawapan disimpan dalam peranti ini sahaja dan tidak dihantar ke mana-mana.</p>';
+const butangHantar = (k, teks) => `<div class="baris-hantar"><button class="btn btn-utama" type="button" data-hantar="${k}">${teks}</button><button class="btn" type="button" data-buka-semula="${k}" hidden>Buka Semula untuk Diubah</button><span class="status-hantar" data-status="${k}" role="status" aria-live="polite"></span></div>`;
+const ruangTeks = (id, label, bantu, k, baris = 4) => `<div class="ruang"><label for="${id}">${e(label)}</label>${bantu ? `<span class="bantu" id="${id}-b">${e(bantu)}</span>` : ''}<textarea id="${id}" rows="${baris}" data-simpan="${id}" data-kumpulan="${k}"${bantu ? ` aria-describedby="${id}-b"` : ''}></textarea></div>`;
+
+function contohJawapan(j) {
+  return `<details class="contoh"><summary><span class="buka">Tunjuk contoh jawapan (guru)</span><span class="tutup">Sorok contoh jawapan</span></summary><p class="jawapan"><strong>Contoh jawapan:</strong> ${e(j)}</p></details>`;
+}
+
+function aktivitiMinggu(n, m) {
+  const a = m.aktiviti, k = `m${n}`;
+  if (a.jenis === 'lisan') {
+    const li = a.soalan.map(s => `          <li><div><p class="tanya"><strong>${e(s.s)}</strong></p>${contohJawapan(s.j)}</div></li>`).join('\n');
+    return bincang('Soalan Lisan', `<p>${e(a.pengenalan)}</p>
+          <ol class="soalan">
+${li}
+          </ol>`, 'aktiviti-lisan') + `
+      <section class="kad kuiz" aria-labelledby="tajuk-kuiz">
+        <h2 id="tajuk-kuiz">${IKON.soalan}Kuiz Minggu 1</h2>
+        <div id="kuiz" data-kunci="${k}-kuiz"><p>Kuiz memerlukan JavaScript. Guru boleh mengemukakan soalan kuiz secara lisan.</p></div>
+        <script type="application/json" id="data-kuiz">${JSON.stringify(KUIZ).replace(/</g, '\\u003c')}</script>
+        ${NOTA_SIMPAN}
+      </section>`;
+  }
+  if (a.jenis === 'jawab') {
+    const li = a.soalan.map((s, j) => {
+      const id = `${k}-s${j + 1}`;
+      return `          <li><div><p class="tanya"><strong>${e(s.s)}</strong></p>
+            <details class="petunjuk-kunci" data-petunjuk="${id}"><summary>Lihat Petunjuk</summary><div class="cip" aria-label="Kata kunci">${s.k.map(x => `<span>${e(x)}</span>`).join('')}</div></details>
+            <div class="ruang"><label for="${id}" class="sr">Jawapan saya bagi soalan ${j + 1}</label><textarea id="${id}" rows="3" placeholder="Tulis jawapan anda dalam ayat yang lengkap." data-simpan="${id}" data-kumpulan="${k}"></textarea></div>
+            ${contohJawapan(s.j)}</div></li>`;
+    }).join('\n');
+    return bincang('Soalan Bincangan', `<p>${e(a.pengenalan)}</p>
+          <ol class="soalan">
+${li}
+          </ol>
+          ${ruangTeks(`${k}-susulan`, a.susulan, 'Bina satu soalan susulan berdasarkan jawapan pasangan.', k, 2)}
+          ${butangHantar(k, 'Hantar Jawapan')}
+          ${NOTA_SIMPAN}`);
+  }
+  if (a.jenis === 'dialog') {
+    return bincang('Arahan Panel', `<ul class="arahan-panel">${a.panel.map(x => `<li>${e(x)}</li>`).join('')}</ul>
+          <p>Taip dialog dalam ruang di bawah panel 2, 3 dan 4, atau jawab secara lisan bersama pasangan.</p>
+          <div class="baris-hantar"><button class="btn" type="button" id="pratonton" aria-pressed="false">Pratonton Dialog</button></div>
+          ${butangHantar(k, 'Hantar Dialog')}
+          ${NOTA_SIMPAN}`);
+  }
+  if (a.jenis === 'fokus') {
+    return bincang('Fokus Perbincangan', `<ul class="fokus">${a.fokus.map(x => `<li>${e(x)}</li>`).join('')}</ul>
+          <p>Ruang ini untuk mencatat idea sahaja. Soal jawab tetap dijalankan secara lisan.</p>
+          ${a.ruang.map(([id, l, b]) => ruangTeks(`${k}-${id}`, l, b, k)).join('\n          ')}
+          ${butangHantar(k, 'Hantar Catatan')}
+          ${NOTA_SIMPAN}`);
+  }
+  return bincang('Tugasan Kendiri', `<p>Jalankan sesi soal jawab berdasarkan tafsiran anda sendiri.</p>
+          ${ruangTeks(`${k}-catatan`, 'Catatan saya', '', k, 7)}
+          ${butangHantar(k, 'Hantar Tugasan')}
+          ${NOTA_SIMPAN}`);
+}
+
+const KRITERIA = ['Kefahaman situasi', 'Pembinaan soalan', 'Kesesuaian jawapan', 'Alasan dan pengembangan idea', 'Kesantunan berbahasa'];
+function ruangGuru(n, m) {
+  const pilih = KRITERIA.map((c, j) => `<label>${e(c)}<select name="k${j + 1}"><option value="">Belum ditaksir</option>${[0, 1, 2, 3, 4].map(v => `<option>${v}</option>`).join('')}</select></label>`).join('');
+  return `      <details class="kad ruang-guru">
+        <summary><h2>${IKON.arahan}Ruangan Guru</h2><span>Panduan pelaksanaan, pentaksiran dan rekod</span></summary>
+        <h3>Panduan pelaksanaan</h3>
+        <ol class="langkah">
+${m.guru.langkah.map(x => `          <li>${e(x)}</li>`).join('\n')}
+        </ol>
+        ${m.guru.nota ? `<p>${e(m.guru.nota)}</p>` : ''}
+        <h3>Pentaksiran</h3>
+        <p>${e(m.pentaksiran)}</p>
+        <h3>Pilih murid secara rawak</h3>
+        <div class="rawak">
+          <label for="senarai-murid">Senarai murid atau kod murid (satu baris seorang)</label>
+          <textarea id="senarai-murid" rows="4"></textarea>
+          <div class="baris-hantar"><button class="btn btn-utama" type="button" id="pilih-rawak">Pilih Murid</button><button class="btn" type="button" id="giliran-semula">Set Semula Giliran</button></div>
+          <p class="hasil-rawak" id="hasil-rawak" role="status" aria-live="polite"></p>
+        </div>
+        <h3>Rubrik lisan (20 markah)</h3>
+        <p class="kecil">Lima kriteria, masing-masing 0 hingga 4: 0 tiada bukti penguasaan; 1 sangat terhad; 2 sebahagian kriteria dipenuhi; 3 kebanyakan kriteria dipenuhi; 4 kriteria dipenuhi secara jelas dan konsisten. Pilih “Belum ditaksir” jika kriteria belum diperhatikan. Rubrik ini ialah cadangan, bukan rubrik rasmi DSKP.</p>
+        <form class="rekod" id="borang-rekod" data-minggu="${n}" data-bantuan="${e(m.bantuan[1])}">
+          <div class="medan"><label>Kod murid<input name="kod" required autocomplete="off"></label><label>Kelas<input name="kelas" autocomplete="off"></label><label>Tarikh<input name="tarikh" type="date"></label></div>
+          <div class="medan kriteria">${pilih}</div>
+          <label class="penuh">Bantuan yang diberikan (jika ada)<input name="bantuan" autocomplete="off"></label>
+          <label class="penuh">Catatan guru<textarea name="catatan" rows="2"></textarea></label>
+          <div class="baris-hantar"><button class="btn btn-utama" type="submit">Simpan Rekod</button><span class="status-hantar" id="status-rekod" role="status" aria-live="polite"></span></div>
+        </form>
+        <div class="jadual-rekod" id="jadual-rekod"></div>
+        <div class="baris-hantar"><button class="btn" type="button" id="muat-csv">Muat Turun Rekod (CSV)</button><button class="btn" type="button" id="padam-rekod">Padam Semua Rekod</button></div>
+        <p class="kecil">Rekod disimpan dalam pelayar peranti ini sahaja. Gunakan kod murid dan hadkan akses kepada peranti ini kepada pihak yang dibenarkan.</p>
+      </details>`;
 }
 
 function halamanMinggu(n) {
@@ -206,7 +385,7 @@ function halamanMinggu(n) {
       belon = `<p class="belon kosong ${sisi(0)} ${p.isi[0]}" aria-hidden="true">?</p>`;
       bawah = `
             <div class="panel-isi">
-              <div class="dialog ${p.isi[0]}"><label for="${id}">${nm(p.isi[0])}:</label><textarea id="${id}" rows="3" placeholder="…" aria-describedby="${id}-p"></textarea><span class="petunjuk" id="${id}-p">${e(p.isi[1])}</span></div>
+              <div class="dialog ${p.isi[0]}"><label for="${id}">${nm(p.isi[0])}:</label><textarea id="${id}" rows="3" placeholder="…" aria-describedby="${id}-p" data-simpan="${id}" data-kumpulan="m${n}"></textarea><span class="petunjuk" id="${id}-p">${e(p.isi[1])}</span></div>
             </div>`;
     } else belon = `<span class="sr">Panel ini tiada dialog. Perhatikan gambar.</span>`;
     return `          <li class="panel">
@@ -218,43 +397,32 @@ function halamanMinggu(n) {
           </li>`;
   }).join('\n');
 
-  let aktiviti = '';
-  const a = m.aktiviti;
-  if (a?.soalan) {
-    const li = a.soalan.map(s => `          <li><div><p class="tanya"><strong>${e(s.s)}</strong></p>${s.k ? `<div class="cip" aria-label="Kata kunci">${s.k.map(x => `<span>${e(x)}</span>`).join('')}</div>` : ''}${s.j ? `<details class="contoh"><summary><span class="buka">Tunjuk contoh jawapan</span><span class="tutup">Sorok contoh jawapan</span></summary><p class="jawapan"><strong>Contoh jawapan:</strong> ${e(s.j)}</p></details>` : ''}</div></li>`).join('\n');
-    aktiviti = bincang('Soalan Bincangan', `<p>${e(a.pengenalan)}</p>
-          <ol class="soalan">
-${li}
-          </ol>${a.akhir ? `\n          <p class="akhir"><strong>${e(a.akhir)}</strong></p>` : ''}`);
-  } else if (a?.kunci) {
-    aktiviti = bincang('Kata Kunci', `<p>${e(a.pengenalan)}</p>
-          <div class="cip">${a.kunci.map(x => `<span>${e(x)}</span>`).join('')}</div>
-          <p class="akhir">${e(a.akhir)}</p>`);
-  } else {
-    aktiviti = bincang('Aktiviti Lisan', `<p>Bersoal jawab bersama pasangan secara kritis dan bertatasusila. Gunakan bahasa yang sopan semasa bertanya dan menjawab.</p>`);
-  }
-
   const isi = `      <div class="tajuk-misi">
         <h1 class="reben"><span>${e(m.misi)}</span></h1>
         <span class="skrol">Minggu ${n} : ${e(HALAMAN[n].nav)}</span>
       </div>
       ${bantuan(...m.bantuan)}
-      <section aria-labelledby="tajuk-komik">
-        <h2 id="tajuk-komik" class="sr">Komik empat panel</h2>
-        <p class="bar-suara">${m.panel.some(p => p.d)
-          ? `<button class="dengar-semua" type="button" hidden>${IKON.suara}<span>Dengar semua dialog</span></button>`
-          : `<button class="dengar-semua" type="button" data-latar="${e(m.latar)}" hidden>${IKON.suara}<span>Dengar penerangan komik</span></button>`}</p>
-        <ol class="komik">
-${panel}
-        </ol>
+      <section class="kad situasi" aria-labelledby="situasi">
+        <h2 id="situasi">${IKON.soalan}Pengenalan situasi</h2>
+        <p class="teks-situasi">${e(m.pengenalan)}</p>
       </section>
-${aktiviti}
       <section class="kad arahan" aria-labelledby="arahan">
-        <h2 id="arahan">${IKON.arahan}Arahan</h2>
+        <h2 id="arahan">${IKON.arahan}Arahan aktiviti</h2>
         <ol class="langkah">
 ${m.arahan.map(x => `          <li>${e(x)}</li>`).join('\n')}
         </ol>
       </section>
+      <section aria-labelledby="tajuk-komik">
+        <h2 id="tajuk-komik" class="sr">Komik empat panel</h2>
+        <p class="bar-suara">${m.panel.some(p => p.d)
+          ? `<button class="dengar-semua" type="button" hidden>${IKON.suara}<span>Dengar semua dialog</span></button>`
+          : `<button class="dengar-semua" type="button" data-latar="${e(m.pengenalan)}" hidden>${IKON.suara}<span>Dengar penerangan komik</span></button>`}</p>
+        <ol class="komik">
+${panel}
+        </ol>
+      </section>
+${aktivitiMinggu(n, m)}
+${ruangGuru(n, m)}
 ${navBawah(i)}`;
   return rangka(i, `Minggu ${n}: ${m.misi}`, isi);
 }
@@ -299,7 +467,7 @@ ${kad}
       </section>
       <div class="mula">
         <a class="btn btn-utama" href="minggu-1.html">Mulakan Pembelajaran →</a>
-        <p>Tiada markah automatik. Guru akan membimbing setiap sesi.</p>
+        <p>Guru membimbing dan menilai setiap sesi secara lisan. Jawapan disimpan dalam peranti ini sahaja.</p>
       </div>`;
   return rangka(0, 'Selamat Datang', isi);
 }
