@@ -239,8 +239,10 @@ ${li}
       </div>
       ${bantuan(...m.bantuan)}
       <section aria-labelledby="tajuk-komik">
-        <h2 id="tajuk-komik" class="sr">Komik empat panel</h2>${m.panel.some(p => p.d) ? `
-        <p class="bar-suara"><button class="dengar-semua" type="button" hidden>${IKON.suara}<span>Dengar semua dialog</span></button></p>` : ''}
+        <h2 id="tajuk-komik" class="sr">Komik empat panel</h2>
+        <p class="bar-suara">${m.panel.some(p => p.d)
+          ? `<button class="dengar-semua" type="button" hidden>${IKON.suara}<span>Dengar semua dialog</span></button>`
+          : `<button class="dengar-semua" type="button" data-latar="${e(m.latar)}" hidden>${IKON.suara}<span>Dengar penerangan komik</span></button>`}</p>
         <ol class="komik">
 ${panel}
         </ol>

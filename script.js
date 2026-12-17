@@ -18,14 +18,32 @@
   });
 })();
 
-// KOBIK: bacaan suara dialog (Web Speech API, dalam pelayar sahaja; tiada data dihantar oleh laman ini).
-// Amir: suara lelaki Bahasa Melayu (cth. Microsoft Osman). Alia: suara perempuan (cth. Microsoft Yasmin).
+// KOBIK: bacaan suara (Web Speech API, dalam pelayar sahaja; tiada data dihantar oleh laman ini).
+// Minggu 1-3: dialog watak. Amir = suara lelaki Bahasa Melayu (cth. Microsoft Osman), Alia = suara perempuan (cth. Microsoft Yasmin).
+// Minggu 4-5: panel tanpa dialog, jadi pencerita membaca situasi dan penerangan setiap panel.
 (function () {
   if (!('speechSynthesis' in window) || !window.SpeechSynthesisUtterance) return;
+  var semua = document.querySelector('.dengar-semua');
   var belon = Array.prototype.slice.call(document.querySelectorAll('.belon:not(.kosong)'));
-  if (!belon.length) return;
-  var sintesis = window.speechSynthesis, suara = [], giliran = [], aktif = null, sesi = 0, semua = document.querySelector('.dengar-semua');
+  var item = [];
+  if (belon.length) {
+    belon.forEach(function (b) {
+      var lelaki = b.classList.contains('amir');
+      item.push({ sasaran: b, tuan: b, jenis: lelaki ? 'amir' : 'alia', label: 'Dengar dialog ' + (lelaki ? 'Amir' : 'Alia'), teks: function () { return teksBelon(b); } });
+    });
+  } else {
+    Array.prototype.forEach.call(document.querySelectorAll('.komik .panel'), function (li, k) {
+      var img = li.querySelector('.panel-gambar img'), kotak = li.querySelector('.panel-gambar');
+      if (!img || !kotak) return;
+      var ayat = (img.getAttribute('alt') || '').replace(/^Panel\s*\d+\s*:\s*/i, '');
+      item.push({ sasaran: kotak, tuan: kotak, jenis: 'narator', label: 'Dengar penerangan panel ' + (k + 1), teks: function () { return 'Panel ' + (k + 1) + '. ' + ayat; } });
+    });
+  }
+  if (!item.length) return;
+
+  var sintesis = window.speechSynthesis, suara = [], giliran = [], aktif = null, sesi = 0;
   var LELAKI = /osman|ardi|male|lelaki|laki/i, PEREMPUAN = /yasmin|gadis|damayanti|female|wanita|perempuan/i;
+  var labelSemua = semua ? semua.querySelector('span').textContent : '';
 
   function muat() { suara = sintesis.getVoices(); }
   muat();
@@ -33,9 +51,7 @@
 
   function pilih(lelaki) {
     var corak = lelaki ? LELAKI : PEREMPUAN, lain = lelaki ? PEREMPUAN : LELAKI;
-    var ms = suara.filter(function (v) { return /^ms/i.test(v.lang); });
-    var id = suara.filter(function (v) { return /^id/i.test(v.lang); });
-    var calon = [ms, id];
+    var calon = [suara.filter(function (v) { return /^ms/i.test(v.lang); }), suara.filter(function (v) { return /^id/i.test(v.lang); })];
     for (var i = 0; i < calon.length; i++) {
       var c = calon[i], tepat = c.filter(function (v) { return corak.test(v.name); })[0];
       if (tepat) return { v: tepat, ubah: false };
@@ -45,54 +61,59 @@
     return { v: null, ubah: true };
   }
 
-  function teks(b) {
+  function teksBelon(b) {
     var salin = b.cloneNode(true);
     Array.prototype.forEach.call(salin.querySelectorAll('.nama, .dengar'), function (x) { x.remove(); });
     return salin.textContent.replace(/\s+/g, ' ').trim();
   }
 
-  function tanda(b, hidup) {
-    if (aktif && aktif !== b) { aktif.classList.remove('bercakap'); var x = aktif.querySelector('.dengar'); if (x) x.setAttribute('aria-pressed', 'false'); }
-    aktif = hidup ? b : null;
-    if (b) { b.classList.toggle('bercakap', hidup); var d = b.querySelector('.dengar'); if (d) d.setAttribute('aria-pressed', hidup ? 'true' : 'false'); }
+  function tanda(it, hidup) {
+    if (aktif && aktif !== it) { aktif.sasaran.classList.remove('bercakap'); aktif.butang.setAttribute('aria-pressed', 'false'); }
+    aktif = hidup ? it : null;
+    if (it) { it.sasaran.classList.toggle('bercakap', hidup); it.butang.setAttribute('aria-pressed', hidup ? 'true' : 'false'); }
   }
 
   function berhenti() {
-    giliran = []; sesi++; sintesis.cancel(); tanda(aktif, false);
-    if (semua) { semua.setAttribute('aria-pressed', 'false'); semua.querySelector('span').textContent = 'Dengar semua dialog'; }
+    giliran = []; sesi++; sintesis.cancel(); if (aktif) tanda(aktif, false);
+    if (semua) { semua.setAttribute('aria-pressed', 'false'); semua.querySelector('span').textContent = labelSemua; }
   }
 
-  function sebut(b, lepas) {
-    var lelaki = b.classList.contains('amir'), p = pilih(lelaki), u = new SpeechSynthesisUtterance(teks(b));
+  function ucap(teks, jenis, lepas) {
+    var lelaki = jenis === 'amir', p = pilih(lelaki), u = new SpeechSynthesisUtterance(teks);
     u.lang = p.v ? p.v.lang : 'ms-MY';
     if (p.v) u.voice = p.v;
-    u.rate = 0.95;
-    u.pitch = p.ubah ? (lelaki ? 0.8 : 1.25) : 1;
-    u.onend = u.onerror = function () { if (aktif === b) tanda(b, false); if (lepas) lepas(); };
-    tanda(b, true);
+    u.rate = jenis === 'narator' ? 0.9 : 0.95;
+    u.pitch = p.ubah && jenis !== 'narator' ? (lelaki ? 0.8 : 1.25) : 1;
+    u.onend = u.onerror = function () { if (lepas) lepas(); };
     sintesis.speak(u);
+  }
+
+  function sebut(it, lepas) {
+    tanda(it, true);
+    ucap(it.teks(), it.jenis, function () { if (aktif === it) tanda(it, false); if (lepas) lepas(); });
   }
 
   function seterusnya(s) {
     if (s !== sesi) return;   // bacaan sudah dihentikan
-    var b = giliran.shift();
-    if (b) sebut(b, function () { seterusnya(s); }); else berhenti();
+    var it = giliran.shift();
+    if (it) sebut(it, function () { seterusnya(s); }); else berhenti();
   }
 
-  belon.forEach(function (b) {
-    var nama = b.classList.contains('amir') ? 'Amir' : 'Alia';
+  var IKON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  item.forEach(function (it) {
     var d = document.createElement('button');
-    d.type = 'button'; d.className = 'dengar';
+    d.type = 'button'; d.className = it.jenis === 'narator' ? 'dengar dengar-panel' : 'dengar';
     d.setAttribute('aria-pressed', 'false');
-    d.setAttribute('aria-label', 'Dengar dialog ' + nama);
-    d.title = 'Dengar dialog ' + nama;
-    d.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+    d.setAttribute('aria-label', it.label);
+    d.title = it.label;
+    d.innerHTML = IKON;
     d.addEventListener('click', function () {
-      var sedang = aktif === b;
+      var sedang = aktif === it;
       berhenti();
-      if (!sedang) sebut(b);
+      if (!sedang) sebut(it);
     });
-    b.insertBefore(d, b.firstChild);
+    it.tuan.insertBefore(d, it.tuan.firstChild);
+    it.butang = d;
   });
 
   if (semua) {
@@ -101,10 +122,12 @@
     semua.addEventListener('click', function () {
       if (semua.getAttribute('aria-pressed') === 'true') { berhenti(); return; }
       berhenti();
-      giliran = belon.slice();
+      giliran = item.slice();
       semua.setAttribute('aria-pressed', 'true');
       semua.querySelector('span').textContent = 'Henti bacaan';
-      seterusnya(sesi);
+      var s = sesi, latar = semua.getAttribute('data-latar');
+      if (latar) ucap('Situasi. ' + latar, 'narator', function () { seterusnya(s); });
+      else seterusnya(s);
     });
   }
   window.addEventListener('pagehide', function () { sintesis.cancel(); });

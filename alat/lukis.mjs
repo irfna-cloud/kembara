@@ -202,7 +202,7 @@ function dada(n, sisi, o = {}) {
 }
 // Watak separuh badan (hingga pinggang): badan penuh + kepala ekspresi
 // Kedudukan mata (titik tengah x, y, jarak antara mata) dalam pecahan lebar gambar ekspresi, dan paras dagu
-const MATA = { 'amir-fikir': [.56, .497, .257, .93], 'amir-gelak': [.6, .567, .317, .93], 'amir-gembira': [.637, .463, .217, .73], 'amir-serius': [.653, .667, .267, .95], 'amir-terkejut': [.633, .547, .25, .93],
+const MATA = { 'amir-fikir': [.56, .565, .257, .998], 'amir-gelak': [.6, .632, .317, .995], 'amir-gembira': [.637, .463, .217, .73], 'amir-serius': [.653, .667, .267, .95], 'amir-terkejut': [.633, .547, .25, .93],
   'alia-fikir': [.347, .417, .24, .9], 'alia-gelak': [.317, .483, .25, .92], 'alia-gembira': [.413, .533, .3, .91], 'alia-terkejut': [.293, .447, .283, .86] };
 // Badan penuh (piksel asal): lebar, tinggi, titik tengah mata x, y, jarak antara mata
 // potong: paras (piksel asal) di atasnya kepala asal dibuang supaya kepala ekspresi tidak berlapis
@@ -213,6 +213,10 @@ const TEPI = { 'alia-fikir': .7, 'alia-gelak': .72, 'alia-gembira': .85, 'alia-t
 function separuh(siapa, eks, sisi, o = {}) {
   // Kepala ekspresi Alia tidak bercantum kemas dengan tudung badan (bentuk tudung berbeza); guna lukisan asal yang utuh
   if (siapa === 'alia') eks = 'asal';
+  // Ekspresi gembira Amir ialah lukisan yang sama dengan badan penuh: guna kepala asal supaya rambut tidak terpotong
+  if (siapa === 'amir' && eks === 'gembira') eks = 'asal';
+  // Ekspresi fikir ada tangan di dagu tetapi lengan badan penuh di dalam poket (tangan terapung): guna wajah serius
+  if (siapa === 'amir' && eks === 'fikir') eks = 'serius';
   const B = BADAN[siapa], s = o.s ?? 1.1, atas = o.atas ?? 100;
   const bw = B.w * s, bx = sisi === 'kiri' ? (o.x ?? -22) : W - bw + (o.x ?? 22);
   const idB = 'bd' + (idK++), yp = atas + B.potong * s;
@@ -223,13 +227,13 @@ function separuh(siapa, eks, sisi, o = {}) {
     const ew = (B.d * s * (o.k ?? 1.08)) / d, eh = ew * NISBAH[siapa + '-' + eks];
     const ex = bx + B.mx * s - mx * ew, ey = atas + B.my * s - my * ew;
     const dagu = (fd * ew) / eh, id = 'mk' + (idK++);
-    g += `<mask id="${id}" maskContentUnits="objectBoundingBox"><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="${Math.min(.99, dagu + .03).toFixed(3)}" stop-color="#fff"/><stop offset="${Math.min(1, dagu + .09).toFixed(3)}" stop-color="#000"/></linearGradient><rect width="1" height="1" fill="url(#${id}g)"/><linearGradient id="${id}h"><stop offset="0" stop-opacity="1"/><stop offset=".03" stop-opacity="0"/><stop offset="${TEPI[siapa + '-' + eks] ?? .9}" stop-opacity="0"/><stop offset="1" stop-opacity="1"/></linearGradient><rect width="1" height="1" fill="url(#${id}h)"/><linearGradient id="${id}a" x2="0" y2="1"><stop offset="0" stop-opacity="1"/><stop offset=".05" stop-opacity="0"/></linearGradient><rect width="1" height="1" fill="url(#${id}a)"/>${siapa === 'alia' ? `<radialGradient id="${id}r" cx=".5" cy=".46" r=".54"><stop offset=".8" stop-opacity="0"/><stop offset="1" stop-opacity="1"/></radialGradient><rect width="1" height="1" fill="url(#${id}r)"/>` : ''}</mask>`;   // Alia: pudar bujur buang bucu petak lembaran
+    g += `<mask id="${id}" maskContentUnits="objectBoundingBox"><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="${Math.min(.99, dagu + .03).toFixed(3)}" stop-color="#fff"/><stop offset="${Math.min(1, dagu + .09).toFixed(3)}" stop-color="#000"/></linearGradient><rect width="1" height="1" fill="url(#${id}g)"/><linearGradient id="${id}h"><stop offset="0" stop-opacity="1"/><stop offset=".03" stop-opacity="0"/><stop offset="${TEPI[siapa + '-' + eks] ?? .9}" stop-opacity="0"/><stop offset="1" stop-opacity="1"/></linearGradient><rect width="1" height="1" fill="url(#${id}h)"/><linearGradient id="${id}a" x2="0" y2="1"><stop offset="0" stop-opacity="1"/><stop offset=".015" stop-opacity="0"/></linearGradient><rect width="1" height="1" fill="url(#${id}a)"/>${siapa === 'alia' ? `<radialGradient id="${id}r" cx=".5" cy=".46" r=".54"><stop offset=".8" stop-opacity="0"/><stop offset="1" stop-opacity="1"/></radialGradient><rect width="1" height="1" fill="url(#${id}r)"/>` : ''}</mask>`;   // Alia: pudar bujur buang bucu petak lembaran
     g += `<image href="${data('eks-' + siapa + '-' + eks)}" x="${ex}" y="${ey}" width="${ew}" height="${eh}" mask="url(#${id})"/>`;
   }
   return g;
 }
 const amirW = (e, o) => separuh('amir', e, 'kiri', o), aliaW = (e, o) => separuh('alia', e, 'kanan', o);
-const NISBAH = { 'amir-gembira': 1, 'amir-fikir': 1.41, 'amir-gelak': 1.29, 'amir-terkejut': 1.4, 'amir-serius': 1.41, 'amir-sisi': 1.33, 'alia-gembira': 1.09, 'alia-gelak': 1.27, 'alia-fikir': .96, 'alia-terkejut': 1.16 };
+const NISBAH = { 'amir-gembira': 1, 'amir-fikir': 1.475, 'amir-gelak': 1.352, 'amir-terkejut': 1.4, 'amir-serius': 1.41, 'amir-sisi': 1.33, 'alia-gembira': 1.09, 'alia-gelak': 1.27, 'alia-fikir': .96, 'alia-terkejut': 1.16 };
 const amirD = (e, o = {}) => dada('amir-' + e, o.sisi || 'kiri', { nisbah: NISBAH['amir-' + e], ...o });
 const aliaD = (e, o = {}) => dada('alia-' + e, o.sisi || 'kanan', { nisbah: NISBAH['alia-' + e], ...o });
 const hadapanKaunter = (y = 500) => `<rect x="-10" y="${y}" width="${W + 20}" height="${H - y + 10}" fill="#d9a066" stroke="${L}" stroke-width="5"/><rect x="-10" y="${y - 16}" width="${W + 20}" height="20" fill="#c4874d" stroke="${L}" stroke-width="4"/><path d="M0 ${y + 40} L${W} ${y + 40}" stroke="#c4874d" stroke-width="4"/>`;

@@ -314,3 +314,11 @@ main {
 @container (max-width: 430px) {
   .belon .dengar { position: static; float: right; margin: -2px -4px 0 8px; width: 40px; height: 40px; box-shadow: none; }
 }
+.panel-gambar .dengar-panel {
+  position: absolute; top: 8px; right: 8px; z-index: 3; width: 40px; height: 40px; padding: 0;
+  display: grid; place-items: center; color: var(--garis); background: var(--kuning);
+  border: 3px solid var(--garis); border-radius: 50%; cursor: pointer; box-shadow: 2px 2px 0 var(--garis);
+}
+.panel-gambar .dengar-panel[aria-pressed="true"] { background: #fff; animation: denyut 0.9s ease-in-out infinite; }
+.panel-gambar.bercakap { outline: 4px solid var(--kuning); outline-offset: -4px; }
+@media (prefers-reduced-motion: reduce) { .panel-gambar .dengar-panel[aria-pressed="true"] { animation: none; } }
