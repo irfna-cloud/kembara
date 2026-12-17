@@ -277,7 +277,7 @@ main {
   body { font-size: 17px; }
   .logo-sub { display: none; }
   main { padding: 14px 12px 18px; border-radius: 16px; }
-  .komik { grid-template-columns: 1fr; }
+  .komik { grid-template-columns: 1fr 1fr; gap: 8px; }   /* 2×2 seperti desktop */
   .reben span { font-size: 26px; padding: 6px 36px 8px; }
   .wira h1 { font-size: 30px; }
   .kad { padding: 16px; }
@@ -345,3 +345,19 @@ main {
 .dengar-teks:focus-visible { outline: 3px solid var(--biru); outline-offset: 3px; }
 .tanya.bercakap, .jawapan.bercakap { background: var(--kuning-muda); border-radius: 8px; }
 @media (prefers-reduced-motion: reduce) { .dengar-teks[aria-pressed="true"] { animation: none; } }
+
+/* ---------- telefon: panel 2×2 yang sempit ---------- */
+@media (max-width: 640px) {
+  .panel { border-width: 2px; border-radius: 10px; }
+  .panel-isi { padding: 8px 6px 10px; gap: 8px; }
+  .dialog { padding: 8px 8px; border-radius: 12px; }
+  .dialog textarea { min-height: 72px; font-size: 16px; padding: 6px 8px; }
+  .dialog .petunjuk { font-size: 14px; }
+}
+@container (max-width: 260px) {
+  .belon { margin: 8px 6px 0; padding: 7px 9px; font-size: 15px; line-height: 1.25; border-width: 2px; border-radius: 12px; }
+  .belon .dengar { width: 32px; height: 32px; margin: -2px -3px 2px 6px; border-width: 2px; }
+  .panel-gambar { padding-bottom: 8px; }
+  .panel-no { width: 24px; height: 24px; font-size: 13px; left: 5px; top: 5px; }
+  .panel-gambar .dengar-panel { width: 34px; height: 34px; top: 5px; right: 5px; border-width: 2px; }
+}
