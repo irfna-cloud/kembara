@@ -255,17 +255,17 @@ P['m3-p3'] = latar('kelas') + orangLatar(360, 420, .7) + orangLatar(440, 405, .7
   meja(290, 520, 220, 100) + kek(340, 512, .45, true) + kek(400, 512, .45, false) + kek(460, 512, .45, false);
 P['m3-p4'] = latar('kelas') + kecil(papan(320, 330, 160, 120, 4, 3, .7), 400, 390, 1) + amirW('gembira') + aliaW('gelak') + meja(290, 525, 220, 90) + kertas(400, 520, 120, 80, 3, 3);
 // Minggu 4: Misi Pertandingan Sukan
-P['m4-p1'] = latar('koridor') + papan(310, 300, 180, 150, 4, 4, 1) + amirW('terkejut') + aliaW('fikir');
-P['m4-p2'] = latar('taman', { gelap: .38 }) + awan(400, 60, 1.2, '#8f98ad') + lopak(400, 560, 110) + lopak(400, 470, 70) + amirW('serius') + aliaW('fikir');
-P['m4-p3'] = latar('taman') + amirW('serius') + peluh(250, 170) + peluh(70, 200) + aliaW('fikir');
-P['m4-p4'] = latar('taman') + amirW('fikir') + aliaW('gembira') +
+P['m4-p1'] = latar('koridor') + papan(295, 250, 210, 190, 4, 4, 1) + amirW('terkejut') + aliaW('fikir');
+P['m4-p2'] = latar('taman', { gelap: .38 }) + awan(250, 60, 1.2, '#8f98ad') + awan(560, 50, 1.3, '#7f889e') + lopak(400, 585, 150) + lopak(330, 548, 60) + lopak(470, 556, 70) + amirW('serius') + aliaW('terkejut') + hujan(0, 800, 90, 600, 80, 5);
+P['m4-p3'] = latar('taman') + amirW('serius') + aliaW('fikir') + kecil(peluh(262, 170), 262, 185, 2.2) + kecil(peluh(95, 215), 95, 230, 1.8) + kecil(peluh(560, 190), 560, 205, 1.8);
+P['m4-p4'] = latar('taman') + amirW('gembira') + aliaW('gembira') +
   kecil(`<g><path d="M250 610 C250 470 300 440 400 436 C500 440 550 470 550 610 Z" fill="#7fa7d9" stroke="${L}" stroke-width="5"/><path d="M372 436 L400 470 L428 436" fill="none" stroke="${L}" stroke-width="4"/><rect x="378" y="380" width="44" height="60" fill="#e9b994" stroke="${L}" stroke-width="4"/><ellipse cx="400" cy="350" rx="62" ry="70" fill="#2b2420" stroke="${L}" stroke-width="5"/><ellipse cx="338" cy="360" rx="10" ry="16" fill="#e9b994" stroke="${L}" stroke-width="4"/><ellipse cx="462" cy="360" rx="10" ry="16" fill="#e9b994" stroke="${L}" stroke-width="4"/></g>`, 400, 610, .75);
 // Minggu 5: Misi Lawatan Sekolah
 P['m5-p1'] = latar('kelas') + kecil(`<g transform="translate(250 60)"><rect width="300" height="210" rx="10" fill="#fff8e1" stroke="${L}" stroke-width="5"/>` + bas(150, 110, .9) + `<path d="M10 150 Q150 130 290 150 L290 200 L10 200 Z" fill="#9be08c" stroke="${L}" stroke-width="4"/></g>`, 400, 60, .55).replace('translate(400 60)', 'translate(400 300)') +
   amirW('gembira') + aliaW('fikir') + kertas(418, 500, 110, 150, 3, 5, false) + syiling(360, 580) + syiling(470, 580, 3);
 P['m5-p2'] = latar('perpustakaan') + kecil(bas(340, 370, .8) + `<text x="430" y="390" font-size="70" font-family="Arial" font-weight="700" fill="#e8434e" stroke="${L}" stroke-width="3" text-anchor="middle">&gt;</text>` + syiling(480, 395, 6), 410, 380, .8) +
-  amirW('serius') + aliaW('fikir') + meja(290, 530, 220, 90) + nasi(355, 525) + nasi(450, 525);
-P['m5-p3'] = latar('kelas') + kecil(kalendar(110, 40, 260, 210, true) + kalendar(430, 40, 260, 210, true) + `<g stroke="#e8434e" stroke-width="16" stroke-linecap="round"><path d="M370 90 L430 210 M430 90 L370 210"/></g>`, 400, 145, .45).replace('translate(400 145)', 'translate(400 420)') +
+  amirW('serius') + aliaW('terkejut') + meja(290, 530, 220, 90) + nasi(355, 525) + nasi(450, 525);
+P['m5-p3'] = latar('kelas') + kecil(kalendar(110, 40, 260, 210, true) + kalendar(430, 40, 260, 210, true) + `<g stroke="#e8434e" stroke-width="16" stroke-linecap="round"><path d="M370 90 L430 210 M430 90 L370 210"/></g>`, 400, 145, .62).replace('translate(400 145)', 'translate(400 400)') +
   amirW('terkejut') + aliaW('terkejut');
 P['m5-p4'] = latar('kelas') + amirW('gembira') + aliaW('gelak') + meja(290, 525, 220, 100) + kertas(360, 520, 100, 80, -3, 3) + kertas(445, 520, 100, 80, 4, 3);
 for (const [n, b] of Object.entries(P)) fs.writeFileSync(new URL(`${n}.svg`, DIR), svg(b));
