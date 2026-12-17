@@ -39,6 +39,12 @@
       item.push({ sasaran: kotak, tuan: kotak, jenis: 'narator', label: 'Dengar penerangan panel ' + (k + 1), teks: function () { return 'Panel ' + (k + 1) + '. ' + ayat; } });
     });
   }
+  // Soalan bincangan: Amir bertanya, Alia memberi contoh jawapan (tidak termasuk dalam "Dengar semua")
+  Array.prototype.forEach.call(document.querySelectorAll('.soalan > li'), function (li, k) {
+    var tanya = li.querySelector('.tanya'), jawab = li.querySelector('.jawapan');
+    if (tanya) item.push({ ekstra: true, sasaran: tanya, tuan: tanya, akhir: true, jenis: 'amir', label: 'Dengar soalan ' + (k + 1), teks: function () { return teksTanpaLabel(tanya); } });
+    if (jawab) item.push({ ekstra: true, sasaran: jawab, tuan: jawab, akhir: true, jenis: 'alia', label: 'Dengar contoh jawapan ' + (k + 1), teks: function () { return teksTanpaLabel(jawab); } });
+  });
   if (!item.length) return;
 
   var sintesis = window.speechSynthesis, suara = [], giliran = [], aktif = null, sesi = 0;
@@ -59,6 +65,12 @@
       if (neutral) return { v: neutral, ubah: true };   // tiada suara jantina yang sesuai: ubah nada
     }
     return { v: null, ubah: true };
+  }
+
+  function teksTanpaLabel(el) {
+    var salin = el.cloneNode(true);
+    Array.prototype.forEach.call(salin.querySelectorAll('.dengar, .dengar-teks, .jawapan > strong'), function (x) { x.remove(); });
+    return salin.textContent.replace(/\s+/g, ' ').trim();
   }
 
   function teksBelon(b) {
@@ -102,7 +114,7 @@
   var IKON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
   item.forEach(function (it) {
     var d = document.createElement('button');
-    d.type = 'button'; d.className = it.jenis === 'narator' ? 'dengar dengar-panel' : 'dengar';
+    d.type = 'button'; d.className = it.ekstra ? 'dengar-teks' : it.jenis === 'narator' ? 'dengar dengar-panel' : 'dengar';
     d.setAttribute('aria-pressed', 'false');
     d.setAttribute('aria-label', it.label);
     d.title = it.label;
@@ -112,7 +124,7 @@
       berhenti();
       if (!sedang) sebut(it);
     });
-    it.tuan.insertBefore(d, it.tuan.firstChild);
+    if (it.akhir) it.tuan.appendChild(d); else it.tuan.insertBefore(d, it.tuan.firstChild);
     it.butang = d;
   });
 
@@ -122,7 +134,7 @@
     semua.addEventListener('click', function () {
       if (semua.getAttribute('aria-pressed') === 'true') { berhenti(); return; }
       berhenti();
-      giliran = item.slice();
+      giliran = item.filter(function (it) { return !it.ekstra; });
       semua.setAttribute('aria-pressed', 'true');
       semua.querySelector('span').textContent = 'Henti bacaan';
       var s = sesi, latar = semua.getAttribute('data-latar');
@@ -130,5 +142,8 @@
       else seterusnya(s);
     });
   }
+  Array.prototype.forEach.call(document.querySelectorAll('details.contoh'), function (d) {
+    d.addEventListener('toggle', function () { if (!d.open && aktif && d.contains(aktif.sasaran)) berhenti(); });
+  });
   window.addEventListener('pagehide', function () { sintesis.cancel(); });
 })();

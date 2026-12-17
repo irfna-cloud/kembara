@@ -1,6 +1,7 @@
 // Penjana enam halaman KOBIK: node alat/bina.mjs
 // Hasil: index.html, minggu-1.html ... minggu-5.html (HTML biasa; boleh juga disunting terus).
-// PENTING: skema dan contoh jawapan guru TIDAK dimasukkan di sini, kecuali Minggu 1 (bantuan maksimum).
+// PENTING: contoh jawapan hanya untuk Minggu 1 dan 2, dan disorok sehingga guru menekan "Tunjuk contoh jawapan".
+// Ini bukan kawalan keselamatan: jawapan masih ada dalam HTML halaman.
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -113,11 +114,11 @@ const MINGGU = [
     arahan: ['Baca komik mengikut urutan panel 1 hingga 4.', 'Perhatikan cara Amir bertanya dan cara Alia menjawab.', 'Guru menunjukkan cara bertanya dan menjawab. Kemudian, contohi bersama pasangan anda.'],
     aktiviti: {
       tajuk: 'Soal jawab bersama pasangan',
-      pengenalan: 'Bergilir-gilir bertanya dan menjawab. Baca contoh jawapan, kemudian sebutkan jawapan itu dengan ayat anda sendiri.',
+      pengenalan: 'Bergilir-gilir bertanya dan menjawab dengan ayat yang lengkap. Selepas itu, guru boleh menunjukkan contoh jawapan untuk dibandingkan.',
       soalan: [
-        { s: 'Apakah cabaran yang dihadapi?', j: 'Persaingan daripada gerai lain.' },
-        { s: 'Mengapakah minuman tidak habis dijual merupakan risiko?', j: 'Hal itu mungkin berlaku dan menyebabkan kerugian.' },
-        { s: 'Bagaimanakah mereka boleh mengurangkan risiko?', j: 'Mengambil tempahan awal supaya kuantiti sesuai dengan permintaan.' },
+        { s: 'Apakah cabaran yang dihadapi?', j: 'Cabaran yang dihadapi ialah persaingan daripada gerai lain yang menjual minuman yang sama.' },
+        { s: 'Mengapakah minuman tidak habis dijual merupakan risiko?', j: 'Minuman yang tidak habis dijual merupakan risiko kerana keadaan itu boleh menyebabkan mereka mengalami kerugian.' },
+        { s: 'Bagaimanakah mereka boleh mengurangkan risiko?', j: 'Mereka boleh mengurangkan risiko dengan mengambil tempahan awal supaya kuantiti minuman sesuai dengan permintaan.' },
       ],
     },
   },
@@ -135,9 +136,9 @@ const MINGGU = [
       tajuk: 'Bina jawapan lengkap',
       pengenalan: 'Jawab setiap soalan dengan ayat yang lengkap. Kata kunci membantu anda berfikir.',
       soalan: [
-        { s: 'Apakah cabaran dalam situasi ini?', k: ['cuaca', 'pelanggan'] },
-        { s: 'Mengapakah jualan mungkin merosot?', k: ['permintaan', 'hujan'] },
-        { s: 'Bagaimanakah risiko kerugian boleh dikurangkan?', k: ['kuantiti', 'tempahan'] },
+        { s: 'Apakah cabaran dalam situasi ini?', k: ['cuaca', 'pelanggan'], j: 'Cabaran dalam situasi ini ialah cuaca yang berubah sehingga pelanggan semakin kurang.' },
+        { s: 'Mengapakah jualan mungkin merosot?', k: ['permintaan', 'hujan'], j: 'Jualan mungkin merosot kerana hujan menyebabkan permintaan terhadap minuman sejuk berkurang.' },
+        { s: 'Bagaimanakah risiko kerugian boleh dikurangkan?', k: ['kuantiti', 'tempahan'], j: 'Risiko kerugian boleh dikurangkan dengan mengambil tempahan awal supaya kuantiti minuman yang disediakan mengikut permintaan.' },
       ],
       akhir: 'Soalan susulan: Bina satu soalan baharu tentang situasi ini dan tanyakan kepada pasangan anda.',
     },
@@ -220,7 +221,7 @@ function halamanMinggu(n) {
   let aktiviti = '';
   const a = m.aktiviti;
   if (a?.soalan) {
-    const li = a.soalan.map(s => `          <li><div><p><strong>${e(s.s)}</strong></p>${s.j ? `<p class="jawapan"><strong>Contoh jawapan:</strong> ${e(s.j)}</p>` : ''}${s.k ? `<div class="cip" aria-label="Kata kunci">${s.k.map(x => `<span>${e(x)}</span>`).join('')}</div>` : ''}</div></li>`).join('\n');
+    const li = a.soalan.map(s => `          <li><div><p class="tanya"><strong>${e(s.s)}</strong></p>${s.k ? `<div class="cip" aria-label="Kata kunci">${s.k.map(x => `<span>${e(x)}</span>`).join('')}</div>` : ''}${s.j ? `<details class="contoh"><summary><span class="buka">Tunjuk contoh jawapan</span><span class="tutup">Sorok contoh jawapan</span></summary><p class="jawapan"><strong>Contoh jawapan:</strong> ${e(s.j)}</p></details>` : ''}</div></li>`).join('\n');
     aktiviti = bincang('Soalan Bincangan', `<p>${e(a.pengenalan)}</p>
           <ol class="soalan">
 ${li}

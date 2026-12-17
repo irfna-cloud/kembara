@@ -322,3 +322,26 @@ main {
 .panel-gambar .dengar-panel[aria-pressed="true"] { background: #fff; animation: denyut 0.9s ease-in-out infinite; }
 .panel-gambar.bercakap { outline: 4px solid var(--kuning); outline-offset: -4px; }
 @media (prefers-reduced-motion: reduce) { .panel-gambar .dengar-panel[aria-pressed="true"] { animation: none; } }
+
+/* ---------- contoh jawapan (disorok sehingga guru tekan) ---------- */
+.contoh { margin-top: 8px; }
+.contoh > summary {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 14px; list-style: none; cursor: pointer;
+  font-weight: 800; color: var(--garis); background: #fff; border: 2px dashed var(--garis); border-radius: 999px;
+}
+.contoh > summary::-webkit-details-marker { display: none; }
+.contoh > summary::before { content: "👁"; }
+.contoh > summary:focus-visible { outline: 3px solid var(--biru); outline-offset: 3px; }
+.contoh .tutup, .contoh[open] .buka { display: none; }
+.contoh[open] .tutup { display: inline; }
+.contoh[open] > summary { border-style: solid; background: var(--kuning-muda); }
+.soalan .contoh .jawapan { margin-top: 8px; }
+/* butang suara pada soalan dan jawapan */
+.dengar-teks {
+  display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; margin-left: 8px; vertical-align: middle;
+  color: var(--garis); background: var(--kuning); border: 2px solid var(--garis); border-radius: 50%; cursor: pointer;
+}
+.dengar-teks[aria-pressed="true"] { background: #fff; animation: denyut 0.9s ease-in-out infinite; }
+.dengar-teks:focus-visible { outline: 3px solid var(--biru); outline-offset: 3px; }
+.tanya.bercakap, .jawapan.bercakap { background: var(--kuning-muda); border-radius: 8px; }
+@media (prefers-reduced-motion: reduce) { .dengar-teks[aria-pressed="true"] { animation: none; } }
