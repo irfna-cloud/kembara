@@ -37,11 +37,12 @@ a { color: var(--biru-gelap); }
 /* ---------- kepala (banner) ---------- */
 .kepala {
   background:
-    radial-gradient(ellipse 140px 90px at 2% 100%, #7cc576 60%, transparent 62%),
-    radial-gradient(ellipse 160px 100px at 99% 100%, #7cc576 60%, transparent 62%),
-    linear-gradient(180deg, #a9d6ff 0%, #d8edff 70%, #eef7ff 100%);
+    linear-gradient(180deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.30) 100%),
+    url("assets/banner.webp") center 62% / cover no-repeat,
+    #8cc8ff;
   border-bottom: 4px solid var(--garis);
 }
+.logo-sub { text-shadow: 0 0 6px #fff, 0 0 12px #fff; }
 .kepala-dalam {
   max-width: 1280px; margin: 0 auto; padding: 8px 20px 0;
   display: flex; align-items: flex-end; justify-content: center; gap: 10px 22px;
