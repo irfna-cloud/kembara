@@ -9,6 +9,7 @@ const versi = f => f + '?v=' + createHash('md5').update(readFileSync(new URL('..
 const AKAR = new URL('../', import.meta.url);
 
 const IKON = {
+  suara: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   rumah: '<svg class="ikon" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24 24 8l18 16" fill="none" stroke="#2a2340" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 21v20h26V21" fill="#3a6fd8" stroke="#2a2340" stroke-width="3.5" stroke-linejoin="round"/><rect x="20" y="28" width="9" height="13" fill="#fff" stroke="#2a2340" stroke-width="3"/></svg>',
   buku: '<svg class="ikon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 12C18 8 10 8 5 10v28c5-2 13-2 19 2 6-4 14-4 19-2V10c-5-2-13-2-19 2Z" fill="#8fd3ff" stroke="#2a2340" stroke-width="3.5" stroke-linejoin="round"/><path d="M24 12v28" stroke="#2a2340" stroke-width="3.5"/><path d="M10 17h9M10 23h9M29 17h9M29 23h9" stroke="#2a2340" stroke-width="2.5" stroke-linecap="round"/></svg>',
   mentol: '<svg class="ikon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5a14 14 0 0 0-8 25c2 2 3 4 3 6h10c0-2 1-4 3-6A14 14 0 0 0 24 5Z" fill="#ffd23f" stroke="#2a2340" stroke-width="3.5" stroke-linejoin="round"/><path d="M19 40h10M20 45h8" stroke="#2a2340" stroke-width="3.5" stroke-linecap="round"/><path d="M19 18c1-3 3-5 6-5" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></svg>',
@@ -238,7 +239,8 @@ ${li}
       </div>
       ${bantuan(...m.bantuan)}
       <section aria-labelledby="tajuk-komik">
-        <h2 id="tajuk-komik" class="sr">Komik empat panel</h2>
+        <h2 id="tajuk-komik" class="sr">Komik empat panel</h2>${m.panel.some(p => p.d) ? `
+        <p class="bar-suara"><button class="dengar-semua" type="button" hidden>${IKON.suara}<span>Dengar semua dialog</span></button></p>` : ''}
         <ol class="komik">
 ${panel}
         </ol>
