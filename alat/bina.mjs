@@ -196,7 +196,7 @@ function halamanMinggu(n) {
   const m = MINGGU[n - 1], i = n;
   const panel = m.panel.map((p, k) => {
     const nm = w => w === 'amir' ? 'Amir' : 'Alia';
-    const sisi = j => (p.sisi || ['kiri', 'kanan'])[j];
+    const sisi = j => ((p.d ? p.d[j][0] : p.isi[0]) === 'amir' ? 'kiri' : 'kanan');   // Amir sentiasa di kiri, Alia di kanan
     let belon = '', bawah = '';
     if (p.d) belon = p.d.map(([w, t], j) => `<p class="belon ${sisi(j)} ${w}"><b class="nama">${nm(w)}:</b> ${e(t)}</p>`).join('\n              ');
     else if (p.isi) {

@@ -60,7 +60,7 @@ try {
         for (const k of [i-1, i+1, i-w, i+w]) if (k >= 0 && k < w*h && seen[k]) n++; if (n) p[i*4+3] = 255 - n * 40; }
       for (const [a, b, c2, d2] of hapus) for (let Y = b; Y < d2; Y++) for (let X = a; X < c2; X++) p[(Y * w + X) * 4 + 3] = 0;
       x.putImageData(d, 0, 0); ok(); }; im.src = src; }); }
-    Promise.all([kunci('bamir', '${g('amir.webp')}', [], 150, 150, false), kunci('balia', '${g('alia.webp')}', [[205, 0, 240, 70]], 175, 175, false), kunci('amir', '${g('amir-penuh.webp')}', [[284, 640, 298, 840]], 99999), kunci('alia', '${g('alia-penuh.webp')}', [[236, 0, 268, 96], [240, 96, 268, 292]], 290)]).then(() => document.title = 'siap');
+    Promise.all([kunci('bamir', '${g('amir.webp')}', [], 150, 150, false), kunci('balia', '${g('alia.webp')}', [[205, 0, 240, 70]], 175, 175, false), kunci('amir', '${g('amir-penuh.webp')}', [[284, 640, 298, 840], [55, 5, 104, 72]], 99999), kunci('alia', '${g('alia-penuh.webp')}', [[236, 0, 268, 96], [240, 96, 268, 292], [25, 5, 75, 75]], 290)]).then(() => document.title = 'siap');
     </script></body></html>`;
     await h('Page.navigate', { url: 'data:text/html;base64,' + Buffer.from(html).toString('base64') });
     for (let k = 0; k < 40; k++) { await tidur(250); const r = await h('Runtime.evaluate', { expression: 'document.title', returnByValue: true }); if (r.result?.result?.value === 'siap') break; }
@@ -68,6 +68,12 @@ try {
     for (const n of ['amir', 'alia']) {
       const r = await h('Runtime.evaluate', { expression: `document.getElementById('b${n}').toDataURL('image/webp', .9)`, returnByValue: true });
       fs.writeFileSync(path.join(AKAR, 'assets', `${n}.webp`), Buffer.from(r.result.result.value.split(',')[1], 'base64'));
+    }
+    // Badan penuh yang sudah dikunci, untuk panel komik (alat/lukis.mjs)
+    fs.mkdirSync(path.join(AKAR, 'alat', 'bahan'), { recursive: true });
+    for (const n of ['amir', 'alia']) {
+      const r = await h('Runtime.evaluate', { expression: `document.getElementById('${n}').toDataURL('image/webp', .92)`, returnByValue: true });
+      fs.writeFileSync(path.join(AKAR, 'alat', 'bahan', `badan-${n}.webp`), Buffer.from(r.result.result.value.split(',')[1], 'base64'));
     }
   }
   if (process.argv[2]) {

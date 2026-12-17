@@ -129,23 +129,25 @@ main {
   font-weight: 900; font-size: 16px; color: #fff; background: var(--biru); border: 2px solid var(--garis); border-radius: 50%;
 }
 .belon {
-  position: absolute; top: 3%; width: 45%; margin: 0;
-  padding: 3.2cqi 4.2cqi; text-align: center;
+  position: absolute; top: 4%; width: 39%; margin: 0;
+  padding: 3cqi 4cqi; text-align: center;
   font-family: var(--komik); font-weight: 700; font-size: max(16px, 3.7cqi); line-height: 1.22;
   background: #fff; color: var(--teks);
   border: 3px solid var(--garis); border-radius: 50% / 46%;
 }
-.belon.kiri { left: 3%; }
-.belon.kanan { right: 3%; }
+/* Belon di tengah, di sebelah kepala penutur: Amir di kiri, Alia di kanan */
+.belon.kiri { left: 31%; }
+.belon.kanan { right: 31%; }
+.belon + .belon { top: 37%; }
 .belon::before, .belon::after { content: ""; position: absolute; width: 0; height: 0; border-style: solid; }
-.belon::before { bottom: -21px; border-width: 21px 11px 0 11px; border-color: var(--garis) transparent transparent transparent; }
-.belon::after { bottom: -15px; border-width: 16px 7px 0 7px; border-color: #fff transparent transparent transparent; }
-.belon.kiri::before { left: 58%; } .belon.kiri::after { left: calc(58% + 4px); }
-.belon.kanan::before { left: 30%; } .belon.kanan::after { left: calc(30% + 4px); }
+.belon.kiri::before { left: 6%; bottom: 18%; border-width: 0 26px 14px 0; border-color: transparent var(--garis) transparent transparent; transform: translateX(-100%) rotate(-12deg); transform-origin: right center; }
+.belon.kiri::after { left: calc(6% + 4px); bottom: calc(18% + 3px); border-width: 0 22px 9px 0; border-color: transparent #fff transparent transparent; transform: translateX(-100%) rotate(-12deg); transform-origin: right center; }
+.belon.kanan::before { right: 6%; bottom: 18%; border-width: 0 0 14px 26px; border-color: transparent transparent transparent var(--garis); transform: translateX(100%) rotate(12deg); transform-origin: left center; }
+.belon.kanan::after { right: calc(6% + 4px); bottom: calc(18% + 3px); border-width: 0 0 9px 22px; border-color: transparent transparent transparent #fff; transform: translateX(100%) rotate(12deg); transform-origin: left center; }
 .belon .nama { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .belon.alia { background: #fff; }
 .belon.kosong { width: 22%; font-size: max(22px, 6cqi); color: var(--ungu); border-style: dashed; background: #fffdf2; }
-.belon.kosong::after { border-top-color: #fffdf2; }
+.belon.kiri.kosong::after { border-right-color: #fffdf2; } .belon.kanan.kosong::after { border-left-color: #fffdf2; }
 /* panel sempit (telefon): belon di bawah gambar */
 @container (max-width: 430px) {
   .belon { position: static; width: auto; margin: 10px 12px 0; padding: 10px 14px; text-align: left; border-radius: 18px; font-size: 17px; }
