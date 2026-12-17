@@ -1,0 +1,36 @@
+server {
+    listen ${PORT};
+    server_name _;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    gzip on;
+    gzip_types text/css application/javascript image/svg+xml;
+
+    # Semakan kesihatan Render
+    location = /up {
+        access_log off;
+        default_type text/plain;
+        return 200 "ok";
+    }
+
+    # Pembersih service worker KEMBARA lama: jangan disimpan dalam cache
+    location = /sw.js {
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+        add_header Service-Worker-Allowed "/";
+    }
+
+    location /assets/ {
+        add_header Cache-Control "public, max-age=604800";
+    }
+
+    location / {
+        add_header Cache-Control "no-cache";
+        try_files $uri $uri/ @utama;
+    }
+
+    # Alamat lama KEMBARA (/pengembaraan, /manuskrip, /guru ...) dibawa ke halaman utama
+    location @utama {
+        return 302 /;
+    }
+}
