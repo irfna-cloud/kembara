@@ -41,7 +41,7 @@ const LETUP = (() => {
 const BUKU = '<svg class="buku-hias" viewBox="0 0 120 80" aria-hidden="true"><path d="M60 14C44 4 20 4 6 10v60c14-6 38-6 54 4 16-10 40-10 54-4V10C100 4 76 4 60 14Z" fill="#fff" stroke="#2a2340" stroke-width="4" stroke-linejoin="round"/><path d="M60 14v60" stroke="#2a2340" stroke-width="4"/><rect x="14" y="18" width="36" height="10" rx="3" fill="#3a6fd8"/><rect x="14" y="34" width="36" height="10" rx="3" fill="#ffd23f"/><rect x="14" y="50" width="26" height="10" rx="3" fill="#8fd3ff"/><rect x="70" y="18" width="36" height="20" rx="3" fill="#ff8f9c"/><rect x="70" y="44" width="36" height="16" rx="3" fill="#9be08c"/></svg>';
 const e = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-function rangka(i, tajuk, isi) {
+function rangka(i, tajuk, isi, kelas = '') {
   const nav = HALAMAN.map((h, j) => `        <li><a href="${h.fail}"${!j ? ' class="utama"' : h.pra ? ' title="Prapembelajaran"' : ` title="Minggu ${j - 1}"`}${i === j ? ' aria-current="page"' : ''}>${IKON[h.ikon]}<span>${h.nav}</span></a></li>`).join('\n');
   return `<!DOCTYPE html>
 <html lang="ms">
@@ -56,7 +56,7 @@ function rangka(i, tajuk, isi) {
   <script>document.documentElement.classList.add('js')</script>
   <script src="script.js" defer></script>
 </head>
-<body>
+<body${kelas ? ` class="${kelas}"` : ''}>
   <a class="langkau" href="#kandungan">Langkau ke kandungan</a>
   <header class="kepala">
     <div class="kepala-dalam">
@@ -290,7 +290,7 @@ function contohJawapan(j) {
   return `<details class="contoh"><summary><span class="buka">Tunjuk contoh jawapan (guru)</span><span class="tutup">Sorok contoh jawapan</span></summary><p class="jawapan"><strong>Contoh jawapan:</strong> ${e(j)}</p></details>`;
 }
 
-function aktivitiMinggu(n, m) {
+function aktivitiMinggu(n, m, isian = '') {
   const a = m.aktiviti, k = `m${n}`;
   if (a.jenis === 'lisan') {
     const li = a.soalan.map(s => `          <li><div><p class="tanya"><strong>${e(s.s)}</strong></p>${contohJawapan(s.j)}</div></li>`).join('\n');
@@ -323,8 +323,11 @@ ${li}
   }
   if (a.jenis === 'dialog') {
     return bincang('Arahan Panel', `<ul class="arahan-panel">${a.panel.map(x => `<li>${e(x)}</li>`).join('')}</ul>
-          <p>Taip dialog dalam ruang di bawah panel 2, 3 dan 4, atau jawab secara lisan bersama pasangan.</p>
-          <div class="baris-hantar"><button class="btn" type="button" id="pratonton" aria-pressed="false">Pratonton Dialog</button></div>
+          <p>Taip dialog bagi panel 2, 3 dan 4, atau jawab secara lisan bersama pasangan.</p>
+          <ol class="isian-dialog">
+${isian}
+          </ol>
+          <div class="baris-hantar"><button class="btn" type="button" id="pratonton" aria-pressed="false">Pratonton Dialog dalam Komik</button></div>
           ${butangHantar(k, 'Hantar Dialog')}
           ${NOTA_SIMPAN}`);
   }
@@ -364,8 +367,9 @@ const PILIH_RAWAK = `<h3>Pilih murid secara rawak</h3>
           <p class="hasil-rawak" id="hasil-rawak" role="status" aria-live="polite"></p>
         </div>`;
 function ruangGuru(n, m) {
-  return `      <details class="kad ruang-guru">
-        <summary><h2>${IKON.arahan}Ruangan Guru</h2><span>Panduan pelaksanaan, pentaksiran dan rekod</span></summary>
+  return `      <dialog class="tetingkap ruang-guru" id="dialog-guru" aria-labelledby="tajuk-guru">
+        <div class="tetingkap-kepala"><h2 id="tajuk-guru">${IKON.arahan}Ruangan Guru</h2><button class="btn tutup-tetingkap" type="button" data-tutup>Tutup ✕</button></div>
+        <p class="kecil">Panduan pelaksanaan, pentaksiran dan rekod.</p>
         <h3>Panduan pelaksanaan</h3>
         <ol class="langkah">
 ${m.guru.langkah.map(x => `          <li>${e(x)}</li>`).join('\n')}
@@ -377,61 +381,103 @@ ${m.guru.langkah.map(x => `          <li>${e(x)}</li>`).join('\n')}
         <h3>Rubrik lisan (20 markah)</h3>
         <p class="kecil">Lima kriteria, masing-masing 0 hingga 4: 0 tiada bukti penguasaan; 1 sangat terhad; 2 sebahagian kriteria dipenuhi; 3 kebanyakan kriteria dipenuhi; 4 kriteria dipenuhi secara jelas dan konsisten. Pilih “Belum ditaksir” jika kriteria belum diperhatikan. Rubrik ini ialah cadangan, bukan rubrik rasmi DSKP.</p>
         ${borangRekod(n, m.bantuan[1], KRITERIA, 'markah')}
-      </details>`;
+      </dialog>`;
 }
 
 function halamanMinggu(n) {
   const m = MINGGU[n - 1], i = n + 1;
+  const nm = w => w === 'amir' ? 'Amir' : 'Alia';
+  const isian = [];
   const panel = m.panel.map((p, k) => {
-    const nm = w => w === 'amir' ? 'Amir' : 'Alia';
     const sisi = j => ((p.d ? p.d[j][0] : p.isi[0]) === 'amir' ? 'kiri' : 'kanan');   // Amir sentiasa di kiri, Alia di kanan
-    let belon = '', bawah = '';
+    const gambar = versi(`assets/m${n}-p${k + 1}.webp`);
+    let belon = '';
     if (p.d) belon = p.d.map(([w, t], j) => `<p class="belon ${sisi(j)} ${w}"><b class="nama">${nm(w)}:</b> ${e(t)}</p>`).join('\n              ');
     else if (p.isi) {
+      // Komik (halaman 2) hanya memaparkan belon kosong; ruang menaip berada di halaman 3 (Uji Kefahaman).
       const id = `m${n}-p${k + 1}-dialog`;
-      belon = `<p class="belon kosong ${sisi(0)} ${p.isi[0]}" aria-hidden="true">?</p>`;
-      bawah = `
-            <div class="panel-isi">
-              <div class="dialog ${p.isi[0]}"><label for="${id}">${nm(p.isi[0])}:</label><textarea id="${id}" rows="3" placeholder="…" aria-describedby="${id}-p" data-simpan="${id}" data-kumpulan="m${n}"></textarea><span class="petunjuk" id="${id}-p">${e(p.isi[1])}</span></div>
-            </div>`;
+      belon = `<p class="belon kosong ${sisi(0)} ${p.isi[0]}" id="belon-${id}" aria-hidden="true">?</p>`;
+      isian.push(`            <li class="isian">
+              <img src="${gambar}" width="800" height="600" alt="" loading="lazy">
+              <div class="dialog ${p.isi[0]}"><label for="${id}">Panel ${k + 1}, ${nm(p.isi[0])}:</label><textarea id="${id}" rows="3" placeholder="…" aria-describedby="${id}-p" data-simpan="${id}" data-kumpulan="m${n}" data-belon="belon-${id}"></textarea><span class="petunjuk" id="${id}-p">${e(p.isi[1])}</span></div>
+            </li>`);
     } else belon = `<span class="sr">Panel ini tiada dialog. Perhatikan gambar.</span>`;
     return `          <li class="panel">
             <div class="panel-gambar">
-              <img src="${versi(`assets/m${n}-p${k + 1}.webp`)}" width="800" height="600" alt="Panel ${k + 1}: ${e(p.alt)}"${k > 1 ? ' loading="lazy"' : ''}>
+              <img src="${gambar}" width="800" height="600" alt="Panel ${k + 1}: ${e(p.alt)}">
               <span class="panel-no" aria-hidden="true">${k + 1}</span>
               ${belon}
-            </div>${bawah}
+            </div>
           </li>`;
   }).join('\n');
 
-  const isi = `      <div class="tajuk-misi">
-        <h1 class="reben"><span>${e(m.misi)}</span></h1>
-        <span class="skrol">Minggu ${n} : ${e(HALAMAN[n + 1].nav)}</span>
-      </div>
-      ${bantuan(...m.bantuan)}
-      <section class="kad situasi" aria-labelledby="situasi">
-        <h2 id="situasi">${IKON.soalan}Pengenalan situasi</h2>
-        <p class="teks-situasi">${e(m.pengenalan)}</p>
-      </section>
-      <section class="kad arahan" aria-labelledby="arahan">
-        <h2 id="arahan">${IKON.arahan}Arahan aktiviti</h2>
-        <ol class="langkah">
-${m.arahan.map(x => `          <li>${e(x)}</li>`).join('\n')}
-        </ol>
-      </section>
-      <section aria-labelledby="tajuk-komik">
-        <h2 id="tajuk-komik" class="sr">Komik empat panel</h2>
-        <p class="bar-suara">${m.panel.some(p => p.d)
-          ? `<button class="dengar-semua" type="button" hidden>${IKON.suara}<span>Dengar semua dialog</span></button>`
-          : `<button class="dengar-semua" type="button" data-latar="${e(m.pengenalan)}" hidden>${IKON.suara}<span>Dengar penerangan komik</span></button>`}</p>
-        <ol class="komik">
+  const sblm = HALAMAN[i - 1], sus = HALAMAN[i + 1];
+  const hrefSblm = sblm.fail.startsWith('minggu-') ? `${sblm.fail}#langkah-3` : sblm.fail;
+  const hrefSus = sus ? sus.fail : 'index.html';
+  const labelSus = sus ? `Minggu ${n + 1} →` : 'Tamat Pembelajaran ✓';
+  const TAJUK = ['Arahan dan Situasi', 'Komik Digital', 'Uji Kefahaman'];
+  const langkah = TAJUK.map((t, k) => `<li><a href="#langkah-${k + 1}" data-ke="${k + 1}"><b>${k + 1}</b><span>${t}</span></a></li>`).join('');
+
+  const isi = `      <nav class="penunjuk-langkah" aria-label="Halaman aktiviti Minggu ${n}">
+        <ol>${langkah}</ol>
+        ${bantuan(...m.bantuan)}
+      </nav>
+      <p class="pusing" role="note">Pusingkan peranti secara melintang (landskap) untuk paparan terbaik.</p>
+      <div class="pentas">
+        <section class="langkah-hal hal-arahan" id="langkah-1" data-langkah="1" aria-labelledby="tajuk-l1">
+          <div class="tajuk-misi">
+            <h1 class="reben" id="tajuk-l1" tabindex="-1"><span>${e(m.misi)}</span></h1>
+            <span class="skrol">Minggu ${n} : ${e(m.jenis)}</span>
+          </div>
+          <div class="dua-lajur">
+            <section class="kad situasi" aria-labelledby="situasi">
+              <h2 id="situasi">${IKON.soalan}Pengenalan situasi</h2>
+              <p class="teks-situasi">${e(m.pengenalan)}</p>
+            </section>
+            <section class="kad arahan" aria-labelledby="arahan">
+              <h2 id="arahan">${IKON.arahan}Arahan aktiviti</h2>
+              <ol class="langkah">
+${m.arahan.map(x => `                <li>${e(x)}</li>`).join('\n')}
+              </ol>
+            </section>
+          </div>
+        </section>
+        <section class="langkah-hal hal-komik" id="langkah-2" data-langkah="2" aria-labelledby="tajuk-l2">
+          <div class="kepala-langkah">
+            <h2 id="tajuk-l2" tabindex="-1">${IKON.buku || ''}Komik Digital: ${e(m.misi)}</h2>
+            <p class="bar-suara">${m.panel.some(p => p.d)
+              ? `<button class="dengar-semua" type="button" hidden>${IKON.suara}<span>Dengar semua dialog</span></button>`
+              : `<button class="dengar-semua" type="button" data-latar="${e(m.pengenalan)}" hidden>${IKON.suara}<span>Dengar penerangan komik</span></button>`}</p>
+          </div>
+          <div class="tempat-komik" id="tempat-komik">
+            <ol class="komik">
 ${panel}
-        </ol>
-      </section>
-${aktivitiMinggu(n, m)}
-${ruangGuru(n, m)}
-${navBawah(i)}`;
-  return rangka(i, `Minggu ${n}: ${m.misi}`, isi);
+            </ol>
+          </div>
+        </section>
+        <section class="langkah-hal hal-uji" id="langkah-3" data-langkah="3" aria-labelledby="tajuk-l3">
+          <div class="kepala-langkah">
+            <h2 id="tajuk-l3" tabindex="-1">${IKON.soalan}Uji Kefahaman</h2>
+            <div class="alat-uji">
+              <button class="btn" type="button" data-lihat-komik aria-haspopup="dialog">🖼 Lihat Komik</button>
+              <button class="btn" type="button" data-buka-dialog="dialog-guru" aria-haspopup="dialog">Ruangan Guru</button>
+            </div>
+          </div>
+${aktivitiMinggu(n, m, isian.join('\n'))}
+        </section>
+      </div>
+      <nav class="nav-langkah" aria-label="Navigasi halaman">
+        <a class="btn btn-biru" href="index.html">${IKON.rumah.replace('class="ikon"', 'width="24" height="24"')}<span>Halaman Utama</span></a>
+        <a class="btn" href="${hrefSblm}" data-kembali>← Kembali</a>
+        <span class="kiraan" id="kiraan" aria-live="polite">Minggu ${n}</span>
+        <a class="btn btn-utama" href="${hrefSus}" data-seterusnya data-label-akhir="${e(labelSus)}">${e(labelSus)}</a>
+      </nav>
+      <dialog class="tetingkap tetingkap-komik" id="dialog-komik" aria-labelledby="tajuk-dk">
+        <div class="tetingkap-kepala"><h2 id="tajuk-dk">Komik: ${e(m.misi)}</h2><button class="btn tutup-tetingkap" type="button" data-tutup>Tutup ✕</button></div>
+        <div class="isi-komik"></div>
+      </dialog>
+${ruangGuru(n, m)}`;
+  return rangka(i, `Minggu ${n}: ${m.misi}`, isi, 'hal-minggu');
 }
 
 function halamanUtama() {

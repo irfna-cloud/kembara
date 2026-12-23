@@ -98,6 +98,7 @@
     giliran = []; sesi++; sintesis.cancel(); if (aktif) tanda(aktif, false);
     if (semua) { semua.setAttribute('aria-pressed', 'false'); semua.querySelector('span').textContent = labelSemua; }
   }
+  window.kobikHentiSuara = berhenti;   // dipanggil apabila murid bertukar halaman
 
   function ucap(teks, jenis, lepas) {
     var lelaki = jenis === 'amir', p = pilih(lelaki), u = new SpeechSynthesisUtterance(teks);
@@ -225,9 +226,10 @@
   /* ---------- pratonton dialog (Minggu 3) ---------- */
   var prat = $('#pratonton');
   if (prat) {
-    var pasang = $$('.komik .panel').map(function (li) {
-      return { belon: $('.belon.kosong', li), teks: $('textarea', li) };
-    }).filter(function (p) { return p.belon && p.teks; });
+    // Ruang menaip berada di halaman Uji Kefahaman; setiap textarea menunjuk kepada belon kosongnya dalam komik.
+    var pasang = $$('textarea[data-belon]').map(function (t) {
+      return { belon: document.getElementById(t.getAttribute('data-belon')), teks: t };
+    }).filter(function (p) { return p.belon; });
     var kemas = function () {
       var hidup = prat.getAttribute('aria-pressed') === 'true';
       pasang.forEach(function (p) {
@@ -240,9 +242,9 @@
     prat.addEventListener('click', function () {
       var hidup = prat.getAttribute('aria-pressed') !== 'true';
       prat.setAttribute('aria-pressed', hidup ? 'true' : 'false');
-      prat.textContent = hidup ? 'Tutup Pratonton' : 'Pratonton Dialog';
+      prat.textContent = hidup ? 'Tutup Pratonton' : 'Pratonton Dialog dalam Komik';
       kemas();
-      if (hidup) $('.komik').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (hidup && window.kobikLihatKomik) window.kobikLihatKomik();
     });
     pasang.forEach(function (p) { p.teks.addEventListener('input', kemas); });
   }
@@ -508,4 +510,86 @@
   Array.prototype.forEach.call(document.querySelectorAll('[data-buka-guru]'), function (a) {
     a.addEventListener('click', function () { var d = document.getElementById('guru'); if (d) d.open = true; });
   });
+})();
+
+// KOBIK: navigasi halaman demi halaman bagi Minggu 1-5 (1 Arahan dan Situasi, 2 Komik, 3 Uji Kefahaman).
+// Ketiga-tiga halaman berada dalam dokumen yang sama dan hanya disembunyikan, jadi jawapan murid tidak hilang
+// apabila bertukar halaman (jawapan juga disimpan automatik dalam peranti). Tanpa JavaScript, semua halaman dipaparkan berturutan.
+(function () {
+  var badan = document.body;
+  if (!badan.classList.contains('hal-minggu')) return;
+  var hal = Array.prototype.slice.call(document.querySelectorAll('.langkah-hal'));
+  var jumlah = hal.length;
+  var kembali = document.querySelector('[data-kembali]'), seterus = document.querySelector('[data-seterusnya]');
+  var kiraan = document.getElementById('kiraan');
+  var tab = Array.prototype.slice.call(document.querySelectorAll('.penunjuk-langkah [data-ke]'));
+  var hrefKembali = kembali.getAttribute('href'), hrefSeterus = seterus.getAttribute('href');
+  var labelAkhir = seterus.getAttribute('data-label-akhir');
+  var semasa = 0;
+  badan.classList.add('mod-langkah');
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+  function dariHash() { var m = /^#langkah-(\d)$/.exec(location.hash); var n = m ? +m[1] : 1; return n >= 1 && n <= jumlah ? n : 1; }
+
+  function pergi(n, fokus, rekod) {
+    if (n === semasa) return;
+    if (window.kobikHentiSuara) window.kobikHentiSuara();
+    semasa = n;
+    hal.forEach(function (h, k) { var ya = k + 1 === n; h.classList.toggle('aktif', ya); h.hidden = !ya; });
+    tab.forEach(function (a) { if (+a.getAttribute('data-ke') === n) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
+    kiraan.textContent = n + '/' + jumlah;
+    kiraan.setAttribute('aria-label', 'Halaman ' + n + ' daripada ' + jumlah);
+    kembali.setAttribute('href', n > 1 ? '#langkah-' + (n - 1) : hrefKembali);
+    seterus.setAttribute('href', n < jumlah ? '#langkah-' + (n + 1) : hrefSeterus);
+    seterus.textContent = n < jumlah ? 'Seterusnya →' : labelAkhir;
+    if (rekod) history.pushState(null, '', '#langkah-' + n);
+    else history.replaceState(null, '', '#langkah-' + n);
+    hal[n - 1].scrollTop = 0;
+    window.scrollTo(0, 0);   // lompatan #langkah-n tidak menatal laman
+    if (fokus) { var t = hal[n - 1].querySelector('[tabindex="-1"]'); if (t) t.focus({ preventScroll: true }); }
+  }
+
+  function klikLangkah(e, n) { e.preventDefault(); pergi(n, true, true); }
+  kembali.addEventListener('click', function (e) { if (semasa > 1) klikLangkah(e, semasa - 1); });
+  seterus.addEventListener('click', function (e) { if (semasa < jumlah) klikLangkah(e, semasa + 1); });
+  tab.forEach(function (a) { a.addEventListener('click', function (e) { klikLangkah(e, +a.getAttribute('data-ke')); }); });
+  window.addEventListener('popstate', function () { pergi(dariHash(), true, false); });
+  window.addEventListener('hashchange', function () { pergi(dariHash(), true, false); });
+
+  // Kekunci anak panah kiri/kanan untuk bertukar halaman (kecuali semasa menaip).
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey || document.querySelector('dialog[open]')) return;
+    var t = e.target.tagName;
+    if (t === 'TEXTAREA' || t === 'INPUT' || t === 'SELECT' || e.target.isContentEditable) return;
+    if (e.key === 'ArrowRight' && semasa < jumlah) pergi(semasa + 1, true, true);
+    if (e.key === 'ArrowLeft' && semasa > 1) pergi(semasa - 1, true, true);
+  });
+
+  /* ---------- tetingkap: Lihat Komik dan Ruangan Guru ---------- */
+  var komik = document.querySelector('.komik'), asalKomik = document.getElementById('tempat-komik');
+  var dk = document.getElementById('dialog-komik'), pembuka = null;
+  function buka(d, dari) { if (!d || d.open) return; pembuka = dari || document.activeElement; if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
+  Array.prototype.forEach.call(document.querySelectorAll('dialog.tetingkap'), function (d) {
+    d.addEventListener('close', function () {
+      if (d === dk) { if (window.kobikHentiSuara) window.kobikHentiSuara(); asalKomik.appendChild(komik); }
+      if (pembuka && pembuka.focus) pembuka.focus();
+    });
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });   // klik di luar kotak menutup tetingkap
+    Array.prototype.forEach.call(d.querySelectorAll('[data-tutup]'), function (b) { b.addEventListener('click', function () { d.close(); }); });
+  });
+  // Komik yang sama dipindahkan ke dalam tetingkap supaya butang suara dan pratonton dialog terus berfungsi.
+  window.kobikLihatKomik = function (dari) {
+    if (!dk) return;
+    if (window.kobikHentiSuara) window.kobikHentiSuara();
+    dk.querySelector('.isi-komik').appendChild(komik);
+    buka(dk, dari);
+  };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lihat-komik]'), function (b) {
+    b.addEventListener('click', function () { window.kobikLihatKomik(b); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-buka-dialog]'), function (b) {
+    b.addEventListener('click', function () { buka(document.getElementById(b.getAttribute('data-buka-dialog')), b); });
+  });
+
+  pergi(dariHash(), false, false);
 })();

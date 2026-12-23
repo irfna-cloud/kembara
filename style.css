@@ -525,3 +525,199 @@ main {
   .asas-bahagian { padding: 14px; }
   .nav-asas .btn { flex: 1 1 auto; }
 }
+
+/* ---------- Minggu 1-5: navigasi halaman demi halaman (mod-langkah ditambah oleh script.js) ---------- */
+/* Tanpa JavaScript, ketiga-tiga halaman dipaparkan berturutan seperti biasa. */
+.penunjuk-langkah { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; margin: 0 0 12px; }
+.penunjuk-langkah ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.penunjuk-langkah a {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 14px 4px 6px;
+  font-weight: 800; font-size: 16px; text-decoration: none; color: var(--teks);
+  background: #fff; border: 2px solid var(--garis); border-radius: 999px;
+}
+.penunjuk-langkah a b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--biru-muda, #dceaff); border: 2px solid var(--garis); font-size: 15px; }
+.penunjuk-langkah a[aria-current="step"] { background: var(--kuning); }
+.penunjuk-langkah a[aria-current="step"] b { background: var(--biru); color: #fff; }
+.penunjuk-langkah .bantuan { margin: 0; font-size: 16px; }
+.kepala-langkah { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; margin: 0 0 10px; }
+.kepala-langkah h2 { margin: 0; font-size: 24px; line-height: 1.2; color: var(--biru-gelap); display: flex; align-items: center; gap: 10px; }
+.kepala-langkah h2 .ikon { width: 32px; height: 32px; flex: none; }
+.kepala-langkah h2:focus, .reben:focus { outline: none; }
+.kepala-langkah .bar-suara { margin: 0; }
+.alat-uji { display: flex; flex-wrap: wrap; gap: 8px; }
+.alat-uji .btn, .nav-langkah .btn { min-height: 46px; padding: 6px 16px; font-size: 17px; }
+.dua-lajur { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 16px; align-items: start; }
+.dua-lajur .kad { margin: 0; }
+.hal-arahan .situasi .teks-situasi { font-size: 20px; line-height: 1.55; }
+.hal-arahan .langkah li { margin-bottom: 6px; }
+.nav-langkah { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 3px dashed #c9d6ef; }
+.nav-langkah .kiraan { margin-left: auto; min-width: 64px; text-align: center; font-weight: 900; font-size: 20px; color: var(--biru-gelap); background: var(--biru-muda, #dceaff); border: 2px solid var(--garis); border-radius: 999px; padding: 4px 14px; }
+.nav-langkah .btn svg { flex: none; }
+
+/* Ruang menaip dialog (Minggu 3) di halaman Uji Kefahaman */
+.isian-dialog { list-style: none; margin: 8px 0 10px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.isian { display: grid; gap: 8px; align-content: start; }
+.isian img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 2px solid var(--garis); border-radius: 10px; }
+.isian .dialog textarea { min-height: 70px; }
+
+/* Tetingkap (Lihat Komik, Ruangan Guru) */
+.tetingkap { width: min(1200px, 96vw); max-height: 94vh; padding: 14px 18px 18px; border: 3px solid var(--garis); border-radius: 18px; box-shadow: 0 10px 40px rgba(0, 0, 0, .35); background: #fff; color: var(--teks); }
+.tetingkap::backdrop { background: rgba(20, 24, 48, .55); }
+.tetingkap-kepala { position: sticky; top: -14px; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -14px -18px 10px; padding: 10px 18px; background: #fff; border-bottom: 2px solid #e1e8f5; }
+.tetingkap-kepala h2 { margin: 0; font-size: 22px; color: var(--biru-gelap); display: flex; align-items: center; gap: 10px; }
+.tetingkap-kepala h2 .ikon { width: 30px; height: 30px; }
+.tutup-tetingkap { min-height: 44px; padding: 4px 14px; font-size: 16px; }
+.tetingkap-komik .komik { width: min(100%, calc((94vh - 110px) * 4 / 3)); margin: 0 auto; }
+.ruang-guru.tetingkap h3 { margin: 18px 0 6px; font-size: 19px; color: var(--biru-gelap); }
+
+.js .mod-langkah { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+.js .mod-langkah .kaki { display: none; }
+/* Kepala dikecilkan supaya komik dan soalan mendapat ruang penuh */
+.js .mod-langkah .kepala-dalam { justify-content: flex-start; align-items: center; padding: 4px 16px; }
+.js .mod-langkah .watak, .js .mod-langkah .buku-hias { display: none; }
+.js .mod-langkah .logo { width: 116px; height: 50px; margin: 0; }
+.js .mod-langkah .logo-kata { font-size: 26px; -webkit-text-stroke-width: 2px; text-shadow: 3px 3px 0 var(--garis); }
+.js .mod-langkah .logo-sub { font-size: 15px; margin: 0; }
+.js .mod-langkah .kepala-dalam { padding: 2px 16px; }
+.js .mod-langkah .butang-menu { display: inline-flex; align-items: center; margin-left: auto; min-height: 44px; }
+/* Menu sisi menjadi menu terapung */
+.js .mod-langkah .susun { flex: 1; min-height: 0; display: block; position: relative; padding: 10px 14px 12px; }
+.js .mod-langkah .sisi { display: none; }
+.js .mod-langkah .sisi.buka { display: block; position: absolute; z-index: 30; top: 6px; right: 14px; width: 270px; max-height: calc(100% - 12px); overflow: auto; box-shadow: 0 8px 30px rgba(0, 0, 0, .3); }
+.js .mod-langkah main { height: 100%; display: flex; flex-direction: column; padding: 10px 16px 12px; }
+.js .mod-langkah .pentas { flex: 1; min-height: 0; position: relative; container-type: size; }
+.js .mod-langkah .langkah-hal { height: 100%; overflow: auto; overscroll-behavior: contain; }
+.js .mod-langkah .langkah-hal[hidden] { display: none; }
+.js .mod-langkah .penunjuk-langkah { margin-bottom: 8px; }
+
+/* Halaman 1: tajuk, situasi dan arahan dalam dua lajur */
+.js .mod-langkah .hal-arahan.aktif { display: flex; flex-direction: column; gap: 12px; }
+.js .mod-langkah .hal-arahan .tajuk-misi { margin: 0; }
+.js .mod-langkah .hal-arahan .dua-lajur { flex: 1; min-height: 0; }
+
+/* Halaman 2: komik 2×2 sebesar ruang yang ada (nisbah 4:3) */
+.js .mod-langkah .hal-komik.aktif { display: flex; flex-direction: column; }
+.js .mod-langkah .hal-komik .kepala-langkah { flex: none; }
+.js .mod-langkah .tempat-komik { flex: 1; min-height: 0; display: flex; justify-content: center; align-items: flex-start; }
+.js .mod-langkah .tempat-komik .komik { width: min(100%, calc((100cqh - 74px) * 4 / 3)); margin: 0; gap: 10px; }
+
+/* Komik 2×2 jika ruang cukup tinggi untuk belon di atas gambar (panel ≥ 430px lebar);
+   jika ruang rendah atau sangat lebar, komik dipaparkan sebagai jalur empat panel */
+.js .mod-langkah .tempat-komik { justify-content: center; }
+@container ((min-aspect-ratio: 3 / 2) and (max-height: 719px)) or (min-aspect-ratio: 8 / 3) {
+  .js .mod-langkah .tempat-komik .komik { grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
+}
+
+/* Halaman 3: aktiviti mengisi lebar landskap */
+.js .mod-langkah .hal-uji .bincang { grid-template-columns: 1fr; gap: 8px; padding: 12px 16px; }
+.js .mod-langkah .hal-uji .tag-bincang { justify-self: start; font-size: 19px; padding: 5px 14px; transform: rotate(-2deg); box-shadow: 3px 3px 0 var(--kuning), 3px 3px 0 3px var(--garis); }
+.js .mod-langkah .hal-uji .tag-bincang span { display: inline; }
+.js .mod-langkah .hal-uji .tag-bincang i { display: none; }
+.js .mod-langkah .hal-uji .soalan { gap: 8px; }
+.js .mod-langkah .hal-uji .contoh summary { min-height: 40px; padding: 4px 14px; font-size: 16px; }
+.js .mod-langkah .hal-uji .petunjuk-kunci summary { min-height: 40px; padding: 4px 14px; font-size: 16px; }
+.js .mod-langkah .hal-uji .bincang-isi textarea { min-height: 64px; }
+.js .mod-langkah .hal-uji .nota-simpan { margin: 4px 0 0; }
+.js .mod-langkah .isian img { width: auto; max-width: 100%; height: min(24cqh, 190px); margin: 0 auto; }
+.js .mod-langkah .isian-dialog { margin: 4px 0 8px; }
+.js .mod-langkah .isian .dialog { padding: 6px 10px; }
+.js .mod-langkah .isian .dialog textarea { min-height: 58px; font-size: 17px; padding: 6px 10px; }
+@media (min-width: 980px) {
+  .js .mod-langkah .arahan-panel { columns: 2; column-gap: 24px; }
+}
+.js .mod-langkah .hal-uji .bincang { margin-bottom: 12px; }
+.js .mod-langkah .hal-uji .kuiz { margin-bottom: 0; }
+@media (min-width: 980px) {
+  .js .mod-langkah .hal-uji:has(.kuiz).aktif { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 16px; align-items: start; }
+  .js .mod-langkah .hal-uji:has(.kuiz) > .kepala-langkah { grid-column: 1 / -1; }
+  .js .mod-langkah .hal-uji:has(.kuiz) .bincang { grid-template-columns: 1fr; margin: 0; }
+  .js .mod-langkah .hal-uji:has(.kuiz) .tag-bincang { justify-self: start; }
+  .js .mod-langkah .hal-uji:has(.kuiz) .tag-bincang span { display: inline; }
+  .js .mod-langkah .hal-uji .soalan:has(textarea) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .js .mod-langkah .hal-uji .soalan:has(textarea) > li { grid-template-columns: 34px 1fr; gap: 8px; }
+  .js .mod-langkah .hal-uji .soalan:has(textarea) > li::before { width: 34px; height: 34px; }
+  .js .mod-langkah .hal-uji .soalan textarea { height: 72px; min-height: 0; }
+  /* Soalan susulan dan butang hantar sebaris */
+  .js .mod-langkah .hal-uji .bincang-isi:has(> .soalan textarea), .js .mod-langkah .hal-uji .bincang-isi:has(> .isian-dialog) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: end; }
+  .js .mod-langkah .hal-uji .bincang-isi:has(> .soalan textarea) > *, .js .mod-langkah .hal-uji .bincang-isi:has(> .isian-dialog) > * { grid-column: 1 / -1; }
+  .js .mod-langkah .hal-uji .bincang-isi:has(> .soalan textarea) > .ruang { grid-column: 1; }
+  .js .mod-langkah .hal-uji .bincang-isi:has(> .soalan textarea) > .ruang textarea { height: 52px; min-height: 0; }
+  .js .mod-langkah .hal-uji .bincang-isi:has(> .soalan textarea) > .baris-hantar { grid-column: 2; margin: 0; }
+  .js .mod-langkah .hal-uji .bincang-isi:has(> .isian-dialog) > .baris-hantar:has(#pratonton) { grid-column: 1; justify-self: end; margin: 0; }
+  .js .mod-langkah .hal-uji .bincang-isi:has(> .isian-dialog) > .baris-hantar:not(:has(#pratonton)) { grid-column: 2; margin: 0; }
+  .js .mod-langkah .isian { grid-template-columns: minmax(0, 42%) minmax(0, 1fr); align-items: start; }
+  .js .mod-langkah .isian img { width: 100%; height: auto; }
+  .js .mod-langkah .hal-uji .bincang:has(.ruang) .bincang-isi:has(> .ruang + .ruang) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 14px; }
+  .js .mod-langkah .hal-uji .bincang-isi:has(> .ruang + .ruang) > :not(.ruang) { grid-column: 1 / -1; }
+}
+
+/* Telefon dipegang tegak: cadangkan landskap */
+.pusing { display: none; }
+@media (max-width: 900px) {
+  .dua-lajur { grid-template-columns: 1fr; }
+  .isian-dialog { grid-template-columns: 1fr; }
+  .js .mod-langkah .sisi.buka { left: 12px; right: 12px; width: auto; }
+  .js .mod-langkah .susun { padding: 8px 8px 8px; }
+  .js .mod-langkah main { padding: 8px 10px 10px; border-radius: 14px; }
+  .js .mod-langkah .penunjuk-langkah a span { display: none; }
+  .js .mod-langkah .penunjuk-langkah a { padding: 4px 6px; }
+  .js .mod-langkah .penunjuk-langkah a[aria-current="step"] span { display: inline; padding-right: 8px; }
+}
+@media (max-width: 640px) {
+  .js .mod-langkah .nav-langkah { gap: 6px; }
+  .js .mod-langkah .nav-langkah .btn { flex: 1 1 auto; padding: 6px 10px; font-size: 16px; }
+  .js .mod-langkah .nav-langkah .btn-biru span { display: none; }
+  .js .mod-langkah .nav-langkah .kiraan { order: -1; margin: 0 auto; }
+  .js .mod-langkah .reben span { font-size: 24px; }
+}
+@media (orientation: portrait) and (max-width: 900px) {
+  .js .mod-langkah .pusing { display: block; margin: 0 0 8px; padding: 6px 10px; font-size: 15px; text-align: center; background: var(--kuning-muda); border: 2px dashed var(--garis); border-radius: 10px; }
+}
+/* Skrin rendah (cth. telefon landskap): kepala laman disembunyikan */
+@media (max-height: 520px) and (orientation: landscape) {
+  .js .mod-langkah .kepala { display: none; }
+  .js .mod-langkah .penunjuk-langkah { margin-bottom: 4px; }
+  .js .mod-langkah .penunjuk-langkah a { min-height: 36px; }
+  .js .mod-langkah .nav-langkah { margin-top: 6px; padding-top: 6px; }
+  .js .mod-langkah .nav-langkah .btn { min-height: 40px; }
+}
+@media print { .js .mod-langkah { height: auto; overflow: visible; display: block; } .js .mod-langkah .langkah-hal[hidden] { display: block; } .nav-langkah, .penunjuk-langkah, .alat-uji, .tetingkap { display: none; } }
+.js .mod-langkah .langkah-hal:focus { outline: none; }
+/* Tajuk "Uji Kefahaman" sudah menamakan halaman; label pelekat aktiviti hanya untuk pembaca skrin */
+.js .mod-langkah .hal-uji .tag-bincang { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; padding: 0; border: 0; box-shadow: none; transform: none; }
+.js .mod-langkah .hal-uji .kuiz .tag-bincang, .js .mod-langkah .hal-uji:has(.kuiz) .tag-bincang { position: static; width: auto; height: auto; clip: auto; overflow: visible; padding: 5px 14px; border: 3px solid var(--garis); box-shadow: 3px 3px 0 var(--kuning), 3px 3px 0 3px var(--garis); transform: rotate(-2deg); }
+.js .mod-langkah .hal-uji .bincang { padding: 10px 14px; }
+.js .mod-langkah .penunjuk-langkah a { min-height: 40px; }
+.js .mod-langkah .penunjuk-langkah a b { width: 28px; height: 28px; }
+.js .mod-langkah .nav-langkah { margin-top: 8px; padding-top: 8px; }
+.js .mod-langkah .nav-langkah .btn, .js .mod-langkah .alat-uji .btn { min-height: 42px; }
+.js .mod-langkah .hal-uji .nota-simpan { font-size: 14px; }
+/* Skrin rendah (cth. projektor 1280×720): padatkan halaman Uji Kefahaman */
+@media (max-height: 800px) {
+  .js .mod-langkah .hal-uji { font-size: 16px; line-height: 1.45; }
+  .js .mod-langkah .hal-uji .kepala-langkah { margin-bottom: 6px; }
+  .js .mod-langkah .hal-uji .kepala-langkah h2 { font-size: 21px; }
+  .js .mod-langkah .hal-uji .soalan textarea, .js .mod-langkah .isian .dialog textarea { height: 60px; min-height: 0; }
+  .js .mod-langkah .hal-uji .contoh summary, .js .mod-langkah .hal-uji .petunjuk-kunci summary { min-height: 36px; font-size: 15px; }
+  .js .mod-langkah .isian .petunjuk { font-size: 14px; line-height: 1.35; }
+  .js .mod-langkah .soalan-kuiz { padding: 10px 14px; }
+}
+.js .mod-langkah .hal-uji > :last-child { margin-bottom: 0; }
+/* Halaman tidak ditatal; hanya kandungan setiap halaman ditatal jika skrin terlalu kecil */
+html:has(body.mod-langkah) { height: 100%; overflow: hidden; }
+/* Kuiz dalam halaman Uji Kefahaman: lebih padat supaya satu soalan muat satu skrin */
+.js .mod-langkah .hal-uji .kuiz { padding: 12px 16px; }
+.js .mod-langkah .hal-uji .kuiz h2 { font-size: 21px; margin-bottom: 6px; }
+.js .mod-langkah .hal-uji .soalan-kuiz { padding: 10px 14px; }
+.js .mod-langkah .hal-uji .soalan-kuiz h3 { margin-bottom: 6px; font-size: 17px; }
+.js .mod-langkah .hal-uji .pilihan { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.js .mod-langkah .hal-uji .pilihan legend { grid-column: 1 / -1; }
+.js .mod-langkah .hal-uji .pilihan label { min-height: 40px; padding: 4px 10px; }
+.js .mod-langkah .hal-uji .kuiz .btn { min-height: 42px; padding: 6px 14px; font-size: 16px; }
+.js .mod-langkah .hal-uji .kuiz .baris-hantar { margin-top: 8px; gap: 8px; }
+.js .mod-langkah .hal-uji .kuiz textarea { min-height: 60px; }
+.js .mod-langkah .hal-uji .kuiz textarea { height: 68px; min-height: 0; }
+/* Tetingkap Lihat Komik pada skrin landskap: jalur empat panel supaya semua panel kelihatan tanpa menatal */
+@media (min-width: 900px) and (min-aspect-ratio: 4 / 3) and (max-height: 1000px) {
+  .tetingkap-komik .komik { grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
+}
