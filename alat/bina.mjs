@@ -484,9 +484,16 @@ function halamanUtama() {
   const ikon5 = [['buku', 'Baca'], ['mentol', 'Fikir'], ['dialog', 'Tanya'], ['murid', 'Bincang'], ['trofi', 'Cabaran']]
     .map(([k, t]) => `          <li><span class="bulat">${IKON[k].replace('class="ikon" ', '')}</span>${t}</li>`).join('\n');
   const kad = `          <li><a href="asas-perniagaan.html" class="pra"><span class="mg">Prapembelajaran</span><span class="tj">Kenali Asas Perniagaan</span><span class="ms">Cabaran dan risiko</span></a></li>\n` + MINGGU.map((m, k) => `          <li><a href="minggu-${k + 1}.html"><span class="mg">Minggu ${k + 1}</span><span class="tj">${e(m.jenis)}</span><span class="ms">${e(m.misi)}</span></a></li>`).join('\n');
-  const isi = `      <section class="kad wira" aria-labelledby="tajuk-utama">
+  const langkah = ['Selamat Datang', 'Panduan', 'Pilih Minggu'].map((t, k) => `<li><a href="#langkah-${k + 1}" data-ke="${k + 1}"><b>${k + 1}</b><span>${t}</span></a></li>`).join('');
+  const isi = `      <nav class="penunjuk-langkah" aria-label="Halaman utama KOBIK">
+        <ol>${langkah}</ol>
+      </nav>
+      <p class="pusing" role="note">Pusingkan peranti secara melintang (landskap) untuk paparan terbaik.</p>
+      <div class="pentas">
+      <div class="langkah-hal hal-selamat" id="langkah-1" data-langkah="1">
+      <section class="kad wira" aria-labelledby="tajuk-utama">
         <div>
-          <h1 id="tajuk-utama">Selamat Datang ke KOBIK!</h1>
+          <h1 id="tajuk-utama" tabindex="-1">Selamat Datang ke KOBIK!</h1>
           <p class="slogan">Baca, Fikir, Tanya dan Jawab!</p>
           <p>Mari belajar mengemukakan soalan dan memberikan jawapan yang kritis serta bertatasusila melalui komik digital.</p>
           <p><strong>Objektif:</strong> Murid dapat membina soalan berdasarkan situasi, memberikan jawapan berserta alasan dan mencadangkan penyelesaian yang munasabah.</p>
@@ -497,8 +504,10 @@ function halamanUtama() {
       <ul class="ikon-deret" aria-label="Langkah pembelajaran KOBIK">
 ${ikon5}
       </ul>
-      <section class="kad" aria-labelledby="panduan" style="margin-top:24px">
-        <h2 id="panduan">${IKON.arahan}Panduan murid</h2>
+      </div>
+      <div class="langkah-hal hal-panduan" id="langkah-2" data-langkah="2">
+      <section class="kad" aria-labelledby="panduan">
+        <h2 id="panduan" tabindex="-1">${IKON.arahan}Panduan murid</h2>
         <ol class="langkah">
           <li>Mulakan dengan halaman Kenali Asas Perniagaan.</li>
           <li>Pilih minggu pembelajaran.</li>
@@ -513,17 +522,23 @@ ${ikon5}
         <p>Bincangkan bersama pasangan: Apakah perbezaan antara soalan yang meminta <strong>fakta</strong> dengan soalan yang meminta <strong>alasan</strong>?</p>
         <p>Contoh: “Apakah masalahnya?” berbanding “Mengapakah masalah itu berlaku?”</p>
       </section>
+      </div>
+      <div class="langkah-hal hal-pilih" id="langkah-3" data-langkah="3">
       <section class="kad" aria-labelledby="pilih">
-        <h2 id="pilih">${IKON.buku}Pilih minggu pembelajaran</h2>
+        <h2 id="pilih" tabindex="-1">${IKON.buku}Pilih minggu pembelajaran</h2>
         <ul class="kad-minggu">
 ${kad}
         </ul>
       </section>
-      <div class="mula">
-        <a class="btn btn-utama" href="asas-perniagaan.html">Mulakan Pembelajaran →</a>
-        <p>Guru membimbing dan menilai setiap sesi secara lisan. Jawapan disimpan dalam peranti ini sahaja.</p>
-      </div>`;
-  return rangka(0, 'Selamat Datang', isi);
+      <p class="nota-utama">Guru membimbing dan menilai setiap sesi secara lisan. Jawapan disimpan dalam peranti ini sahaja.</p>
+      </div>
+      </div>
+      <nav class="nav-langkah" aria-label="Navigasi halaman">
+        <a class="btn" href="#kandungan" data-kembali data-tiada-sebelum>← Kembali</a>
+        <span class="kiraan" id="kiraan" aria-live="polite">KOBIK</span>
+        <a class="btn btn-utama" href="asas-perniagaan.html" data-seterusnya data-label-akhir="Mulakan Pembelajaran →">Mulakan Pembelajaran →</a>
+      </nav>`;
+  return rangka(0, 'Selamat Datang', isi, 'hal-minggu hal-utama');
 }
 
 
@@ -685,7 +700,7 @@ ${bahagian(8, 'rumusan', 'Rumusan', `        <p data-baca="">Cabaran ialah kesuk
       </div>
       <nav class="nav-langkah" aria-label="Navigasi halaman">
         <a class="btn btn-biru" href="index.html">${IKON.rumah.replace('class="ikon"', 'width="24" height="24"')}<span>Halaman Utama</span></a>
-        <a class="btn" href="index.html" data-kembali>← Kembali</a>
+        <a class="btn" href="index.html#langkah-3" data-kembali>← Kembali</a>
         <button class="btn" type="button" data-buka-dialog="dialog-guru" aria-haspopup="dialog">Panduan Guru</button>
         <span class="kiraan" id="kiraan" aria-live="polite">Asas Perniagaan</span>
         <a class="btn btn-utama" href="minggu-1.html" data-seterusnya data-label-akhir="Teruskan ke Minggu 1 →">Teruskan ke Minggu 1 →</a>

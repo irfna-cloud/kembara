@@ -506,8 +506,8 @@
 })();
 
 
-// KOBIK: navigasi halaman demi halaman bagi Minggu 1-5 (1 Arahan dan Situasi, 2 Komik, 3 Uji Kefahaman).
-// Ketiga-tiga halaman berada dalam dokumen yang sama dan hanya disembunyikan, jadi jawapan murid tidak hilang
+// KOBIK: navigasi halaman demi halaman bagi semua laman KOBIK
+// (cth. Minggu 1-5: 1 Arahan dan Situasi, 2 Komik, 3 Uji Kefahaman). Semua halaman berada dalam dokumen yang sama dan hanya disembunyikan, jadi jawapan murid tidak hilang
 // apabila bertukar halaman (jawapan juga disimpan automatik dalam peranti). Tanpa JavaScript, semua halaman dipaparkan berturutan.
 (function () {
   var badan = document.body;
@@ -534,6 +534,7 @@
     kiraan.textContent = n + '/' + jumlah;
     kiraan.setAttribute('aria-label', 'Halaman ' + n + ' daripada ' + jumlah);
     kembali.setAttribute('href', n > 1 ? '#langkah-' + (n - 1) : hrefKembali);
+    kembali.hidden = n === 1 && kembali.hasAttribute('data-tiada-sebelum');   // halaman utama tiada halaman sebelumnya
     seterus.setAttribute('href', n < jumlah ? '#langkah-' + (n + 1) : hrefSeterus);
     seterus.textContent = n < jumlah ? 'Seterusnya →' : labelAkhir;
     if (rekod) history.pushState(null, '', '#langkah-' + n);
