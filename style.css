@@ -395,6 +395,16 @@ main {
 /* pratonton dialog Minggu 3 */
 .belon.kosong.pratonton { width: 39%; font-size: max(15px, 3.2cqi); color: var(--teks); border-style: solid; background: #fff; }
 .belon.kosong.pratonton::after { border-right-color: #fff; border-left-color: #fff; }
+.belon.kosong.pratonton { overflow-wrap: anywhere; }
+.belon.kosong.pratonton.panjang { border-radius: 30px; }
+.belon.kosong.pratonton.sangat-panjang { max-height: 92%; overflow-y: auto; font-size: 15px; }
+@container (max-width: 430px) {
+  /* panel sempit: dialog murid di bawah gambar, sama seperti dialog lain */
+  .belon.kosong.pratonton { display: block; width: auto; max-height: none; font-size: 16px; border-radius: 18px; }
+  .belon.kosong.pratonton.amir { background: #e6f0ff; }
+  .belon.kosong.pratonton.alia { background: #fbeaf6; }
+  .panel-gambar:has(.belon.pratonton) { padding-bottom: 12px; }
+}
 
 /* kuiz */
 .kuiz h2 { margin-bottom: 12px; }
@@ -833,3 +843,4 @@ html:has(body.mod-langkah) { height: 100%; overflow: hidden; }
   .js .hal-utama .wira h1 { font-size: 34px; }
   .js .hal-utama .slogan { font-size: 20px; margin-bottom: 8px; }
 }
+.js .mod-langkah .dengar-semua { margin-right: 4px; }

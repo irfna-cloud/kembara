@@ -235,7 +235,14 @@
       pasang.forEach(function (p) {
         var v = p.teks.value.trim();
         p.belon.classList.toggle('pratonton', hidup);
+        p.belon.classList.toggle('panjang', hidup && v.length > 60);
+        p.belon.classList.toggle('sangat-panjang', hidup && v.length > 150);
         p.belon.textContent = hidup ? (v || '…') : '?';
+        if (hidup) {
+          var nama = document.createElement('b');   // nama penutur kelihatan apabila belon berada di bawah gambar
+          nama.className = 'nama'; nama.textContent = (p.belon.classList.contains('amir') ? 'Amir' : 'Alia') + ': ';
+          p.belon.insertBefore(nama, p.belon.firstChild);
+        }
         if (hidup) p.belon.removeAttribute('aria-hidden'); else p.belon.setAttribute('aria-hidden', 'true');
       });
     };
