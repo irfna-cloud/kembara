@@ -505,12 +505,6 @@
   }
 })();
 
-// Pautan "Panduan Guru" membuka ruangan guru
-(function () {
-  Array.prototype.forEach.call(document.querySelectorAll('[data-buka-guru]'), function (a) {
-    a.addEventListener('click', function () { var d = document.getElementById('guru'); if (d) d.open = true; });
-  });
-})();
 
 // KOBIK: navigasi halaman demi halaman bagi Minggu 1-5 (1 Arahan dan Situasi, 2 Komik, 3 Uji Kefahaman).
 // Ketiga-tiga halaman berada dalam dokumen yang sama dan hanya disembunyikan, jadi jawapan murid tidak hilang

@@ -412,7 +412,7 @@ function halamanMinggu(n) {
   }).join('\n');
 
   const sblm = HALAMAN[i - 1], sus = HALAMAN[i + 1];
-  const hrefSblm = sblm.fail.startsWith('minggu-') ? `${sblm.fail}#langkah-3` : sblm.fail;
+  const hrefSblm = `${sblm.fail}#langkah-${sblm.pra ? 8 : 3}`;
   const hrefSus = sus ? sus.fail : 'index.html';
   const labelSus = sus ? `Minggu ${n + 1} →` : 'Tamat Pembelajaran ✓';
   const TAJUK = ['Arahan dan Situasi', 'Komik Digital', 'Uji Kefahaman'];
@@ -577,17 +577,11 @@ const SOAL_SANDWIC = [
 ];
 
 function halamanAsas() {
-  const nav = (akhir) => `      <nav class="nav-asas" aria-label="Navigasi halaman Asas Perniagaan">
-        <a class="btn btn-biru" href="index.html">${IKON.rumah.replace('class="ikon"', 'width="24" height="24"')}Utama</a>
-        <a class="btn" href="#guru" data-buka-guru>Panduan Guru</a>
-        ${akhir ? '<a class="btn" href="#nota">Ulang Kaji Nota</a>' : ''}
-        <a class="btn btn-utama kanan" href="minggu-1.html">Teruskan ke Minggu 1${akhir ? ': Baca dan Fahami' : ''} →</a>
-      </nav>`;
   const kad = KONSEP.map(([t, m, c, ikon]) => `          <li class="kad-konsep" data-baca="${e(`${t}. Maksud: ${m} Contoh: ${c}`)}" data-label="Dengar nota ${e(t)}">
             <div class="kepala-konsep">${ikon}<h3>${e(t)}</h3></div>
             <p><strong>Maksud:</strong> ${e(m)}</p>
             <p class="contoh-konsep"><strong>Contoh:</strong> ${e(c)}</p>
-          </li>`).join('\n');
+          </li>`);
   const situasi = SITUASI.map(([t, g, d, c, r], j) => `          <li class="kad-situasi">
             <img src="${versi(g)}" width="800" height="600" alt="${e(d)}" loading="lazy">
             <div>
@@ -602,23 +596,33 @@ function halamanAsas() {
   const sandwic = SOAL_SANDWIC.map(([q, j], k) => `          <li><div><p class="tanya"><strong>${e(q)}</strong></p>
             <div class="ruang"><label for="asas-s${k + 1}" class="sr">Idea saya bagi soalan ${k + 1}</label><textarea id="asas-s${k + 1}" rows="2" placeholder="Catat idea anda." data-simpan="asas-s${k + 1}" data-kumpulan="asas"></textarea></div>
             ${contohJawapan(j)}</div></li>`).join('\n');
-  const isi = `      <div class="asas">
-      <section class="asas-wira" aria-labelledby="tajuk-asas">
-        <div>
-          <p class="label-pra">Prapembelajaran sebelum Minggu 1</p>
-          <h1 id="tajuk-asas">Kenali Asas Perniagaan</h1>
-          <p>Sebelum memulakan misi, mari kita kenali perkara yang perlu dipertimbangkan dalam sesuatu perniagaan.</p>
-          <a class="btn btn-utama" href="#nota">Terokai Nota ↓</a>
-        </div>
-        <img src="${versi('assets/m1-p1.webp')}" width="800" height="600" alt="Amir dan Alia di gerai minuman sekolah dengan modal RM50.">
-      </section>
-${nav(false)}
-
-      <section class="asas-bahagian" id="nota" aria-labelledby="tajuk-nota" tabindex="-1">
-        <h2 id="tajuk-nota">Nota asas perniagaan</h2>
-        <p>Baca maksud dan contoh bagi setiap konsep. Tekan butang audio untuk mendengar.</p>
+  const TAJUK = ['Pengenalan', 'Nota 1', 'Nota 2', 'Cabaran dan Risiko', 'Situasi', 'Latihan', 'Soal Jawab', 'Rumusan'];
+  const langkah = TAJUK.map((t, k) => `<li><a href="#langkah-${k + 1}" data-ke="${k + 1}"><b>${k + 1}</b><span>${t}</span></a></li>`).join('');
+  const bahagian = (k, kelas, tajuk, isi) => `        <section class="langkah-hal asas-bahagian ${kelas}" id="langkah-${k}" data-langkah="${k}" aria-labelledby="tajuk-l${k}">
+          <h2 id="tajuk-l${k}" tabindex="-1">${tajuk}</h2>
+${isi}        </section>`;
+  const isi = `      <nav class="penunjuk-langkah" aria-label="Halaman Kenali Asas Perniagaan">
+        <ol>${langkah}</ol>
+      </nav>
+      <p class="pusing" role="note">Pusingkan peranti secara melintang (landskap) untuk paparan terbaik.</p>
+      <div class="pentas asas">
+        <section class="langkah-hal asas-wira" id="langkah-1" data-langkah="1" aria-labelledby="tajuk-l1">
+          <div>
+            <p class="label-pra">Prapembelajaran sebelum Minggu 1</p>
+            <h1 id="tajuk-l1" tabindex="-1">Kenali Asas Perniagaan</h1>
+            <p>Sebelum memulakan misi, mari kita kenali perkara yang perlu dipertimbangkan dalam sesuatu perniagaan.</p>
+            <a class="btn btn-utama" href="#langkah-2">Terokai Nota →</a>
+          </div>
+          <img src="${versi('assets/m1-p1.webp')}" width="800" height="600" alt="Amir dan Alia di gerai minuman sekolah dengan modal RM50.">
+        </section>
+${bahagian(2, 'hal-nota', 'Nota asas perniagaan (1)', `        <p>Baca maksud dan contoh bagi setiap konsep. Tekan butang audio untuk mendengar.</p>
         <ul class="grid-konsep">
-${kad}
+${kad.slice(0, 6).join('\n')}
+        </ul>
+`)}
+${bahagian(3, 'hal-nota', 'Nota asas perniagaan (2)', `        <p>Baca maksud dan contoh bagi setiap konsep. Tekan butang audio untuk mendengar.</p>
+        <ul class="grid-konsep">
+${kad.slice(6).join('\n')}
         </ul>
         <div class="soalan-guru">
           <h3>Soalan pengenalan guru</h3>
@@ -628,11 +632,8 @@ ${kad}
           </ul>
           <p class="kecil">Jawab secara lisan sebelum meneruskan bahagian fokus.</p>
         </div>
-      </section>
-
-      <section class="asas-bahagian" id="fokus" aria-labelledby="tajuk-fokus">
-        <h2 id="tajuk-fokus">Fokus utama: Cabaran dan risiko</h2>
-        <p>Baca perbandingan berikut. Perhatikan perkara yang menyukarkan seseorang mencapai matlamat dan kemungkinan perkara buruk yang boleh berlaku.</p>
+`)}
+${bahagian(4, 'hal-fokus', 'Fokus utama: Cabaran dan risiko', `        <p>Baca perbandingan berikut. Perhatikan perkara yang menyukarkan seseorang mencapai matlamat dan kemungkinan perkara buruk yang boleh berlaku.</p>
         <div class="banding">
           <article class="kad-banding cabaran" data-baca="Cabaran. Apakah kesukaran atau halangan yang perlu dihadapi? Contoh: Persaingan daripada gerai lain. Cara menghadapinya: meningkatkan mutu produk atau menggunakan strategi jualan." data-label="Dengar penerangan cabaran">
             <h3>Cabaran</h3>
@@ -656,43 +657,42 @@ ${kad}
           <li class="anak-panah balik" aria-hidden="true"><span>dikurangkan oleh</span></li>
           <li class="tindakan"><b>Tindakan</b>Mengambil tempahan awal untuk mengurangkan lebihan minuman</li>
         </ol>
-        <h3>Situasi bergambar untuk perbincangan</h3>
-        <p>Kenal pasti cabaran dan risiko secara lisan dahulu. Kemudian, guru membuka setiap jawapan.</p>
+`)}
+${bahagian(5, 'hal-situasi', 'Situasi bergambar untuk perbincangan', `        <p>Kenal pasti cabaran dan risiko secara lisan dahulu. Kemudian, guru membuka setiap jawapan.</p>
         <ul class="grid-situasi">
 ${situasi}
         </ul>
-      </section>
-
-      <section class="asas-bahagian" id="latihan" aria-labelledby="tajuk-latihan">
-        <h2 id="tajuk-latihan">Latihan: Cabaran atau risiko?</h2>
-        <p>Jawab satu soalan pada satu masa. Hantar jawapan sebelum guru membuka jawapan contoh.</p>
+`)}
+${bahagian(6, 'hal-latihan', 'Latihan: Cabaran atau risiko?', `        <p>Jawab satu soalan pada satu masa. Hantar jawapan sebelum guru membuka jawapan contoh.</p>
         <div class="kuiz-kotak" data-sumber="data-kuiz-asas" data-kunci="asas-kuiz" data-teks-mula="Paparkan Soalan" data-teks-tutup="Soalan latihan disembunyikan. Guru akan memaparkan soalan apabila murid sudah bersedia." data-teks-semula="Cuba Semula"><p>Latihan memerlukan JavaScript.</p></div>
         <script type="application/json" id="data-kuiz-asas">${JSON.stringify(KUIZ_ASAS).replace(/</g, '\\u003c')}</script>
         ${NOTA_SIMPAN}
-      </section>
-
-      <section class="asas-bahagian" id="soal-jawab" aria-labelledby="tajuk-sj">
-        <h2 id="tajuk-sj">Berfikir kritis: Gerai makanan sekolah</h2>
-        <div class="kad-situasi-baru"><p data-baca="" class="teks-situasi">Amir dan Alia ingin menjual sandwic di sekolah. Mereka mempunyai masa yang terhad untuk menyediakan makanan dan terdapat beberapa gerai yang menawarkan makanan yang hampir sama.</p></div>
+`)}
+${bahagian(7, 'hal-sj', 'Berfikir kritis: Gerai makanan sekolah', `        <div class="kad-situasi-baru"><p data-baca="" class="teks-situasi">Amir dan Alia ingin menjual sandwic di sekolah. Mereka mempunyai masa yang terhad untuk menyediakan makanan dan terdapat beberapa gerai yang menawarkan makanan yang hampir sama.</p></div>
         <p>Teliti situasi tersebut. Catat idea anda dalam ruang jawapan. Kemudian, bergilir-gilir mengemukakan soalan dan memberikan jawapan secara lisan bersama pasangan. Berikan alasan yang munasabah dan gunakan bahasa yang santun.</p>
         <ol class="soalan">
 ${sandwic}
         </ol>
         ${NOTA_SIMPAN}
-      </section>
-
-      <section class="asas-bahagian rumusan" aria-labelledby="tajuk-rumusan">
-        <h2 id="tajuk-rumusan">Rumusan</h2>
-        <p data-baca="">Cabaran ialah kesukaran yang perlu dihadapi. Risiko ialah kemungkinan berlakunya perkara buruk. Dengan mengenal pasti cabaran dan risiko, kita boleh merancang tindakan yang sesuai.</p>
+`)}
+${bahagian(8, 'rumusan', 'Rumusan', `        <p data-baca="">Cabaran ialah kesukaran yang perlu dihadapi. Risiko ialah kemungkinan berlakunya perkara buruk. Dengan mengenal pasti cabaran dan risiko, kita boleh merancang tindakan yang sesuai.</p>
         <h3>Soalan refleksi lisan</h3>
         <ul>
           <li>Bagaimanakah anda membezakan cabaran dengan risiko?</li>
           <li>Mengapakah kita perlu mempertimbangkan risiko sebelum melaksanakan sesuatu projek?</li>
         </ul>
-      </section>
-
-      <details class="kad ruang-guru" id="guru">
-        <summary><h2>${IKON.arahan}Panduan Guru</h2><span>Urutan pelaksanaan, kawalan paparan dan pentaksiran</span></summary>
+`)}
+      </div>
+      <nav class="nav-langkah" aria-label="Navigasi halaman">
+        <a class="btn btn-biru" href="index.html">${IKON.rumah.replace('class="ikon"', 'width="24" height="24"')}<span>Halaman Utama</span></a>
+        <a class="btn" href="index.html" data-kembali>← Kembali</a>
+        <button class="btn" type="button" data-buka-dialog="dialog-guru" aria-haspopup="dialog">Panduan Guru</button>
+        <span class="kiraan" id="kiraan" aria-live="polite">Asas Perniagaan</span>
+        <a class="btn btn-utama" href="minggu-1.html" data-seterusnya data-label-akhir="Teruskan ke Minggu 1 →">Teruskan ke Minggu 1 →</a>
+      </nav>
+      <dialog class="tetingkap ruang-guru" id="dialog-guru" aria-labelledby="tajuk-guru">
+        <div class="tetingkap-kepala"><h2 id="tajuk-guru">${IKON.arahan}Panduan Guru</h2><button class="btn tutup-tetingkap" type="button" data-tutup>Tutup ✕</button></div>
+        <p class="kecil">Urutan pelaksanaan, kawalan paparan dan pentaksiran.</p>
         <h3>Cadangan urutan pelaksanaan (20 minit)</h3>
         <div class="gulung"><table class="jadual-masa">
           <thead><tr><th scope="col">Masa</th><th scope="col">Tindakan guru dan murid</th></tr></thead>
@@ -716,10 +716,8 @@ ${sandwic}
         <h3>Pentaksiran formatif</h3>
         <p class="kecil">Tandakan “Menguasai”, “Memerlukan bimbingan” atau “Belum ditaksir” berdasarkan pemerhatian. Kuiz menyokong pentaksiran konsep, manakala aktiviti lisan menjadi bukti kemahiran mendengar dan bertutur.</p>
         ${borangRekod('Prapembelajaran', 'Kenali Asas Perniagaan', ['Mengenal pasti konsep asas', 'Membezakan cabaran dan risiko', 'Memberikan alasan', 'Mencadangkan tindakan', 'Menggunakan bahasa santun'], 'tahap', '-asas', 'rekod-kobik-asas-perniagaan.csv')}
-      </details>
-${nav(true)}
-      </div>`;
-  return rangka(1, 'Kenali Asas Perniagaan', isi);
+      </dialog>`;
+  return rangka(1, 'Kenali Asas Perniagaan', isi, 'hal-minggu hal-asas');
 }
 
 fs.writeFileSync(new URL('index.html', AKAR), halamanUtama());

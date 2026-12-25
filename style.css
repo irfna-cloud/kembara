@@ -586,7 +586,7 @@ main {
 .js .mod-langkah .sisi.buka { display: block; position: absolute; z-index: 30; top: 6px; right: 14px; width: 270px; max-height: calc(100% - 12px); overflow: auto; box-shadow: 0 8px 30px rgba(0, 0, 0, .3); }
 .js .mod-langkah main { height: 100%; display: flex; flex-direction: column; padding: 10px 16px 12px; }
 .js .mod-langkah .pentas { flex: 1; min-height: 0; position: relative; container-type: size; }
-.js .mod-langkah .langkah-hal { height: 100%; overflow: auto; overscroll-behavior: contain; }
+.js .mod-langkah .langkah-hal { position: relative; height: 100%; overflow: auto; overscroll-behavior: contain; }
 .js .mod-langkah .langkah-hal[hidden] { display: none; }
 .js .mod-langkah .penunjuk-langkah { margin-bottom: 8px; }
 
@@ -721,3 +721,82 @@ html:has(body.mod-langkah) { height: 100%; overflow: hidden; }
 @media (min-width: 900px) and (min-aspect-ratio: 4 / 3) and (max-height: 1000px) {
   .tetingkap-komik .komik { grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
 }
+
+/* ---------- Asas Perniagaan: lapan halaman, satu skrin setiap satu ---------- */
+.js .hal-asas .asas-bahagian, .js .hal-asas .asas-wira { margin: 0; box-shadow: none; }
+.js .hal-asas .asas-bahagian { padding: 12px 18px; }
+.js .hal-asas .asas-bahagian > h2 { font-size: 23px; }
+.js .hal-asas .asas-bahagian > p { margin: 6px 0; }
+.js .hal-asas .asas-bahagian > h3 { margin: 10px 0 4px; font-size: 19px; }
+.js .hal-asas .grid-konsep, .js .hal-asas .banding { margin-top: 8px; }
+.js .hal-asas .langkah-hal h1:focus, .js .hal-asas .langkah-hal h2:focus { outline: none; }
+@media (min-width: 980px) {
+  .js .hal-asas .grid-konsep { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .js .hal-asas .grid-situasi { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .js .hal-asas .hal-sj .soalan { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; }
+}
+@media (max-width: 1240px) {
+  .js .hal-asas .penunjuk-langkah a { padding: 4px 6px; }
+  .js .hal-asas .penunjuk-langkah a span { display: none; }
+  .js .hal-asas .penunjuk-langkah a[aria-current="step"] span { display: inline; padding-right: 8px; }
+}
+@media (max-height: 800px) and (min-width: 980px) {
+  .js .hal-asas .asas-bahagian { font-size: 16px; line-height: 1.45; }
+  .js .hal-asas .ikon-konsep { width: 40px; height: 40px; }
+  .js .hal-asas .kepala-konsep { padding-bottom: 5px; margin-bottom: 5px; }
+  .js .hal-asas .kepala-konsep h3 { font-size: 20px; }
+  .js .hal-asas .kad-konsep { padding: 8px 12px; }
+  .js .hal-asas .kad-konsep p { font-size: 16px; line-height: 1.4; }
+  .js .hal-asas .kad-banding { padding: 8px 14px; }
+  .js .hal-asas .kad-banding h3 { font-size: 21px; margin-bottom: 2px; }
+  .js .hal-asas .kad-banding .panduan { font-size: 17px; }
+  .js .hal-asas .kad-banding p { margin-bottom: 3px; }
+  .js .hal-asas .peringatan { margin: 8px 0 0; padding: 6px 12px; }
+  .js .hal-asas .rantai > li:not(.anak-panah) { padding: 6px 12px; }
+  .js .hal-asas .rantai b { font-size: 17px; }
+  .js .hal-asas .kad-situasi { grid-template-columns: 34% 1fr; padding: 8px; }
+  .js .hal-asas .kad-situasi h4 { font-size: 17px; margin: 0; }
+  .js .hal-asas .kad-situasi p { font-size: 15px; margin-bottom: 4px; line-height: 1.35; }
+  .js .hal-asas .baris-buka { gap: 4px; }
+  .js .hal-asas .buka-jawapan > summary { min-height: 32px; padding: 2px 10px; font-size: 15px; }
+  .js .hal-asas .buka-jawapan p { margin: 3px 0 0; padding: 3px 8px; }
+  .js .hal-asas .hal-sj textarea { height: 60px; min-height: 0; }
+  .js .hal-asas .hal-sj .kad-situasi-baru { padding: 6px 14px; margin: 6px 0; }
+  .js .hal-asas .hal-sj .teks-situasi { font-size: 16px; }
+  .js .hal-asas .hal-sj .contoh > summary { min-height: 36px; padding: 3px 12px; font-size: 15px; }
+}
+@media (max-height: 740px) and (min-width: 980px) {
+  .js .hal-asas .hal-sj textarea { height: 44px; padding-top: 6px; padding-bottom: 6px; }
+  .js .hal-asas .hal-sj .soalan { row-gap: 4px; }
+}
+@media (max-width: 1240px) and (max-height: 800px) and (min-width: 980px) {
+  .js .hal-asas .hal-fokus { font-size: 15px; line-height: 1.38; }
+}
+.js .hal-asas .hal-latihan .soalan-kuiz { padding: 8px 14px; }
+.js .hal-asas .hal-latihan .soalan-kuiz h3 { margin-bottom: 4px; font-size: 17px; }
+.js .hal-asas .hal-latihan .kemajuan { margin-bottom: 4px; }
+.js .hal-asas .hal-latihan .btn { min-height: 42px; padding: 5px 14px; font-size: 16px; }
+.js .hal-asas .hal-latihan .baris-hantar { margin-top: 6px; gap: 8px; }
+.js .hal-asas .hal-latihan .nota-simpan { margin: 4px 0 0; font-size: 14px; }
+.js .hal-asas .hal-latihan textarea { height: 48px; min-height: 0; }
+@media (min-width: 980px) {
+  .js .hal-asas .hal-latihan .pilihan { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .js .hal-asas .hal-latihan .pilihan legend { grid-column: 1 / -1; margin-bottom: 4px; }
+  .js .hal-asas .hal-latihan .pilihan label { min-height: 40px; padding: 4px 10px; }
+}
+@media (max-height: 740px) and (min-width: 980px) { .js .hal-asas .hal-sj .kad-situasi-baru { margin: 3px 0; } }
+@media (max-height: 800px) and (min-width: 980px) { .js .hal-asas .hal-situasi .baris-buka { grid-template-columns: 1fr 1fr; } }
+.js .hal-asas .hal-latihan .soalan-kuiz p { margin: 0 0 4px; }
+@media (min-width: 980px) {
+  /* Padanan: tiga item sebaris, label di atas pilihan */
+  .js .hal-asas .hal-latihan .padan { display: inline-grid; width: calc(33.33% - 12px); margin: 0 12px 4px 0; grid-template-columns: 1fr; gap: 3px; vertical-align: bottom; }
+}
+@media (max-height: 740px) and (min-width: 980px) {
+  .js .hal-asas .hal-latihan .btn { min-height: 38px; padding: 3px 12px; }
+  .js .hal-asas .hal-latihan textarea { height: 46px; padding-top: 6px; padding-bottom: 6px; }
+  .js .hal-asas .hal-latihan .pilihan label { min-height: 36px; padding: 2px 10px; }
+  .js .hal-asas .hal-latihan .kecil-btn { min-height: 32px; padding: 2px 10px; }
+  .js .hal-asas .asas-bahagian { padding-top: 8px; padding-bottom: 8px; }
+}
+@media (max-height: 740px) and (min-width: 980px) { .js .hal-asas .hal-latihan textarea { height: 40px; } .js .hal-asas .hal-latihan .kemajuan { margin-bottom: 0; } .js .hal-asas .hal-latihan .baris-hantar { margin-top: 4px; } }
+.js .mod-langkah .hal-arahan { overflow-x: hidden; }
