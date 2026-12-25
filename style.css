@@ -844,3 +844,65 @@ html:has(body.mod-langkah) { height: 100%; overflow: hidden; }
   .js .hal-utama .slogan { font-size: 20px; margin-bottom: 8px; }
 }
 .js .mod-langkah .dengar-semua { margin-right: 4px; }
+
+/* ---------- Telefon: lebih ruang untuk kandungan ---------- */
+/* Cadangan landskap hanya di halaman komik, iaitu tempat ia berguna */
+.js .mod-langkah:not(:has(.langkah-hal.aktif .tempat-komik)) .pusing { display: none; }
+@media (max-width: 640px) {
+  .js .mod-langkah .kata-lebar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .js .mod-langkah .penunjuk-langkah { gap: 4px; margin-bottom: 8px; }
+  .js .mod-langkah .penunjuk-langkah .bantuan { width: 100%; font-size: 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .js .mod-langkah .pusing { padding: 3px 8px; font-size: 14px; line-height: 1.35; border-width: 1.5px; }
+  /* lapan tab Asas Perniagaan dalam satu baris; tajuk halaman sudah tertera di bawahnya */
+  .js .hal-asas .penunjuk-langkah ol { width: 100%; flex-wrap: nowrap; gap: 3px; }
+  .js .hal-asas .penunjuk-langkah li { flex: 1; }
+  .js .hal-asas .penunjuk-langkah a { width: 100%; justify-content: center; padding: 3px 0; }
+  .js .hal-asas .penunjuk-langkah a[aria-current="step"] span { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); }
+  /* butang bawah dalam satu baris */
+  .js .mod-langkah .nav-langkah { gap: 5px; }
+  .js .mod-langkah .nav-langkah .btn { flex: 0 1 auto; padding: 6px 9px; font-size: 15px; white-space: nowrap; }
+  .js .mod-langkah .nav-langkah [data-seterusnya] { flex: 1 1 auto; }
+  .js .mod-langkah .nav-langkah .btn-biru { min-width: 44px; }
+  .js .mod-langkah .nav-langkah .kiraan { min-width: 0; margin: 0; padding-left: 9px; padding-right: 9px; font-size: 17px; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .js .mod-langkah .nav-langkah { gap: 8px; }
+  .js .mod-langkah .nav-langkah .btn { padding: 4px 12px; font-size: 15px; }
+  .js .mod-langkah .reben span { font-size: 22px; }
+  .js .hal-utama .wira { grid-template-columns: 1.15fr 1fr; gap: 14px; padding: 10px 14px; align-items: start; }
+  .js .hal-utama .wira img { order: 0; width: auto; max-width: 100%; max-height: 210px; margin: 0 auto; }
+  .js .hal-utama .wira h1 { font-size: 26px; }
+  .js .hal-utama .slogan { font-size: 17px; margin-bottom: 6px; }
+  .js .hal-utama .hal-panduan.aktif { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+  .js .hal-utama .hal-panduan .kad + .kad { margin-top: 0; }
+  .js .hal-utama .kad-minggu { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .js .hal-utama .kad-minggu a { padding: 8px 12px; gap: 0; }
+  .js .hal-utama .kad-minggu .tj { font-size: 17px; }
+}
+.nav-langkah .btn:has(.kata-lebar) { gap: 5px; }
+@media (max-width: 640px) {
+  .js .mod-langkah .nav-langkah [data-kembali] { min-width: 44px; justify-content: center; }
+  .js .mod-langkah .tempat-komik .komik { width: 100%; }
+}
+@media (max-width: 385px) {
+  .js .mod-langkah .penunjuk-langkah .bantuan { font-size: 13px; gap: 4px; white-space: nowrap; }
+  .js .mod-langkah .nav-langkah { gap: 4px; }
+  .js .mod-langkah .nav-langkah .btn { padding: 6px 7px; font-size: 14px; }
+  .js .mod-langkah .nav-langkah .kiraan { font-size: 16px; padding-left: 7px; padding-right: 7px; }
+  .js .mod-langkah .alat-uji { flex-wrap: nowrap; }
+  .js .mod-langkah .alat-uji .btn { padding: 6px 10px; font-size: 15px; white-space: nowrap; }
+}
+.padan select { min-width: 0; max-width: 100%; }
+@media (max-width: 640px) {
+  .js .mod-langkah .padan { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .js .mod-langkah .padan select { width: 100%; }
+  .js .mod-langkah .kuiz-kotak .btn { padding: 6px 10px; font-size: 15px; min-height: 44px; }
+  .js .mod-langkah .kuiz-kotak .baris-hantar { gap: 8px; }
+  .js .mod-langkah .tetingkap-kepala .btn { white-space: nowrap; flex: none; }
+}
+@media (max-width: 640px) {
+  /* butang kuiz dua sebaris */
+  .js .mod-langkah .kuiz-kotak .baris-hantar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .js .mod-langkah .kuiz-kotak .baris-hantar > :not(.btn) { grid-column: 1 / -1; }
+  .js .mod-langkah .kuiz-kotak .baris-hantar .btn { width: 100%; justify-content: center; text-align: center; line-height: 1.2; padding: 5px 6px; }
+}

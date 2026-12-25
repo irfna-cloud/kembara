@@ -700,8 +700,8 @@ ${bahagian(8, 'rumusan', 'Rumusan', `        <p data-baca="">Cabaran ialah kesuk
       </div>
       <nav class="nav-langkah" aria-label="Navigasi halaman">
         <a class="btn btn-biru" href="index.html">${IKON.rumah.replace('class="ikon"', 'width="24" height="24"')}<span>Halaman Utama</span></a>
-        <a class="btn" href="index.html#langkah-3" data-kembali>← Kembali</a>
-        <button class="btn" type="button" data-buka-dialog="dialog-guru" aria-haspopup="dialog">Panduan Guru</button>
+        <a class="btn" href="index.html#langkah-3" data-kembali>← <span class="kata-lebar">Kembali</span></a>
+        <button class="btn" type="button" data-buka-dialog="dialog-guru" aria-haspopup="dialog"><span class="kata-lebar">Panduan </span>Guru</button>
         <span class="kiraan" id="kiraan" aria-live="polite">Asas Perniagaan</span>
         <a class="btn btn-utama" href="minggu-1.html" data-seterusnya data-label-akhir="Teruskan ke Minggu 1 →">Teruskan ke Minggu 1 →</a>
       </nav>
